@@ -455,7 +455,7 @@ window.Module_LEDColorMixing = {
     swatch.style.boxShadow = `0 0 0 1px rgba(0,0,0,.65), 0 0 38px rgba(${r},${g},${b},.56)`;
 
     host.querySelector('[data-role="rgb-readout"]').textContent =
-      this.mixMapPosition() ? `rgb(${r},${g},${b})` : "消灯（色度なし）";
+      `rgb(${[r,g,b].map(v=>String(v).padStart(3,"0")).join(",")})`;
 
     const currentPoint=host.querySelector('[data-role="current-point"]');
     const position=this.mixMapPosition();
