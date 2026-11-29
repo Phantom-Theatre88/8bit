@@ -78,7 +78,7 @@ const Module_MovingHead = {
                             <div class="mh-status-line"><b>POWER</b><span class="mh-status-value" id="mh-power-state">OFF</span></div>
                             <div class="mh-status-line"><b>STATUS</b><span class="mh-status-value" id="mh-status-state">POWER OFF</span></div>
                             <div class="mh-status-line"><b>PHASE</b><span class="mh-status-value" id="mh-phase-state">---</span></div>
-                            <div class="mh-status-line"><b>RANGE</b><span class="mh-status-value">PAN 540° / TILT 270°</span></div>
+                            <div class="mh-status-line"><b>RANGE（例）</b><span class="mh-status-value">PAN 540° / TILT 270°</span></div>
                         </div>
                         <div class="mh-mini-leds">
                             <div class="mh-led" id="mh-led-pan-start">PAN START</div>
@@ -88,7 +88,7 @@ const Module_MovingHead = {
                         </div>
                         <div class="mh-note">
                             <strong>狙い：</strong><br>
-                            電源投入時に機材が端まで動くのは、可動範囲の <b>Start</b> と <b>End</b> を確認するため。確認できた端だけ、フェーダー横のインジケーターにマークが点く。
+                            この教材では端の検出で基準を確認する機構例を示す。実機の原点検出・可動域・初期化方式は機種による。PAN 540°の理論刻みは8bit約2.118°、16bit約0.00824°。位置決め精度とは異なる。
                         </div>
                         <div class="mh-note mh-error-note">
                             <strong>エラー：</strong><br>
@@ -260,7 +260,7 @@ const Module_MovingHead = {
     toggleError() {
         if (this.resolutionMode) {
             // 比較モードとキャリブレーションエラーは混ぜない。
-            this.resolutionMode = false;
+            this.toggleResolution();
             this.phase = this.powerOn ? this.phase : 'off';
             this.status = this.powerOn ? this.status : 'POWER OFF';
         }
@@ -279,16 +279,20 @@ const Module_MovingHead = {
             // 左フェーダー＝Coarse、右フェーダー＝Fine。
             this.powerOn = false;
             this.errorMode = false;
+            const oldMax = this.getMaxValue();
+            const pan16 = Math.round(this.panValue / oldMax * 65535);
+            const tilt16 = Math.round(this.tiltValue / oldMax * 65535);
             this.mode = '16bit';
             this.phase = 'resolution';
             this.status = '16bit 精度比較中';
             this.resetCalibrationMarks();
-            const max = this.getMaxValue();
-            this.panValue = Math.max(0, Math.min(255, Math.round((this.panValue / max) * 255)));
-            this.tiltValue = Math.max(0, Math.min(255, Math.round((this.tiltValue / max) * 255)));
-            this.panFineValue = Math.max(0, Math.min(255, this.panFineValue ?? 255));
-            this.tiltFineValue = Math.max(0, Math.min(255, this.tiltFineValue ?? 128));
+            this.panValue = pan16 >> 8;
+            this.tiltValue = tilt16 >> 8;
+            this.panFineValue = pan16 & 255;
+            this.tiltFineValue = tilt16 & 255;
         } else {
+            this.panValue = this.panValue * 256 + this.panFineValue;
+            this.tiltValue = this.tiltValue * 256 + this.tiltFineValue;
             this.phase = 'off';
             this.status = 'POWER OFF';
         }
@@ -311,14 +315,13 @@ const Module_MovingHead = {
 
     setMode(mode) {
         if (this.resolutionMode) return;
+        const oldMax = this.getMaxValue();
         this.mode = mode;
+        const max = this.getMaxValue();
+        this.panValue = Math.max(0, Math.min(max, Math.round(this.panValue / oldMax * max)));
+        this.tiltValue = Math.max(0, Math.min(max, Math.round(this.tiltValue / oldMax * max)));
         document.getElementById('mh-mode-8').classList.toggle('active', mode === '8bit');
         document.getElementById('mh-mode-16').classList.toggle('active', mode === '16bit');
-        if (!this.resolutionMode) {
-            const max = this.getMaxValue();
-            this.panValue = Math.max(0, Math.min(max, this.panValue));
-            this.tiltValue = Math.max(0, Math.min(max, this.tiltValue));
-        }
         this.updateSystem();
     },
 
@@ -341,7 +344,7 @@ const Module_MovingHead = {
 
     stepValue(id, direction) {
         const max = this.resolutionMode ? 255 : this.getMaxValue();
-        const step = this.resolutionMode ? 1 : (this.mode === '8bit' ? 1 : 257);
+        const step = 1; // 1 DMX count in the active resolution
         if (id === 'pan' || id === 'rpan') this.panValue = Math.max(0, Math.min(max, this.panValue + direction * step));
         if (id === 'tilt' || id === 'rtilt') this.tiltValue = Math.max(0, Math.min(max, this.tiltValue + direction * step));
         if (id === 'rpanfine') this.panFineValue = Math.max(0, Math.min(max, this.panFineValue + direction * step));
@@ -446,18 +449,17 @@ const Module_MovingHead = {
             const panCoarse = this.panValue;
             const panFine = this.panFineValue;
             const pan8Ratio = panCoarse / 255;
-            const exaggerateDeg = ((panFine / 255) - 0.5) * 4.0; // 教材用：最大±2°の見えるズレ
-            const targetRatio = Math.max(0, Math.min(1, pan8Ratio + exaggerateDeg / this.panRange));
+            const targetRatio = (panCoarse * 256 + panFine) / 65535;
             const pan8Angle = this.ratioToCenteredAngle(pan8Ratio, this.panRange);
             const targetAngle = this.ratioToCenteredAngle(targetRatio, this.panRange);
             this.text('mh-pan-dmx-label', 'TARGET');
             this.text('mh-pan-angle-label', '8bit');
             this.text('mh-tilt-dmx-label', '16bit');
             this.text('mh-tilt-angle-label', 'ズレ');
-            this.text('mh-pan-dmx', `${targetAngle.toFixed(2)}°`);
-            this.text('mh-pan-angle', `${pan8Angle.toFixed(2)}°`);
-            this.text('mh-tilt-dmx', `${targetAngle.toFixed(2)}°`);
-            this.text('mh-tilt-angle', `約 ${Math.abs(targetAngle - pan8Angle).toFixed(2)}°`);
+            this.text('mh-pan-dmx', `${targetAngle.toFixed(4)}°`);
+            this.text('mh-pan-angle', `${pan8Angle.toFixed(4)}°`);
+            this.text('mh-tilt-dmx', `${targetAngle.toFixed(4)}°`);
+            this.text('mh-tilt-angle', `約 ${Math.abs(targetAngle - pan8Angle).toFixed(4)}°`);
             this.text('mh-rpan-percent', `${Math.round(pan8Ratio * 100)}%`);
             this.text('mh-rpanfine-percent', `${Math.round((panFine / 255) * 100)}%`);
             panRatio = pan8Ratio;
@@ -475,7 +477,7 @@ const Module_MovingHead = {
             this.text('mh-tilt-angle-label', 'TILT');
             this.text('mh-pan-dmx', this.panValue);
             this.text('mh-tilt-dmx', this.tiltValue);
-            this.text('mh-pan-angle', `${panAngle.toFixed(1)}°`);
+            this.text('mh-pan-angle', `${panAngle.toFixed(this.mode === '16bit' ? 4 : 2)}°`);
             this.text('mh-tilt-angle', this.formatTilt(tiltAngle));
             this.text('mh-pan-percent', `${Math.round(panRatio * 100)}%`);
             this.text('mh-tilt-percent', `${Math.round(tiltRatio * 100)}%`);
@@ -507,8 +509,9 @@ const Module_MovingHead = {
     text(id, value) { const el = document.getElementById(id); if (el) el.textContent = value; },
 
     formatTilt(angle) {
-        if (Math.abs(angle) < 0.5) return '正面 0°';
-        return angle < 0 ? `下 ${Math.abs(angle).toFixed(1)}°` : `上 ${angle.toFixed(1)}°`;
+        const digits=this.mode === '16bit' ? 4 : 2;
+        if (Math.abs(angle) < 0.5 * Math.pow(10,-digits)) return '正面 0°';
+        return angle < 0 ? `下 ${Math.abs(angle).toFixed(digits)}°` : `上 ${angle.toFixed(digits)}°`;
     },
 
     updateFader(id, ratio) {
@@ -588,7 +591,7 @@ const Module_MovingHead = {
             this.drawQuadrant(ctx, 24, 52, 464, 520, 'NORMAL : PAN FRONT VIEW', false, panRatio, tiltRatio, panAngle, tiltAngle, 'pan');
             this.drawQuadrant(ctx, 512, 52, 464, 520, 'NORMAL : TILT RIGHT-SIDE VIEW', false, panRatio, tiltRatio, panAngle, tiltAngle, 'tilt');
         }
-        this.drawCanvasFooter(ctx);
+        if (!this.resolutionMode) this.drawCanvasFooter(ctx);
     },
 
     drawGrid(ctx) {
@@ -944,9 +947,8 @@ const Module_MovingHead = {
 
         // v1.0：PANは540°＝一周＋半周。
         // 見た目の向きだけでは差が見えにくいので、540°可動域ゲージも併記する。
-        // 教材用にFineで狙う位置は最大±2°で誇張表示。
-        const ghostDiffDeg = ((panFine / 255) - 0.5) * 4.0;
-        const target = Math.max(0, Math.min(1, pan8 + ghostDiffDeg / this.panRange));
+        // 数値と姿図は同じ理論角度。局所差分は別途数値表示する。
+        const target = (panCoarse * 256 + panFine) / 65535;
 
         this.drawResolutionGhostPanel(ctx, 24, 52, 464, 385, '8bit PAN：段で止まる', pan8, target, false);
         this.drawResolutionGhostPanel(ctx, 512, 52, 464, 385, '16bit PAN：Fineで狙う', target, target, true);
@@ -970,7 +972,7 @@ const Module_MovingHead = {
         ctx.fillText(title, x + 20, y + 34);
         ctx.font = 'bold 15px Roboto, sans-serif';
         ctx.fillStyle = is16 ? '#baffd8' : '#fff3a0';
-        ctx.fillText(is16 ? 'TARGET と ACTUAL がほぼ重なる' : 'TARGET と ACTUAL が約2°ズレて見える', x + 20, y + 58);
+        ctx.fillText(is16 ? 'TARGET と ACTUAL がほぼ重なる' : '8bitと目標の理論位置差', x + 20, y + 58);
 
         const cx = x + w / 2;
         const cy = y + 212;
@@ -1001,9 +1003,9 @@ const Module_MovingHead = {
         this.roundRect(ctx, x + 20, y + h - 76, w - 40, 54, 12, true, true);
         ctx.font = '900 17px Roboto Mono, monospace';
         ctx.fillStyle = '#ffffff';
-        ctx.fillText(`TARGET ${targetAngle.toFixed(2)}°`, x + 36, y + h - 44);
+        ctx.fillText(`TARGET ${targetAngle.toFixed(4)}°`, x + 36, y + h - 44);
         ctx.fillStyle = is16 ? '#00e676' : '#ffca28';
-        ctx.fillText(is16 ? 'ACTUAL ほぼ一致' : `ACTUAL 約${Math.abs(diff).toFixed(2)}°ズレ`, x + 236, y + h - 44);
+        ctx.fillText(is16 ? 'ACTUAL ほぼ一致' : `ACTUAL 約${Math.abs(diff).toFixed(4)}°ズレ`, x + 236, y + h - 44);
 
         ctx.restore();
     },
@@ -1073,7 +1075,7 @@ const Module_MovingHead = {
             ctx.beginPath(); ctx.moveTo(gapStart, centerY - 34); ctx.lineTo(gapEnd, centerY - 34); ctx.stroke();
             ctx.fillStyle = '#ff7043';
             ctx.font = '900 14px Roboto, sans-serif';
-            ctx.fillText(`表示上のズレ 約${Math.abs(targetAngle - pan8Angle).toFixed(2)}°`, (gapStart + gapEnd) / 2 - 66, centerY - 43);
+            ctx.fillText(`理論差 約${Math.abs(targetAngle - pan8Angle).toFixed(4)}°`, (gapStart + gapEnd) / 2 - 66, centerY - 43);
         }
 
         ctx.fillStyle = '#d9faff';
@@ -1088,7 +1090,7 @@ const Module_MovingHead = {
         ctx.save();
         ctx.fillStyle = '#d9faff';
         ctx.font = '900 16px Roboto, sans-serif';
-        ctx.fillText(`PAN比較：8bitは540°を256段階で止まる。16bitはFineで段の間を狙える。表示差分 約 ${Math.abs(target-pan8).toFixed(2)}°`, 30, this.V_HEIGHT - 18);
+        ctx.fillText(`PAN比較：8bitは540°を256段階で止まる。16bitはFineで段の間を狙える。理論差 約 ${Math.abs(target-pan8).toFixed(4)}°`, 30, this.V_HEIGHT - 18);
         ctx.restore();
     },
 

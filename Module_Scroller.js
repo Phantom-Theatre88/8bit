@@ -1,6 +1,7 @@
 const Module_Scroller = (() => {
   const S = {
     dmx: 128,
+    filmDmx: 128, // 実機位置を指令値と分離する教材モデル
     power: false,
     calibrating: false,
     ready: false,
@@ -94,7 +95,7 @@ const Module_Scroller = (() => {
         <button class="scr-power" id="scr-power">POWER OFF / 電源投入</button>
       </div>
       <div class="scr-main">${deck('2',2,'2色スクローラー','red')}${deck('24',24,'24色スクローラー','green')}</div>
-      <div class="scr-panel scr-bottom"><div class="scr-cal"><h3>キャリブレーション（基準出し）とは？</h3><p>電源投入と同時にSTARTへ移動し、STARTシールを検出。その後ENDまで走ってENDシールを検出し、実際の移動範囲を覚えます。</p><div class="scr-steps">
+      <div class="scr-panel scr-bottom"><div class="scr-cal"><h3>キャリブレーション（基準出し）とは？</h3><p>この教材の機構例では、電源投入後にSTART・ENDの基準を検出して移動範囲を覚えます。検出方式・動作順序は機種により異なります。</p><div class="scr-steps">
         <div class="scr-stepcard" data-phase="1"><b>1 電源ON</b>CAL開始</div><div class="scr-stepcard" data-phase="2"><b>2 STARTへ</b>横移動</div><div class="scr-stepcard" data-phase="3"><b>3 START検出</b>両方同じ位置</div><div class="scr-stepcard" data-phase="4"><b>4 ENDへ</b>反対端へ</div><div class="scr-stepcard" data-phase="5"><b>5 END検出</b>2色 / 24色で距離差</div><div class="scr-stepcard" data-phase="6"><b>6 READY</b>DMX制御へ</div>
       </div></div><div class="scr-sense-note"><h3>START / END シールと透過センサー</h3><div class="scr-legend"><span class="scr-demo-transparent"></span>透明フィルム＝光が通る</div><div class="scr-legend"><span class="scr-demo-seal"></span>シール＝光を遮る</div><div>START位置と色枠幅は共通。色数が増えるほどENDだけ遠くなる。</div><div class="scr-status" id="scr-status">POWER OFF</div></div></div>
     </div>`;
@@ -136,11 +137,11 @@ const Module_Scroller = (() => {
       {p:6,phase:'READY',pos:'normal',ms:500,ready:true}
     ];
     let i=0;
-    const next=()=>{const x=seq[i++];if(!x){S.calibrating=false;S.ready=true;S.phase='READY';S.calPos='normal';render();return}S.phase=x.phase;S.calPos=x.pos;S.calStep=x.p;if(x.start)S.detectedStart=true;if(x.end)S.detectedEnd=true;if(x.ready){S.ready=true;S.calibrating=false}render();S.animTimer=setTimeout(next,x.ms)};next();
+    const next=()=>{const x=seq[i++];if(!x){S.calibrating=false;S.ready=true;S.phase='READY';S.calPos='normal';render();return}S.phase=x.phase;S.calPos=x.pos;S.calStep=x.p;if(x.start)S.detectedStart=true;if(x.end)S.detectedEnd=true;if(x.ready){S.ready=true;S.calibrating=false}render();if(x.ready){S.animTimer=null;return}S.animTimer=setTimeout(next,x.ms)};next();
   }
 
   function segmentWidth(windowW){return windowW*SEGMENT_RATIO}
-  function normalOffset(count,windowW){const segW=segmentWidth(windowW);const idx=1+(S.dmx/255)*(count-1);return windowW*.5-(idx+.5)*segW}
+  function normalOffset(count,windowW){const segW=segmentWidth(windowW);const idx=1+(S.filmDmx/255)*(count-1);return windowW*.5-(idx+.5)*segW}
   function calibrationOffset(count,windowW,pos){
     const segW=segmentWidth(windowW),sensorX=windowW*.5;
     let idx=1+(S.dmx/255)*(count-1);
@@ -157,7 +158,7 @@ const Module_Scroller = (() => {
     const win=document.getElementById(`scr-window-${id}`),film=document.getElementById(`scr-film-${id}`);if(!win||!film)return;
     const w=win.clientWidth||600,segW=segmentWidth(w);film.querySelectorAll('.scr-seg').forEach(s=>s.style.width=`${segW}px`);
     const off=S.calibrating?calibrationOffset(count,w,S.calPos):normalOffset(count,w);film.style.transform=`translateX(${off}px)`;film.classList.toggle('cal-move',S.calibrating);
-    const label=document.getElementById(`scr-axis-label-${id}`);if(label)label.textContent=S.calibrating?S.phase:`現在位置 DMX ${S.dmx}`;
+    const label=document.getElementById(`scr-axis-label-${id}`);if(label)label.textContent=S.calibrating?S.phase:(S.power?`位置 DMX ${S.filmDmx}`:`電源OFF / 位置保持 ${S.filmDmx}`);
     const sensor=document.getElementById(`scr-sensor-${id}`);const detectStart=S.phase==='START SEAL DETECTED';const detectEnd=S.phase==='END SEAL DETECTED';sensor?.classList.toggle('detect',detectStart||detectEnd);
   }
 
@@ -166,6 +167,7 @@ const Module_Scroller = (() => {
     const pct=Math.round(S.dmx/255*100),bin=S.dmx.toString(2).padStart(8,'0').replace(/(.{4})/g,'$1 ').trim();
     document.getElementById('scr-dmx').textContent=S.dmx;document.getElementById('scr-percent').textContent=`${pct}%`;document.getElementById('scr-read-dmx').textContent=S.dmx;document.getElementById('scr-binary').textContent=bin;
     const knob=document.getElementById('scr-knob'),fill=document.getElementById('scr-fill'),y=S.dmx/255*100;knob.style.bottom=`calc(${y}% - 25px)`;fill.style.height=`${y}%`;
+    if(S.power && S.ready && !S.calibrating) S.filmDmx=S.dmx;
     updateFilm('2',2);updateFilm('24',24);
     const pb=document.getElementById('scr-power');pb.classList.toggle('on',S.power);pb.textContent=S.power?(S.calibrating?'POWER ON / CALIBRATING…':'POWER ON / 電源OFF'):'POWER OFF / 電源投入';
     const st=document.getElementById('scr-status');st.textContent=`${S.phase}${S.detectedStart?' / START ✓':''}${S.detectedEnd?' / END ✓':''}`;st.classList.toggle('ready',S.ready);st.classList.toggle('run',S.calibrating);

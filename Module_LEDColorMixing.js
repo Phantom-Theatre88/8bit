@@ -39,8 +39,8 @@ window.Module_LEDColorMixing = {
       pointTitle: "RGBだけでも「白っぽい」は作れる",
       pointText: "RGBを全部点けると、白に近い色は作れます。でも、その白は「どんな白でも自然に見える」という意味ではありません。人物の肌、衣裳、淡い色では、RGBだけだと不自然に見えることがあります。",
       note: "入口：RGBは色作りの基本。ただし人物の肌、衣裳、淡い色では、RGBだけでは不自然に見えることがある。",
-      whiteScore: "△",
-      skinScore: "△",
+      whiteScore: "RGB混色",
+      skinScore: "機種依存",
       rangeScore: "基本"
     },
     rgbw: {
@@ -52,8 +52,8 @@ window.Module_LEDColorMixing = {
       pointTitle: "Whiteは白の質と明るさを補う",
       pointText: "RGBで作った白っぽさにWhiteを足すと、白や淡色の安定感を出しやすくなります。",
       note: "注意：White LEDの色味や演色性は機種によって違う。",
-      whiteScore: "○",
-      skinScore: "△〜○",
+      whiteScore: "補助色あり",
+      skinScore: "機種依存",
       rangeScore: "RGB + 白"
     },
     whiteTemp: {
@@ -65,8 +65,8 @@ window.Module_LEDColorMixing = {
       pointTitle: "Warm / Cool は白の色味を分ける",
       pointText: "Warm Whiteは電球っぽい暖かい白、Cool Whiteは青白い白として感じられやすい方向です。",
       note: "現場では、白の色温度が人物・衣裳・空間の印象に直結する。",
-      whiteScore: "◎",
-      skinScore: "○",
+      whiteScore: "補助色あり",
+      skinScore: "機種依存",
       rangeScore: "白の幅"
     },
     rgbal: {
@@ -78,22 +78,22 @@ window.Module_LEDColorMixing = {
       pointTitle: "Amber / Limeは肌色・淡色を助ける",
       pointText: "RGBだけでは作りにくい赤〜黄の間や、黄緑〜白寄りのニュアンスを補いやすくします。",
       note: "“色が増える”だけではなく、弱い部分を補うためのチャンネルとして見る。",
-      whiteScore: "○",
-      skinScore: "◎",
+      whiteScore: "補助色あり",
+      skinScore: "機種依存",
       rangeScore: "補助色あり"
     },
     seven: {
-      tab: "7色LED",
-      title: "7色LED｜表現の道具が増える",
+      tab: "多色LED",
+      title: "多色LED｜表現の道具が増える",
       subtitle: "RGBにWhite系、Amber、Lime、Cyanなどが加わると、白・淡色・色域の考え方が変わる。",
       enabled: ["r", "g", "b", "w", "ww", "cw", "a", "l", "c"],
       preset: { r: 90, g: 90, b: 100, w: 90, ww: 90, cw: 65, a: 80, l: 80, c: 55 },
-      pointTitle: "7色LEDは“派手な色が増える”だけではない",
+      pointTitle: "多色LEDは“派手な色が増える”だけではない",
       pointText: "色の点が増えると、RGBだけでは作りにくい白、肌色、淡い色、Cyan方向などを補いやすくなります。",
-      note: "これは実機の完全再現ではなく、色作りの考え方を掴むための地図。",
-      whiteScore: "◎",
-      skinScore: "◎",
-      rangeScore: "広い / 滑らか"
+      note: "9チャンネルの比較用モデル。実機の色数・構成・分光特性とは異なります。",
+      whiteScore: "補助色あり",
+      skinScore: "機種依存",
+      rangeScore: "概念色域"
     }
   },
 
@@ -164,7 +164,7 @@ window.Module_LEDColorMixing = {
     return `
       <div class="ledmix-right map-side">
         <div class="ledmix-panel-head">
-          <h2>色の地図｜このLED色はどの位置？</h2>
+          <h2>色の地図｜このLED色はどの位置？</h2><span>色度の概念図（実測CIE座標ではない）</span>
         </div>
 
         <div class="ledmix-cie-card">
@@ -190,11 +190,11 @@ window.Module_LEDColorMixing = {
         <div class="ledmix-legend">
           <div>
             <b>RGB三角形</b>
-            <span>Red / Green / Blue の3点を結んだ範囲。中央付近は白っぽく見えるが、白の質は別問題。</span>
+            <span>色度は光の色味、色域は作れる色の範囲。演色性は照らした物の色の見え方で、色度だけでは判断できない。</span>
           </div>
           <div>
             <b>補助色チャンネル</b>
-            <span>White、Amber、Lime、Cyanなどは、RGBだけでは作りにくい白・肌色・淡色を補う。</span>
+            <span>補助色は分光分布や混色の選択肢を変える。色域が広がるか、演色性が改善するかは実機の特性次第。</span>
           </div>
         </div>
 
@@ -447,19 +447,13 @@ window.Module_LEDColorMixing = {
     });
 
     const extended = host.querySelector('[data-role="extended-poly"]');
-    if (this.state.mode === "rgb") {
-      extended.style.opacity = "0";
-      extended.setAttribute("points", "86,58 24,14 22,86");
-    } else if (this.state.mode === "rgbw" || this.state.mode === "whiteTemp") {
-      extended.style.opacity = "1";
-      extended.setAttribute("points", "86,58 24,14 22,86 47,58 54,62 43,54");
-    } else if (this.state.mode === "rgbal") {
-      extended.style.opacity = "1";
-      extended.setAttribute("points", "86,58 74,53 46,28 24,14 22,86");
-    } else {
-      extended.style.opacity = "1";
-      extended.setAttribute("points", "86,58 74,53 46,28 24,14 18,54 22,86 47,58 54,62 43,54");
-    }
+    extended.style.opacity = this.state.mode === "rgb" ? "0" : "1";
+    const points = mode.enabled.map(ch => this.mapPoints[ch]).filter(Boolean);
+    const sorted = points.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    const cross = (o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+    const half = list => { const h=[]; for(const p of list){while(h.length>=2 && cross(h[h.length-2],h[h.length-1],p)<=0)h.pop();h.push(p);} return h; };
+    const hull = half(sorted).slice(0,-1).concat(half(sorted.slice().reverse()).slice(0,-1));
+    extended.setAttribute("points",hull.map(p=>p.join(",")).join(" "));
 
     const [r, g, b] = this.mixColor();
     const swatch = host.querySelector('[data-role="swatch"]');
@@ -467,12 +461,16 @@ window.Module_LEDColorMixing = {
     swatch.style.boxShadow = `0 0 0 1px rgba(0,0,0,.65), 0 0 38px rgba(${r},${g},${b},.56)`;
 
     host.querySelector('[data-role="rgb-readout"]').textContent =
-      `rgb(${r},${g},${b})`;
+      this.mixMapPosition() ? `rgb(${r},${g},${b})` : "消灯（色度なし）";
 
     const currentPoint = host.querySelector('[data-role="current-point"]');
 
     if (currentPoint) {
-      const [x, y] = this.mixMapPosition();
+      const position = this.mixMapPosition();
+      currentPoint.style.display = position ? "" : "none";
+      currentPoint.setAttribute("aria-hidden", String(!position));
+      if (!position) return;
+      const [x, y] = position;
       currentPoint.style.left = `${x}%`;
       currentPoint.style.top = `${y}%`;
       currentPoint.style.background = `rgb(${r}, ${g}, ${b})`;
@@ -501,7 +499,7 @@ window.Module_LEDColorMixing = {
     });
 
     if (total <= 0) {
-      return [43, 55];
+      return null;
     }
 
     return [
