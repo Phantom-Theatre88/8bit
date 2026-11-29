@@ -114,7 +114,7 @@ const Module_SimDmx = {
           </section>
           <section class="sd-panel sd-train">
             <div class="sd-train-head"><span class="sd-title">🚂 DMX通信列車</span><span class="sd-note">機関車 → 客車（最大512CH） → 車掌車｜発車すると右から左へ</span><button class="sd-go" id="simdmx-depart">▶ 次へ（発車）</button></div>
-            <div class="sd-track"><div class="sd-rails"></div><div id="simdmx-train-wagon-line" class="sd-consist"></div><div id="simdmx-speed-overlay" class="sd-overlay" hidden><b>この列車は、どれくらいの速さで走る？</b><br>最大512CHのデータを繰り返し送るよ。512CHの例では約44回／秒。次のページで速さを体験しよう。<br><button id="simdmx-speed-continue">次のページへ →</button></div></div>
+            <div class="sd-track"><div class="sd-rails"></div><div id="simdmx-train-wagon-line" class="sd-consist"></div><div id="simdmx-speed-overlay" class="sd-overlay" hidden><b>DMXは数字を繰り返し届ける</b><br>512CHの送信例では約44回／秒。実際の更新頻度は送信条件で変わるよ。次は数字でLEDの色を変えてみよう。<br><button id="simdmx-speed-continue">次のページへ →</button></div></div>
           </section>
           <section class="sd-bottom">
             <div class="sd-panel sd-faders"><div class="sd-title">フェーダーを動かして、客車の8bit波形を変えてみよう</div><div id="simdmx-multi-fader-container" class="sd-fader-row">${fadersHTML}</div></div>
@@ -136,8 +136,8 @@ const Module_SimDmx = {
           alert('機関車：BREAK → MAB → START CODE（通常0）。START CODEもスタート1bit・データ8bit・ストップ2bitの11bitスロットです。\n客車：各CHの入口がスタート1bit、内部が8bit、後部連結器がストップ2bit。\n車掌車：次のBREAKまでのMARK区間（MBB）の比喩。END CODEはありません。MBBの長さは0の場合もあります。');
         });
         document.getElementById('simdmx-speed-continue')?.addEventListener('click',()=>{
-          // 速度教材がまだ独立していないため、既存の別テーマへ誤誘導しない。
-          window.location.href='DmxSpeed.html';
+          // 次の正式教材はLED色混ぜ。
+          window.location.href='Top.html?tab=ledcolormix';
         });
         this.lastTime=performance.now();
         const loop=t=>{this.animationLoop(t);this.animationFrameId=requestAnimationFrame(loop)};
