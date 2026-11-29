@@ -5375,7 +5375,7 @@
     <script src="Module_Sim8Bit.js?v=20261110-sim8-16bit-nav"></script>
     <script src="Module_Sim16Bit.js?v=20261108-scr-fine-v3"></script>
     <link rel="stylesheet" href="next-ui-sim16bit.css?v=20261110-no-teacher-cushion">
-    <script src="Module_SimDmx.js?v=dmx-teacher-type-20261015"></script>
+    <script src="Module_SimDmx.js?v=20261129-dmx-standard"></script>
     <script src="Module_LEDColorMixing.js?v=cie-img-vivid1"></script>
     <script src="Module_NetIpAddress.js?v=network-layout-v0-4-ip"></script>
     <script src="Module_NetArtNet.js?v=network-layout-v0-3-1"></script>
@@ -5426,7 +5426,7 @@ body { }
 <body class="eightbit-unified-width eightbit-console">
 
 <div id="shared-console-header-root"></div>
-<script src="next-ui-console-header.js?v=electric-complete-20261129"></script>
+<script src="next-ui-console-header.js?v=20261129-dmx-standard"></script>
 
 <div class="main-tab-container next-ui-module-tabs" id="next-ui-module-tabs" aria-hidden="true">
     <button class="main-tab-btn tab-dimmer active" id="main-tab-sim8bit">8-bit 調光卓</button>
@@ -5472,7 +5472,7 @@ body { }
     const explanationData = {
         'sim8bit': `<strong>【8-bit 調光卓：まず左のフェーダーを動かす】</strong><br>まず左のフェーダーを上下に動かします。フェーダーの位置が 0〜255 のDMX値に変わり、その値によって見た目の明るさが変わることを確認します。0 は消灯、255 は最大です。下の8桁表示は、今のDMX値を0/1の形で見たものです。8-bitでは、8個の0/1の組み合わせで0〜255を表します。<br><strong>【8-bit 調光卓：カーブを切り替える】</strong><br>下のカーブ切替では、同じDMX値でも明るさの変化が変わることを比べます。直線は直線的な出力カーブ。このページのカーブは、直線と立ち上がりのゆっくりな教材用の例です。フェーダーの数値が、そのまま人間の目に感じる明るさになるわけではないことを知る入口として扱います。`,
         'sim16bit': `<strong>【16-bit 調光卓：まずCoarseで大きく動かす】</strong><br>まずCoarseを動かして、大きな段の変化を確認します。Coarseは上位8bitで、16-bit値の大きな位置を決めます。次にFineを動かすと、その段の中をさらに細かく追い込めます。<br><strong>【16-bit 調光卓：上位8bitと下位8bitを見る】</strong><br>16bit Total は Coarse × 256 + Fine で求めます。16-bitでは、16個の0/1の組み合わせで0〜65,535を表します。Moving HeadのPAN/TILTなど、8-bitだけでは粗く見える位置制御を細かく扱うための入口です。`,
-        'simdmx': `<strong>【DMX512：512chをくり返し送り続ける信号】</strong><br>DMX512は、1番から512番までのチャンネル値を順番に送り続ける信号です。値が変わっていなくても、同じ並びを約1秒間に42回くり返して送ります。受け取る機材は、自分に必要なチャンネル番号の値を読み取って動きます。`,
+        'simdmx': `<strong>【DMX512：最大512chをくり返し送り続ける信号】</strong><br>DMX512は、最大512chの値を順番にくり返し送る信号です。値が変わらなくても送信します。512chを250kbit/sで追加待ち時間なしに送る場合、約44回／秒です。実際の更新頻度は送信条件で変わります。受け取る機材は、自分に必要なチャンネル番号の値を読み取って動きます。`,
         'ledcolormix': `<strong>【LED色混ぜ：RGBで白は作れるのか】</strong><br>RGBを全部点けると白に近い色は作れます。ただし、その白がどんな場面でも自然に見えるとは限りません。人物の肌、衣裳、淡い色では、RGBだけだと不自然に見えることがあります。この教材では、RGB、White、Warm White、Cool White、Amber、Lime、Cyanなどのチャンネルをフェーダーで操作し、色地図上で現在の色の位置を確認しながら、LED灯具の色作りの考え方を学びます。`,
         'scroller': `<strong>【Scroller：同じ8-bitでも色数でフィルム長が変わる】</strong><br>2色と24色で1色ぶんの物理幅は同じです。STARTシールも同じ位置から始まります。24色は色数が多いぶんフィルム全体が長くなり、ENDシールだけ遠くなります。<br><strong>【Calibration：電源投入でSTART / ENDを探す】</strong><br>POWERを入れると自動で横移動を開始し、透過センサーがSTARTシール、続いてENDシールを検出します。`,
         'movinghead': `<strong>【Moving Head：PAN/TILT、キャリブレーション、16-bit位置制御】</strong><br>ムービングヘッドのPAN/TILT可動域、電源投入時のキャリブレーション、Start/End検出、キャリブレーションエラー、そして8-bitと16-bitの位置分解性能差を学ぶ教材です。16-bit比較では、8-bitでは狙った位置に止まりにくいこと、Fine値によって狙った位置へ細かく近づけられることを、ゴースト表示で確認できます。`,

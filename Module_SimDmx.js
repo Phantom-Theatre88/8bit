@@ -98,7 +98,7 @@ const Module_SimDmx = {
           </section>
           <section class="sd-panel sd-train">
             <div class="sd-train-head"><span class="sd-title">🚂 DMX通信列車</span><span class="sd-note">機関車 → 客車（最大512CH） → 車掌車｜発車すると右から左へ</span><button class="sd-go" id="simdmx-depart">▶ 次へ（発車）</button></div>
-            <div class="sd-track"><div class="sd-rails"></div><div id="simdmx-train-wagon-line" class="sd-consist"></div><div id="simdmx-speed-overlay" class="sd-overlay" hidden><b>この列車は、どれくらいの速さで走る？</b><br>DMX512ではデータを繰り返し送っているよ。通信の速さと更新頻度の違いは次のページで学ぼう。<br><button id="simdmx-speed-continue">次のページへ →</button></div></div>
+            <div class="sd-track"><div class="sd-rails"></div><div id="simdmx-train-wagon-line" class="sd-consist"></div><div id="simdmx-speed-overlay" class="sd-overlay" hidden><b>この列車は、どれくらいの速さで走る？</b><br>DMX512では最大512CHのデータを繰り返し送るよ。512CHの送信例は約44回／秒。通信速度と更新頻度の違いは次のページで学ぼう。<br><button id="simdmx-speed-continue">次のページへ →</button></div></div>
           </section>
           <section class="sd-bottom">
             <div class="sd-panel sd-faders"><div class="sd-title">フェーダーを動かして、客車の8bit波形を変えてみよう</div><div id="simdmx-multi-fader-container" class="sd-fader-row">${fadersHTML}</div></div>
@@ -317,7 +317,7 @@ const Module_SimDmx = {
         const line=document.getElementById('simdmx-train-wagon-line');
         const track=document.querySelector('.simdmx-v2 .sd-track');
         if(!line||!track)return;
-        // 約44Hzはフレーム更新頻度の理論値。CSS上の移動速度とは異なる。
+        // 約44Hzは512データスロット・250kbit/s・追加MARKなしの送信例。画面更新速度とは異なる。
         this.trainPosition-=210*delta;
         const width=line.scrollWidth;
         if(this.trainPosition < -width)this.trainPosition=track.clientWidth;

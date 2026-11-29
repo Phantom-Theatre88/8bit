@@ -23,9 +23,9 @@ body.dmx-speed-next-ui .screen{min-height:200px}
 <link rel="stylesheet" href="next-ui-signal-shared.css?v=20261129-step1">
 </head><body class="eightbit-unified-width dmx-speed-next-ui">
 <div id="shared-console-header-root"></div>
-<script src="next-ui-console-header.js?v=electric-complete-20261129"></script>
+<script src="next-ui-console-header.js?v=20261129-dmx-standard"></script>
 <main class="shell dmx-live-shell" aria-labelledby="lesson-title">
-<section class="panel dmx-live-intro"><div><h1 id="lesson-title">DMXの通信速度</h1><p>前のページで見た512CHの通信列車。実際は、<strong>約23ミリ秒で1周</strong>して、また先頭から送信する。目で追えるかな？</p></div><div class="dmx-live-facts"><div><span>通信速度</span><strong>250kbit/s</strong></div><div><span>512CHを送る時間</span><strong>約23ms</strong></div><div><span>1秒間の繰り返し</span><strong>約44回</strong></div></div></section>
+<section class="panel dmx-live-intro"><div><h1 id="lesson-title">DMXの通信速度</h1><p>前のページで見た通信列車。512CHを送る例では、<strong>約23ミリ秒で1周</strong>して、また先頭から送信する。通信速度と更新頻度は別のものだよ。</p></div><div class="dmx-live-facts"><div><span>通信速度</span><strong>250kbit/s</strong></div><div><span>512CHの送信周期（例）</span><strong>約23ms</strong></div><div><span>更新頻度（例）</span><strong>約44回</strong></div></div></section>
 <section class="panel dmx-live-main"><div class="dmx-live-heading"><div><h2>実際の速さを体験しよう</h2><p>止めずに見ていると、通信は絶えず繰り返される。</p></div><div class="dmx-live-controls"><button class="btn active" type="button" id="live-toggle" aria-pressed="true">Ⅱ 停止</button><button class="btn" type="button" id="live-wave-toggle" aria-expanded="false" aria-controls="live-wave-details">波形を見る</button></div></div>
 <div class="dmx-live-track" aria-label="1秒間に約44回通過するDMX通信列車の観察画面">
 <div class="dmx-live-recognizer"><span class="dmx-live-led" id="live-led" aria-hidden="true"></span><span>受信側の認識ポイント</span><small>CH1 のデータ値：192 / 255（教材用）</small></div>
@@ -33,9 +33,9 @@ body.dmx-speed-next-ui .screen{min-height:200px}
 <div class="dmx-live-train" aria-hidden="true"><span class="dmx-live-engine">🚂</span><span>BREAK</span><span>CH1</span><span>CH2</span><span>…</span><span>CH511</span><span>CH512</span></div>
 <div class="dmx-live-track-label">512CHのデータをまとめて1周期として表示（模式図）</div>
 </div>
-<div class="dmx-live-results"><div><span>1秒間に通過した回数</span><strong id="live-counter">0</strong><small>回 / 直近1秒</small></div><div><span>累計の送信周期</span><strong id="live-total">0</strong><small>回（再生中）</small></div><div><span>送信周期</span><strong>22.7<small>ms</small></strong><small>理論上の最短条件</small></div></div>
+<div class="dmx-live-results"><div><span>直近1秒の送信回数（模擬）</span><strong id="live-counter">0</strong><small>回 / 再生中の直近1秒</small></div><div><span>累計の送信周期</span><strong id="live-total">0</strong><small>回（再生中）</small></div><div><span>送信周期</span><strong>22.7<small>ms</small></strong><small>250kbit/s・追加MARKなし</small></div></div>
 <p class="dmx-live-note">実時間の約44Hzに基づくシミュレーション。iPadの画面更新速度には限界があるため、列車や認識ランプの44回すべてを正確な光の点滅として表示するものではありません。認識ランプは教育用で、実機Nodeの状態表示とは異なります。</p>
-<details id="live-wave-details" class="dmx-live-details"><summary>通信の細かい時間を確認する（詳細説明）</summary><div class="dmx-live-detail-body"><p>DMXは250kbit/sなので1bitは4µs。1スロットは11bitで44µs。512CH＋START CODEの513スロット、BREAK 88µs、MAB 8µsの場合、合計22,668µs（22.668ms）、約44.1回/秒です。実際の出力周期は機器や追加のMARK時間などによって変わります。</p><svg viewBox="0 0 730 120" role="img" aria-label="BREAKから次のBREAKまでのDMX送信タイミングの概念図"><rect x="8" y="30" width="28" height="55" fill="#b75e81"/><rect x="38" y="30" width="17" height="55" fill="#c2a661"/><rect x="57" y="30" width="32" height="55" fill="#926ce2"/><rect x="91" y="30" width="630" height="55" fill="#1c7891"/><g fill="#fff" font-size="15"><text x="8" y="20">BREAK</text><text x="58" y="106">START</text><text x="240" y="65">CH1 → CH2 → … → CH512</text></g></svg><p>これは通信枠の時間比を単純化した図。実際のビット波形は複雑で、受信側が連続して解析します。</p></div></details>
+<details id="live-wave-details" class="dmx-live-details"><summary>通信の細かい時間を確認する（詳細説明）</summary><div class="dmx-live-detail-body"><p>標準ビットレート250kbit/sでは1bitは4µs、1スロットは11bitで44µs。送信側の最小BREAK 92µs、MAB 12µs、START CODE＋512CHの513スロット、追加MARK時間なしの場合、92＋12＋513×44＝22,676µs（22.676ms）、約44.1回／秒です。受信側の最低認識条件はBREAK 88µs、MAB 8µsで、送信条件とは異なります。規格表の代表値は22.7ms・44回／秒。スロット数、ビットレート、追加MARK時間によって実際の周期は変わります。</p><svg viewBox="0 0 730 120" role="img" aria-label="BREAKから次のBREAKまでのDMX送信タイミングの概念図"><rect x="8" y="30" width="28" height="55" fill="#b75e81"/><rect x="38" y="30" width="17" height="55" fill="#c2a661"/><rect x="57" y="30" width="32" height="55" fill="#926ce2"/><rect x="91" y="30" width="630" height="55" fill="#1c7891"/><g fill="#fff" font-size="15"><text x="8" y="20">BREAK</text><text x="38" y="106" font-size="13">MAB</text><text x="64" y="20" font-size="13">START</text><text x="240" y="65">CH1 → CH2 → … → CH512</text></g></svg><p>時間比を省略した模式図です。<br>出典：<a href="https://tsp.esta.org/tsp/documents/docs/ANSI%20E1.11%20-%202024.pdf" target="_blank" rel="noopener noreferrer">ANSI E1.11-2024（ESTA公式）</a> 第8章、Table 6・7（p.16）。</p></div></details>
 </section>
 <section class="panel dmx-live-teacher"><img src="assets/wave_teacher_transparent.svg" alt="8bitの先生"><div><h2>先生のひとこと</h2><p>「フェーダーを止めても、DMXは同じデータを何度も送り続けるんだ。現場ではNodeのランプが通信状態を確認する手掛かりになるよ。でも実機のランプは44Hzをそのまま光らせているとは限らないんだ。そして、反応の速いLEDでは、また別の工夫が必要になることもあるよ。」</p></div></section>
 </main>
@@ -75,8 +75,8 @@ body.dmx-speed-next-ui>.dmx-live-shell{display:grid;grid-template-rows:auto minm
   const toggle=document.getElementById("live-toggle");
   const details=document.getElementById("live-wave-details");
   const detailButton=document.getElementById("live-wave-toggle");
-  const packetMs=22.668; // BREAK 88us + MAB 8us + 513 x 44us
-  let running=true, elapsed=0, last=0, count=0, secondsWindow=0, windowPackets=0;
+  const packetMs=(92+12+513*44)/1000; // ANSI E1.11-2024 Table 6; nominal 250 kbit/s, no additional MARK
+  let running=true, elapsed=0, last=null, count=0, windowPackets=0;
   function paint(){
     counter.textContent=String(windowPackets);
     totalEl.textContent=String(count);
@@ -84,19 +84,17 @@ body.dmx-speed-next-ui>.dmx-live-shell{display:grid;grid-template-rows:auto minm
     toggle.classList.toggle("active",running);
     toggle.setAttribute("aria-pressed",String(running));
   }
-  toggle.addEventListener("click",()=>{running=!running;last=0;paint();});
+  toggle.addEventListener("click",()=>{running=!running;last=null;paint();});
   detailButton.addEventListener("click",()=>{details.open=!details.open;});
   details.addEventListener("toggle",()=>{detailButton.setAttribute("aria-expanded",String(details.open));});
-  document.addEventListener("visibilitychange",()=>{last=0;}); // Don't count background time.
+  document.addEventListener("visibilitychange",()=>{last=null;}); // Don't count background time.
   function frame(t){
-    if(!last)last=t;
-    const dt=Math.min(100,t-last);last=t;
-    if(running){
+    if(last===null)last=t;
+    const dt=Math.max(0,t-last);last=t;
+    if(running && !document.hidden){
       elapsed+=dt;
-      secondsWindow+=dt;
-      const next=Math.floor(elapsed/packetMs);
-      if(next>count)count=next;
-      if(secondsWindow>=1000){windowPackets=Math.round(1000/packetMs);secondsWindow%=1000;}
+      count=Math.floor(elapsed/packetMs);
+      windowPackets=count-Math.floor(Math.max(0,elapsed-1000)/packetMs);
       const phase=(elapsed%packetMs)/packetMs;
       // Display sampling is not a physical 44Hz strobe; the true cadence is in the counters.
       led.style.opacity=String(.22+.78*(192/255)*(phase<.32?1:.42));
