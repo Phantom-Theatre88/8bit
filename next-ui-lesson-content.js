@@ -28,7 +28,8 @@
     },
     ledcolormix: {
       title: 'LED色混ぜ',
-      sub: 'RGBと補助色チャンネルを操作し、色域と白の質の違いを見る。',
+      sub: 'フェーダーを動かし、光の色と色の地図を比べよう。',
+      bottomLayout: 'two',
       explain: [
         '<b>RGB</b>の割合で色相と彩度を作ります。',
         '<b>White</b>系チャンネルは、白や肌色の見え方を補います。',
@@ -141,7 +142,7 @@
       : '';
     const teacherSpeechId = key === 'netipaddress'
       ? ' id="netipaddress-teacher-speech"'
-      : '';
+      : key === 'ledcolormix' ? ' id="ledmix-teacher-speech"' : '';
     let titleExtra = '';
     if (key === 'ledcolormix' && window.Module_LEDColorMixing?.getModeControlsHTML) {
       titleExtra = window.Module_LEDColorMixing.getModeControlsHTML();
@@ -152,16 +153,17 @@
     if (['netartnet', 'netbroadcast', 'netsacn'].includes(key)) {
       titleExtra = `<div class="network-title-tools" data-network-tools="${key}"><div data-network-speed-slot="${key}"></div><button class="network-expand-button" type="button" data-network-expand="${key}" aria-label="ネットワークシミュレーションを拡大">⛶ 拡大</button></div>`;
     }
-    const explain = lesson.explain.map(item => `<div>${item}</div>`).join('');
+    const two = lesson.bottomLayout === 'two';
+    const explain = key === 'ledcolormix' ? '<div data-ledmix-explain></div><div data-ledmix-concept></div>' : lesson.explain.map(item => `<div>${item}</div>`).join('');
     const remember = lesson.remember.map(item => `<div class="common-remember-item">${item}</div>`).join('');
     return `
       <div class="common-lesson-page ${key}-page">
         <header class="common-page-titlebar"><div class="common-page-heading"><h1 class="common-page-title">${lesson.title}</h1><div class="common-page-sub">${lesson.sub}</div></div>${titleExtra}</header>
         <section class="common-page-main ${key}-main${networkClass}">${moduleHTML}</section>
-        <section class="common-page-bottom">
+        <section class="common-page-bottom${two ? ' common-page-bottom-two' : ''}">
           <section class="common-bottom-card"><h2 class="common-bottom-title">▤ 解説</h2><div class="common-explain-list"${networkExplainId}>${explain}</div></section>
           <section class="common-bottom-card common-teacher-card"><img class="common-teacher-img" src="assets/analog_teacher_pointing.webp" alt="照明教材の先生"><div class="common-teacher-copy"><h3>先生のひとこと</h3><div class="common-teacher-speech"${teacherSpeechId}>${lesson.teacher}</div></div></section>
-          <section class="common-bottom-card common-remember-card"><h2 class="common-bottom-title">♙ 覚えておこう</h2><div class="common-remember-list">${remember}</div><div class="common-tip">⚡ 操作TIP<br>${lesson.tip}</div></section>
+          ${two ? '' : `<section class="common-bottom-card common-remember-card"><h2 class="common-bottom-title">♙ 覚えておこう</h2><div class="common-remember-list">${remember}</div><div class="common-tip">⚡ 操作TIP<br>${lesson.tip}</div></section>`}
         </section>
         <footer class="common-page-footer"><span>8bit Lighting Theatre　v3.0.1</span><span>${lesson.footer}</span></footer>
       </div>`;
