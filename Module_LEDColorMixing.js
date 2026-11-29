@@ -187,23 +187,6 @@ window.Module_LEDColorMixing = {
           </div>
         </div>
 
-        <div class="ledmix-legend">
-          <div>
-            <b>RGB三角形</b>
-            <span>色度は光の色味、色域は作れる色の範囲。演色性は照らした物の色の見え方で、色度だけでは判断できない。</span>
-          </div>
-          <div>
-            <b>補助色チャンネル</b>
-            <span>補助色は分光分布や混色の選択肢を変える。色域が広がるか、演色性が改善するかは実機の特性次第。</span>
-          </div>
-        </div>
-
-        <div class="ledmix-point-card map-point-card">
-          <b>POINT</b>
-          <h3 data-role="point-title">${this.modes[this.state.mode].pointTitle}</h3>
-          <p data-role="point-text">${this.modes[this.state.mode].pointText}</p>
-          <div data-role="mode-note">${this.modes[this.state.mode].note}</div>
-        </div>
 
       </div>
     `;
@@ -242,11 +225,7 @@ window.Module_LEDColorMixing = {
             <h3 data-role="mode-title">${mode.title}</h3>
             <p data-role="mode-text">${mode.subtitle}</p>
 
-            <div class="ledmix-quality-grid">
-              <div class="ledmix-quality"><span>白の作りやすさ</span><b data-role="white-score">${mode.whiteScore}</b></div>
-              <div class="ledmix-quality"><span>肌色・淡色</span><b data-role="skin-score">${mode.skinScore}</b></div>
-              <div class="ledmix-quality"><span>色域イメージ</span><b data-role="range-score">${mode.rangeScore}</b></div>
-            </div>
+
           </div>
         </div>
 
@@ -398,15 +377,19 @@ window.Module_LEDColorMixing = {
 
     host.querySelector('[data-role="mode-title"]').textContent = mode.title;
     host.querySelector('[data-role="mode-text"]').textContent = mode.subtitle;
-    host.querySelector('[data-role="white-score"]').textContent = mode.whiteScore;
-    host.querySelector('[data-role="skin-score"]').textContent = mode.skinScore;
-    host.querySelector('[data-role="range-score"]').textContent = mode.rangeScore;
-    host.querySelector('[data-role="point-title"]').textContent = mode.pointTitle;
-    host.querySelector('[data-role="point-text"]').textContent = mode.pointText;
-    const modeNote = host.querySelector('[data-role="mode-note"]');
-    if (modeNote) {
-      modeNote.textContent = mode.note;
-    }
+    const explain = page.querySelector('[data-ledmix-explain]');
+    const concept = page.querySelector('[data-ledmix-concept]');
+    const teacher = page.querySelector('#ledmix-teacher-speech');
+    const teaching = {
+      rgb: ['RGBの光を重ねると白に近い光を作れます。ただし白く見えることと演色性は別です。','まずR・G・Bを1本ずつ下げてみよう。色がどう変わる？ 次にRGBWと比べてみよう。'],
+      rgbw: ['Whiteを加えると白や淡色の混色の選択肢が増えます。白の色味や演色性は灯具によって異なります。','RGBを下げてWhiteだけを上げてみよう。色の地図と混色結果を見比べてね。'],
+      whiteTemp: ['Warm Whiteは暖かい白、Cool Whiteは青白い方向の光。白の色味を調整できます。','WWとCWを交互に上げてみよう。舞台の朝と夕方では、どちらの白を使いたい？'],
+      rgbal: ['AmberとLimeは赤〜黄、黄緑〜淡色方向の混色を補います。効果は実機の分光特性によります。','AmberとLimeを1本ずつ動かして、現在色がどちらへ移動するか見てみよう。'],
+      seven: ['多色LEDは混色の選択肢を増やします。これは9CHの比較モデルで、実機の構成や色域は機種ごとに異なります。','同じような色を別のチャンネルの組み合わせで作ってみよう。実機の光の質は照らした物でも確かめてね。']
+    }[this.state.mode];
+    if(explain) explain.textContent=teaching[0];
+    if(concept) concept.textContent='色度＝光の色味、色域＝作れる色の範囲。演色性＝照らされた物の色の見え方。色度図だけで演色性は判断できません。';
+    if(teacher) teacher.textContent=teaching[1];
 
     host.querySelectorAll("[data-channel-row]").forEach((row) => {
       const ch = row.dataset.channelRow;
