@@ -30,6 +30,21 @@ body.wave-next-ui .meter-teacher .teacher-speech{flex:1}
 body.wave-next-ui .rms-intro{color:#ffcf83}
 @media(max-width:959px),(orientation:portrait){body.wave-next-ui .meter-view{grid-template-columns:1fr}.meter-cards{grid-template-columns:1fr 1fr}}
 body.wave-next-ui .wave-lesson-tabs{display:flex;gap:4px;align-items:center}body.wave-next-ui .teacher-next{margin:6px 0 0;color:#f0e2b5;font-size:16px;line-height:1.4}body.wave-next-ui .teacher-next p{margin:0 0 5px}body.wave-next-ui .teacher-next button,body.wave-next-ui #teacherWaveBack{display:block;width:100%;border-color:#e7ac58;background:#493725;color:#ffe0a6;padding:7px 8px;min-height:40px;font-size:16px;text-align:left;font-weight:700;white-space:normal}body.wave-next-ui .meter-teacher-copy{min-width:0;flex:1}body.wave-next-ui .meter-teacher-copy h3{margin:0 0 5px;color:#ffd078}body.wave-next-ui #teacherWaveBack{margin-top:6px}body.wave-next-ui .wave-view-actions{justify-content:flex-end}body.wave-next-ui .wave-lesson-tabs button{white-space:nowrap}body.wave-next-ui .lesson-bottom>.teacher{overflow:visible!important}body.wave-next-ui .teacher-next button:focus-visible,body.wave-next-ui #teacherWaveBack:focus-visible{outline:2px solid #ffda8c;outline-offset:2px}
+/* Preserve canonical 220px footer: question replaces the old speech, not an extra paragraph. */
+body.wave-next-ui #waveBottom .teacher-copy{align-self:center;padding-bottom:5px!important}
+body.wave-next-ui #waveBottom .teacher-next{margin:7px 0 0}
+body.wave-next-ui #waveBottom .teacher-next button{min-height:38px;padding:5px 8px;line-height:1.35}
+body.wave-next-ui #waveBottom .explain-list{gap:3px;line-height:1.4}
+body.wave-next-ui #waveBottom .teacher-character{min-height:0}
+body.wave-next-ui #waveBottom .teacher-speech{margin:0}
+body.wave-next-ui #waveBottom .teacher{grid-template-columns:clamp(100px,9vw,130px) minmax(0,1fr)!important}
+@media (orientation:landscape) and (min-width:960px){
+body.wave-next-ui.eightbit-unified-width>.app:has(#meterView:not([hidden])){grid-template-rows:42px 70px minmax(0,1fr)!important}
+body.wave-next-ui #meterView{overflow:auto;align-items:start}
+body.wave-next-ui #meterView .meter-digits{font-size:clamp(19px,2.25vw,32px)}
+}
+@media (orientation:portrait),(max-width:959px){body.wave-next-ui #waveBottom .teacher{grid-template-columns:110px minmax(0,1fr)!important}}
+@media (orientation:landscape) and (min-width:960px) and (max-height:650px){body.wave-next-ui.eightbit-unified-width{height:auto!important;max-height:none!important;min-height:100dvh!important;overflow:auto!important}body.wave-next-ui.eightbit-unified-width>.app{flex:none!important;grid-template-rows:42px 70px minmax(290px,1fr) 220px!important}body.wave-next-ui.eightbit-unified-width>.app:has(#meterView:not([hidden])){grid-template-rows:42px 70px auto!important}}
 </style></head>
 <body class="wave-next-ui eightbit-unified-width">
 <div id="shared-console-header-root"></div>
@@ -45,9 +60,9 @@ body.wave-next-ui .wave-lesson-tabs{display:flex;gap:4px;align-items:center}body
 </aside>
 </section>
 <section class="lesson-bottom" id="waveBottom">
-<section class="panel bottom-explain"><h3>波の読みかた</h3><div class="explain-list"><span><strong>横＝時間</strong>。右へ進むほど後の時刻。</span><span><strong>山と谷は逆向き</strong>。谷でも電圧があります。</span><span><strong>0Vを通るところ</strong>で、向きが切り替わります。</span><span>msは時間の単位。1ms＝1秒の1000分の1。</span><span class="rms-intro">交流100Vは実効値。山は約＋141V、谷は約−141V。</span></div></section>
+<section class="panel bottom-explain"><h3>波の読みかた</h3><div class="explain-list"><span><strong>横＝時間</strong>。1msは1秒の1000分の1。</span><span><strong>縦＝瞬時電圧</strong>。山と谷は逆向き。</span><span><strong>0V</strong>で電圧の向きが切り替わる。</span><span>赤い点を動かし、電圧を読もう。</span></div></section>
 <section class="panel equipment"><h3>日本では、地域でHzが違う</h3><p><strong>東京は50Hz、大阪は60Hz。</strong><br>同じ100Vでも、波を繰り返す速さが違います。</p><p>昔の一部の時計は進み方、テープレコーダーは音の高さが変わるため、50／60Hzの切り替えや調整が必要でした。</p><p class="equipment-check">機材を持ち込むときは、対応するHzも確認。</p></section>
-<section class="eightbit-shared-teacher panel teacher"><img class="teacher-character" src="assets/wave_teacher_transparent.svg?v=teacher-standard-20261014" alt="照明教材の先生" decoding="async"><div class="teacher-copy"><h3>先生のひとこと</h3><p id="teacherSpeech" class="teacher-speech">赤い点を動かして、<br>山・谷・0を見てみよう。</p><div class="teacher-next"><p>でも、波の山は約141V。どうして100Vの電源と呼ぶんだろう？</p><button id="teacherMeterNext" type="button">交流100Vの意味を見てみよう →</button></div></div></section>
+<section class="eightbit-shared-teacher panel teacher"><img class="teacher-character" src="assets/wave_teacher_transparent.svg?v=teacher-standard-20261014" alt="照明教材の先生" decoding="async"><div class="teacher-copy"><h3>先生のひとこと</h3><p id="teacherSpeech" class="teacher-speech">山は約141V。どうして100Vの電源と呼ぶんだろう？</p><div class="teacher-next"><button id="teacherMeterNext" type="button">交流100Vの意味を見る →</button></div></div></section>
 </section>
 <section class="meter-view" id="meterView" hidden aria-label="実効値と測定器の比較">
 <section class="panel"><h2>交流100Vとは、どの数字？</h2><svg class="meter-scope" id="meterScope" viewBox="0 0 560 260" role="img" aria-label="実効値100Vの正弦波と最大値141.4V"></svg><p><strong>実効値（RMS）100V</strong>とは、抵抗に直流100Vと同じ発熱を生じる交流の大きさです。山の最大値は約141.4V、谷は−141.4V。1周期の電圧の平均は0Vです。</p><p>オシロスコープは波形を見て、最大値や瞬時値などを読み取る道具です。</p><div class="meter-teacher"><img src="assets/wave_teacher_transparent.svg?v=teacher-standard-20261014" alt="先生"><div class="meter-teacher-copy"><h3>先生のひとこと</h3><p class="teacher-speech">100Vと141Vは矛盾しないよ。どの値を見ているのかが大切なんだ。</p><button id="teacherWaveBack" type="button">← 波形・周波数に戻る</button></div></div></section>
@@ -106,7 +121,7 @@ function render(){
  $('periodInfo').innerHTML=compare?'50Hz：1回20ms ／ 60Hz：約16.67ms':hz+'Hz：1秒に'+hz+'回 ／ 1回'+(hz===50?'20':'約16.67')+'ms';
  document.querySelectorAll('[data-hz]').forEach(b=>b.setAttribute('aria-pressed',String(!compare&&+b.dataset.hz===hz)));
  $('compareHz').setAttribute('aria-pressed',String(compare));
- $('teacherSpeech').innerHTML=compare?'同じ時間で、どちらの波が多く繰り返すかな？':'赤い点を動かして、<br>山・谷・0を見てみよう。';
+ $('teacherSpeech').innerHTML=compare?'波の速さは違うね。でも、山はどちらも約141V。なぜ100Vなのかな？':'山は約141V。どうして100Vの電源と呼ぶんだろう？';
  draw();
 }
 function readCursor(){
