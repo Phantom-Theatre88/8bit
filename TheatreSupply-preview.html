@@ -5,15 +5,32 @@
 @media(orientation:landscape) and (min-width:960px) and (min-height:760px){.theatre-app{height:calc(100dvh - 62px)}}
 @media(orientation:portrait),(max-width:959px),(max-height:759px){.theatre-app{height:auto;grid-template-rows:auto auto auto auto}.work{grid-template-columns:1fr}.controls{overflow:visible}.scene-area{aspect-ratio:3/2}.theatre-app .lesson-bottom{grid-template-columns:1fr}.theatre-app .teacher-character{height:130px}}
 @media(prefers-reduced-motion:reduce){.scene-area *{transition:none!important}}
+/* Page-local fit: combine redundant group headings into breaker labels.
+   Preserve font sizes, 40px device controls, 44px breakers and shared footer. */
+body.singlephase-next-ui .theatre-app .controls{padding:8px;gap:6px;min-height:0;overflow:visible;justify-content:center}
+.theatre-app .controls .master-row{display:grid;min-width:0}
+.theatre-app .controls .group{padding:5px;gap:5px;flex:none}
+.theatre-app .controls .breaker{width:100%;min-width:0;min-height:44px;font-size:16px;padding:4px 8px;line-height:1.25}
+.theatre-app .controls .lever{min-width:64px;flex:none;padding:3px 7px}
+.theatre-app .controls .ops{flex-wrap:nowrap;gap:5px}
+.theatre-app .controls .ops button{min-height:40px;min-width:0;padding:4px 3px;font-size:16px;line-height:1.25;white-space:nowrap}
+.theatre-app .controls .utility-row{flex:none}
+@media(orientation:landscape) and (min-width:960px) and (min-height:760px){
+ body.singlephase-next-ui .theatre-app{height:auto;min-height:calc(100dvh - 62px);grid-template-rows:42px 72px minmax(444px,1fr) 220px}
+ body.singlephase-next-ui .theatre-app .work{min-height:444px}
+}
+@media(orientation:portrait),(max-width:959px),(max-height:759px){
+ body.singlephase-next-ui .theatre-app .controls{justify-content:flex-start}
+}
 </style></head><body class="singlephase-next-ui eightbit-unified-width"><div id="shared-console-header-root"></div><script src="next-ui-console-header.js?v=f49adb8"></script>
 <main class="theatre-app"><header class="topbar"><h1>⚡ 劇場の電気はどこから来るの？</h1><a class="preview-back" href="TheatrePower-preview.html">◀ 劇場の電源と分配</a></header>
 <section class="wire-intro"><h2>受変電設備から、幹線を通って目的別の分電盤へ電気が届きます。</h2><p>ブレーカーで電源を供給し、舞台照明・客電・舞台機構・一般設備を操作してみよう。</p></section>
 <div class="work"><section class="panel controls" aria-label="電源と機器の操作">
-<button class="breaker" data-breaker="main" aria-pressed="true">主電源 <span class="lever">ON</span></button>
-<div class="group"><h3>① 照明系統</h3><button class="breaker" data-breaker="lighting" aria-pressed="false">照明ブレーカー <span class="lever">OFF</span></button><div class="ops"><button data-toggle="stage" aria-pressed="false">舞台照明</button><button data-toggle="house" aria-pressed="false">客電</button></div><small>公演演出に関わる照明</small></div>
-<div class="group"><h3>② 動力系統</h3><button class="breaker" data-breaker="motor" aria-pressed="false">動力ブレーカー <span class="lever">OFF</span></button><div class="ops"><button data-move="batten:-1">吊物 ↑</button><button data-move="batten:1">吊物 ↓</button></div><div class="ops"><button data-move="lift:-1">迫り ↑</button><button data-move="lift:1">迫り ↓</button></div><small>給電後に操作可能</small></div>
-<div class="group"><h3>③ 一般系統</h3><button class="breaker" data-breaker="general" aria-pressed="false">一般ブレーカー <span class="lever">OFF</span></button><div class="ops"><button data-toggle="rooms" aria-pressed="false">居室・廊下灯</button></div><small>楽屋・居室・廊下・コンセント</small></div>
-<div class="ops"><button class="aux" id="routes" aria-pressed="true">幹線表示</button><button class="aux" id="reset">リセット</button></div></section>
+<div class="master-row"><button class="breaker" data-breaker="main" aria-pressed="true">主電源 <span class="lever">ON</span></button></div>
+<div class="group"><button class="breaker" data-breaker="lighting" aria-pressed="false">① 照明系統 <span class="lever">OFF</span></button><div class="ops"><button data-toggle="stage" aria-pressed="false">舞台照明</button><button data-toggle="house" aria-pressed="false">客電</button></div></div>
+<div class="group"><button class="breaker" data-breaker="motor" aria-pressed="false">② 動力系統 <span class="lever">OFF</span></button><div class="ops"><button data-move="batten:-1">吊物 ↑</button><button data-move="batten:1">吊物 ↓</button></div><div class="ops"><button data-move="lift:-1">迫り ↑</button><button data-move="lift:1">迫り ↓</button></div></div>
+<div class="group"><button class="breaker" data-breaker="general" aria-pressed="false">③ 一般系統 <span class="lever">OFF</span></button><div class="ops"><button data-toggle="rooms" aria-pressed="false">居室・廊下灯</button></div></div>
+<div class="ops utility-row"><button class="aux" id="routes" aria-pressed="true">幹線表示</button><button class="aux" id="reset">リセット</button></div></section>
 <section class="panel stage-panel"><div class="flow" aria-label="電源供給の概念図"><div id="flow-main"><strong>受変電設備</strong><span>受電中</span></div><div id="flow-lighting" style="--branch:#edb34f"><strong>照明分電盤</strong><span>停止</span></div><div id="flow-motor" style="--branch:#62b6ef"><strong>動力分電盤</strong><span>停止</span></div><div id="flow-general" style="--branch:#79cf9c"><strong>一般分電盤</strong><span>停止</span></div></div>
 <div class="scene-area show-routes" id="scene"><svg viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="劇場断面図と各電源系統のモデル表示">
 <defs><radialGradient id="gold"><stop stop-color="#fffbd0" stop-opacity=".95"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient><linearGradient id="beam" x2="0" y2="1"><stop stop-color="#ffecaf" stop-opacity=".9"/><stop offset="1" stop-color="#ffbf46" stop-opacity=".16"/></linearGradient><clipPath id="stageclip"><path d="M180 250H668V790H180Z"/></clipPath></defs>
