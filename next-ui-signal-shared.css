@@ -42,19 +42,6 @@
 #panel-simdmx [id^="simdmx-label-"]{font-size:14px!important}
 #panel-simdmx .step-btn{min-width:32px;min-height:25px;font-size:15px!important}
 #panel-simdmx :is(.sd-go,#simdmx-details,#simdmx-speed-continue){font-size:16px!important;min-height:32px;padding:4px 9px}
-#panel-ledcolormix .ledmix-root{min-height:520px}
-#panel-ledcolormix :is(.ledmix-panel-head h2,.ledmix-point-card h3){font-size:18px!important}
-#panel-ledcolormix :is(.ledmix-panel-head span,.ledmix-channel-head span,.ledmix-point-card p,.ledmix-point-card div,.ledmix-legend span,.ledmix-legend b){font-size:14px!important;line-height:1.4}
-#panel-ledcolormix :is(.ledmix-mode-btn,.ledmix-channel-head b,.ledmix-channel-value){font-size:16px!important}
-#panel-ledcolormix :is(.ledmix-channel-label,.ledmix-channel-zero,.ledmix-mode-label){font-size:14px!important}
-#panel-ledcolormix .ledmix-channel-grid{overflow-x:auto!important;grid-template-columns:repeat(9,minmax(43px,1fr));gap:4px}
-#panel-ledcolormix .ledmix-channel-cell{padding:5px 3px;grid-template-rows:36px 26px minmax(110px,1fr) 20px}
-#panel-ledcolormix .ledmix-channel-label{white-space:normal;line-height:1.1;text-align:center}
-#panel-ledcolormix .ledmix-channel-cell.disabled .ledmix-channel-knob{opacity:.48!important}
-#panel-ledcolormix .map-side .ledmix-legend{flex:0 0 auto!important;height:auto!important;min-height:0!important;overflow:visible!important}
-#panel-ledcolormix .map-side .ledmix-point-card.map-point-card{flex:0 0 auto!important;height:auto!important;min-height:0!important;overflow:visible!important}
-#panel-ledcolormix .ledmix-right.map-side{overflow:auto!important}
-#panel-ledcolormix .map-side .ledmix-cie-card{min-height:220px!important}
 #panel-scroller .scr-root{grid-template-columns:minmax(180px,19%) minmax(0,1fr);grid-template-rows:minmax(250px,1fr) auto!important;min-height:525px;overflow:auto}
 #panel-scroller .scr-left-title,#panel-scroller .scr-percent{font-size:16px!important}
 #panel-scroller .scr-meta h3,#panel-scroller .scr-cal h3,#panel-scroller .scr-sense-note h3{font-size:18px!important;line-height:1.3}
@@ -120,3 +107,31 @@ body.dmx-speed-next-ui .dmx-live-track{min-height:160px}
  #panel-movinghead .movinghead-root{height:auto}
  body.dmx-speed-next-ui .dmx-live-recognizer{max-width:95%;white-space:normal;text-align:center}
 }
+
+/* LED lesson geometry only; common shell owns the footer and cards. */
+#panel-ledcolormix .common-lesson-page{--lesson-support-font-size:16px;--lesson-teacher-font-size:16px;grid-template-rows:auto minmax(0,1fr) 220px 24px}
+#panel-ledcolormix .common-page-title{font-size:clamp(22px,2.05vw,27px);line-height:1.25}
+#panel-ledcolormix .common-page-sub{font-size:16px;line-height:1.4}
+#panel-ledcolormix .ledmix-root{min-height:0;height:100%;padding:0;background:transparent}
+#panel-ledcolormix .ledmix-stage{min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;overflow:hidden!important}
+#panel-ledcolormix .ledmix-left.fader-side,#panel-ledcolormix .ledmix-right.map-side{padding:8px;gap:8px!important;overflow:hidden!important}
+#panel-ledcolormix .ledmix-left.fader-side .ledmix-output-card{flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;padding:8px;grid-template-columns:100px minmax(0,1fr);gap:10px}
+#panel-ledcolormix .ledmix-swatch{width:76px;height:76px}
+#panel-ledcolormix .ledmix-readout{font-size:14px}
+#panel-ledcolormix .ledmix-output-info h3,#panel-ledcolormix .ledmix-panel-head h2{font-size:18px!important}
+#panel-ledcolormix .ledmix-output-info p,#panel-ledcolormix .ledmix-channel-head span{font-size:16px!important;line-height:1.35}
+#panel-ledcolormix .ledmix-mode-label,#panel-ledcolormix .ledmix-panel-head span,#panel-ledcolormix .ledmix-channel-label,#panel-ledcolormix .ledmix-channel-zero{font-size:14px!important;line-height:1.25}
+#panel-ledcolormix .ledmix-mode-btn,#panel-ledcolormix .ledmix-channel-head b,#panel-ledcolormix .ledmix-channel-value{font-size:16px!important}
+#panel-ledcolormix .ledmix-channel-bank{padding:6px;gap:5px;min-height:0!important}
+#panel-ledcolormix .ledmix-channel-head{flex:0 0 auto;min-height:0;flex-wrap:wrap;gap:2px 8px}
+#panel-ledcolormix .ledmix-channel-grid{grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;overflow:visible!important}
+#panel-ledcolormix .ledmix-channel-cell{padding:3px;gap:3px;grid-template-rows:36px 26px minmax(0,1fr) 18px}
+#panel-ledcolormix .ledmix-channel-label{white-space:normal;overflow-wrap:anywhere;text-align:center}
+#panel-ledcolormix .ledmix-channel-slot{min-height:0;width:min(28px,100%)}
+#panel-ledcolormix .ledmix-channel-knob{max-width:calc(100% + 6px)}
+#panel-ledcolormix .map-side .ledmix-panel-head{flex:0 0 auto!important;min-height:0!important;padding-bottom:4px!important}
+#panel-ledcolormix .map-side .ledmix-cie-card{min-height:0!important;flex:1 1 0!important}
+#panel-ledcolormix .map-side .ledmix-cie-plot{width:94%!important;height:92%!important;max-width:none!important;max-height:none!important}
+#panel-ledcolormix .ledmix-point::after{font-size:14px;line-height:1.1;padding:2px 4px}
+@media(orientation:landscape) and (max-height:820px){#panel-ledcolormix .common-lesson-page{grid-template-rows:auto minmax(0,1fr) 184px 24px}}
+@media(orientation:portrait),(max-width:959px){#panel-ledcolormix .common-lesson-page{height:auto;grid-template-rows:auto auto auto auto;overflow:visible}#panel-ledcolormix .common-page-titlebar{flex-wrap:wrap}#panel-ledcolormix .common-page-titlebar .ledmix-mode-area{margin-left:0;flex-wrap:wrap}#panel-ledcolormix .ledmix-mode-tabs{flex-wrap:wrap}#panel-ledcolormix .common-page-main{height:auto;overflow:visible}#panel-ledcolormix .ledmix-stage{display:grid!important;grid-template-columns:minmax(0,1fr);overflow:visible!important}#panel-ledcolormix .ledmix-left,#panel-ledcolormix .ledmix-right{min-height:0}#panel-ledcolormix .ledmix-channel-grid{min-height:220px;grid-template-columns:repeat(9,minmax(0,1fr))}#panel-ledcolormix .map-side .ledmix-cie-card{flex:none!important;height:350px!important}}
