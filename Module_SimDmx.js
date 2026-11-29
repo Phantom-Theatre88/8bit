@@ -85,11 +85,27 @@ const Module_SimDmx = {
 .simdmx-v2 .sd-overlay{position:absolute;z-index:12;top:22%;left:50%;transform:translateX(-50%);max-width:390px;width:calc(100% - 24px);background:#0b1b2bf5;border:2px solid #25baf0;border-radius:10px;box-shadow:0 10px 35px #000b;padding:18px;text-align:center;font-size:13px;line-height:1.6}
 .simdmx-v2 .sd-overlay button{margin-top:10px;background:#127cae;color:#fff;border:1px solid #51d3ff;border-radius:6px;padding:7px 15px;cursor:pointer}
 @media(max-width:850px){.simdmx-v2 .sd-teacher{grid-template-columns:70px minmax(185px,35%) minmax(0,1fr);gap:6px;padding:7px}.simdmx-v2 .sd-teacher-copy{font-size:15px}.simdmx-v2 .sd-title{font-size:16px}.simdmx-v2 .sd-bottom{grid-template-columns:minmax(0,2fr) minmax(160px,.8fr)}}
+/* Landscape fit: scoped to this module; shared outer canvas stays unchanged. */
+@media (orientation:landscape) and (min-width:960px){
+#panel-simdmx > .simdmx-v2{min-height:0;grid-template-rows:minmax(0,1.05fr) minmax(0,.83fr) minmax(0,1.42fr);gap:8px}
+#panel-simdmx .sd-teacher{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(80px,14%) minmax(0,35%) minmax(0,1fr);padding:8px 12px;gap:10px}
+#panel-simdmx .sd-teacher-copy{min-height:0;overflow:visible;line-height:1.4}
+#panel-simdmx .sd-teacher img{min-height:0;min-width:0;width:100%;height:100%;max-height:100%;object-fit:contain}
+#panel-simdmx .sd-wave-panel{min-height:0;min-width:0}
+#panel-simdmx .sd-wave{min-height:0}
+#panel-simdmx .sd-train{position:relative}
+#panel-simdmx .sd-track{min-height:0}
+#panel-simdmx .sd-overlay{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1100;width:min(480px,90vw);max-width:none;padding:16px;line-height:1.4}
+#panel-simdmx .sd-bottom{grid-template-rows:minmax(0,1fr)}
+#panel-simdmx .sd-bulb-content{grid-template-rows:minmax(0,1fr)}
+#panel-simdmx .bulb-image-container{min-height:0;max-height:100%;overflow:hidden}
+#panel-simdmx .large-bulb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+}
 </style>
         <div class="simdmx-v2" id="simdmx-v2">
           <section class="sd-panel sd-teacher">
             <img src="assets/wave_teacher_transparent.svg" alt="先生">
-            <div class="sd-teacher-copy"><strong>先生の解説</strong>前の8bit教材で学んだデータが、客車の中に乗っているよ。<br>各客車の入口はスタート1bit（LOW）。その後に8bitのデータをLSBから送る。<br><b>後ろの連結器はストップ2bit（HIGH）</b>。受信側が1つのデータスロットの終わりを確認する部分だよ。<br><b>1＋8＋2＝11bit</b>で、次の客車へと続いていくんだ。<br><a href="Top.html?tab=sim8bit" style="color:#71dfff">前の8bit教材を見る ↗</a><br><button id="simdmx-details" style="margin-top:5px;background:#18374d;color:#dff;border:1px solid #367e9b;border-radius:4px;cursor:pointer">機関車と車掌車の詳しい説明</button></div>
+            <div class="sd-teacher-copy"><strong>先生の解説</strong>8bitのデータが客車に乗っているよ。入口はStart 1bit（LOW）、データはLSBから送る。後ろの連結器はStop 2bit（HIGH）で、受信側が終端を確認するよ。<br><b>1＋8＋2＝11bit</b>で次の客車へ続くんだ。<br><a href="Top.html?tab=sim8bit" style="color:#71dfff">前の8bit教材を見る ↗</a><br><button id="simdmx-details" style="margin-top:5px;background:#18374d;color:#dff;border:1px solid #367e9b;border-radius:4px;cursor:pointer">機関車と車掌車の詳しい説明</button></div>
             <div class="sd-wave-panel">
               <div class="sd-wave-head"><b>選択CHの信号を拡大（11bit）</b><span id="simdmx-wave-label">CH1 / 191</span></div>
               <svg id="simdmx-detail-wave" class="sd-wave" viewBox="0 0 560 112" preserveAspectRatio="none" aria-label="スタートビット、8データビット、2ストップビットの波形"></svg>
@@ -98,7 +114,7 @@ const Module_SimDmx = {
           </section>
           <section class="sd-panel sd-train">
             <div class="sd-train-head"><span class="sd-title">🚂 DMX通信列車</span><span class="sd-note">機関車 → 客車（最大512CH） → 車掌車｜発車すると右から左へ</span><button class="sd-go" id="simdmx-depart">▶ 次へ（発車）</button></div>
-            <div class="sd-track"><div class="sd-rails"></div><div id="simdmx-train-wagon-line" class="sd-consist"></div><div id="simdmx-speed-overlay" class="sd-overlay" hidden><b>この列車は、どれくらいの速さで走る？</b><br>DMX512では最大512CHのデータを繰り返し送るよ。512CHの送信例は約44回／秒。通信速度と更新頻度の違いは次のページで学ぼう。<br><button id="simdmx-speed-continue">次のページへ →</button></div></div>
+            <div class="sd-track"><div class="sd-rails"></div><div id="simdmx-train-wagon-line" class="sd-consist"></div><div id="simdmx-speed-overlay" class="sd-overlay" hidden><b>この列車は、どれくらいの速さで走る？</b><br>最大512CHのデータを繰り返し送るよ。512CHの例では約44回／秒。次のページで速さを体験しよう。<br><button id="simdmx-speed-continue">次のページへ →</button></div></div>
           </section>
           <section class="sd-bottom">
             <div class="sd-panel sd-faders"><div class="sd-title">フェーダーを動かして、客車の8bit波形を変えてみよう</div><div id="simdmx-multi-fader-container" class="sd-fader-row">${fadersHTML}</div></div>
