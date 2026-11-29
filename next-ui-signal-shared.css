@@ -1,0 +1,122 @@
+/* Signal STEP 1 — scoped presentation only; existing simulation logic untouched.
+   Reference: completed sim8/16 and dimming shared styles. */
+:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead){
+ --signal-panel:#131a21;--signal-border:#52616e;--signal-ink:#e5edf4;
+ --lesson-support-font-size:16px;--lesson-teacher-font-size:16px;
+ color:var(--signal-ink);
+}
+:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) .module-page-title{font-size:clamp(22px,2.05vw,27px)!important;line-height:1.25}
+:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) .module-page-sub{font-size:16px!important;line-height:1.4;color:#d0d9e3}
+:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) .module-page-header{min-height:max-content!important;gap:6px}
+:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) .module-page-body{min-width:0;min-height:0;overflow:auto!important}
+:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) :is(.common-bottom-title,.common-teacher-copy h3){font-size:18px!important}
+:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) :is(.common-explain-list,.common-remember-list,.common-teacher-speech){font-size:16px!important;line-height:1.45}
+.master-console-container:is(.simdmx-active,.ledmix-active,.scroller-active,.movinghead-active) .help-text-content{font-size:16px!important;line-height:1.45!important}
+:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) :is(.sd-panel,.ledmix-left,.ledmix-right,.ledmix-channel-bank,.scr-panel,.mh-panel){border-color:var(--signal-border);border-radius:8px;box-shadow:none;background-color:var(--signal-panel)}
+/* Existing approved cap artwork: keep the original hit areas and travel equations. */
+#panel-simdmx .simdmx-v2 .fader-knob,
+#panel-ledcolormix .ledmix-channel-knob,
+#panel-scroller .scr-knob,
+#panel-movinghead .mh-fader-knob{
+ background:transparent url("assets/control/fader-cap.png") center/100% 100% no-repeat!important;
+ box-shadow:none!important;
+ border-radius:4px;
+}
+#panel-simdmx .simdmx-v2 .fader-track-container,
+#panel-ledcolormix .ledmix-channel-slot,
+#panel-scroller .scr-trackbox,
+#panel-movinghead .mh-fader-track-wrap{
+ background:linear-gradient(90deg,#202a34,#11171e 46%,#293541 100%);
+ border-radius:5px;
+}
+#panel-simdmx .simdmx-v2{grid-template-rows:minmax(170px,1.05fr) minmax(132px,.83fr) minmax(210px,1.42fr);min-height:530px;gap:8px!important}
+#panel-simdmx .sd-title,#panel-simdmx .sd-teacher-copy strong{font-size:18px!important}
+#panel-simdmx :is(.sd-teacher-copy,.sd-wave-head,.sd-overlay){font-size:16px!important;line-height:1.4}
+#panel-simdmx :is(.sd-note,.sd-wave-caption,.sd-engine-note,.sd-caboose,.sd-caboose span){font-size:14px!important;line-height:1.3}
+#panel-simdmx .sd-wave-caption{flex-wrap:wrap;gap:2px 8px}
+#panel-simdmx .sd-teacher-copy{overflow:auto}
+#panel-simdmx .sd-engine-note{max-width:150px}
+#panel-simdmx .sd-caboose{height:auto;min-height:69px;padding:4px;gap:2px}
+#panel-simdmx .sd-fader-row{overflow-x:auto;overflow-y:visible}
+#panel-simdmx .fader-cell-wrap{min-width:39px!important}
+#panel-simdmx [id^="simdmx-label-"]{font-size:14px!important}
+#panel-simdmx .step-btn{min-width:32px;min-height:25px;font-size:15px!important}
+#panel-simdmx :is(.sd-go,#simdmx-details,#simdmx-speed-continue){font-size:16px!important;min-height:32px;padding:4px 9px}
+#panel-ledcolormix .ledmix-root{min-height:520px}
+#panel-ledcolormix :is(.ledmix-panel-head h2,.ledmix-point-card h3){font-size:18px!important}
+#panel-ledcolormix :is(.ledmix-panel-head span,.ledmix-channel-head span,.ledmix-point-card p,.ledmix-point-card div,.ledmix-legend span,.ledmix-legend b){font-size:14px!important;line-height:1.4}
+#panel-ledcolormix :is(.ledmix-mode-btn,.ledmix-channel-head b,.ledmix-channel-value){font-size:16px!important}
+#panel-ledcolormix :is(.ledmix-channel-label,.ledmix-channel-zero,.ledmix-mode-label){font-size:14px!important}
+#panel-ledcolormix .ledmix-channel-grid{overflow-x:auto!important;grid-template-columns:repeat(9,minmax(43px,1fr));gap:4px}
+#panel-ledcolormix .ledmix-channel-cell{padding:5px 3px;grid-template-rows:36px 26px minmax(110px,1fr) 20px}
+#panel-ledcolormix .ledmix-channel-label{white-space:normal;line-height:1.1;text-align:center}
+#panel-ledcolormix .ledmix-channel-cell.disabled .ledmix-channel-knob{opacity:.48!important}
+#panel-ledcolormix .map-side .ledmix-legend{flex:0 0 auto!important;height:auto!important;min-height:0!important;overflow:visible!important}
+#panel-ledcolormix .map-side .ledmix-point-card.map-point-card{flex:0 0 auto!important;height:auto!important;min-height:0!important;overflow:visible!important}
+#panel-ledcolormix .ledmix-right.map-side{overflow:auto!important}
+#panel-ledcolormix .map-side .ledmix-cie-card{min-height:220px!important}
+#panel-scroller .scr-root{grid-template-columns:minmax(180px,19%) minmax(0,1fr);grid-template-rows:minmax(250px,1fr) auto!important;min-height:525px;overflow:auto}
+#panel-scroller .scr-left-title,#panel-scroller .scr-percent{font-size:16px!important}
+#panel-scroller .scr-meta h3,#panel-scroller .scr-cal h3,#panel-scroller .scr-sense-note h3{font-size:18px!important;line-height:1.3}
+#panel-scroller :is(.scr-meta p,.scr-cal p,.scr-sense-note){font-size:16px!important;line-height:1.4}
+#panel-scroller :is(.scr-read span,.scr-axis-label,.scr-sensor,.scr-direction,.scr-direction b,.scr-stepcard,.scr-stepcard b,.scr-scale){font-size:14px!important;line-height:1.25}
+#panel-scroller .scr-stepcard{padding:5px 3px;overflow-wrap:anywhere}
+#panel-scroller .scr-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#panel-scroller .scr-deck{grid-template-columns:minmax(160px,24%) minmax(0,1fr)}
+#panel-scroller .scr-meta{min-width:0}
+#panel-scroller .scr-bottom{min-height:0;overflow:auto;padding:8px 10px;gap:12px}
+#panel-scroller .scr-power{font-size:14px;min-height:36px;height:auto;padding:4px;white-space:normal}
+#panel-scroller .scr-step{min-height:32px;font-size:16px}
+#panel-scroller .scr-knob:after{height:2px}
+#panel-movinghead .movinghead-root{min-height:540px;overflow:auto;padding:8px;gap:8px}
+#panel-movinghead .mh-layout{grid-template-columns:minmax(230px,25%) minmax(300px,1fr) minmax(220px,25%);overflow:visible;gap:8px}
+#panel-movinghead .mh-info-panel{display:flex!important;overflow:auto}
+#panel-movinghead .mh-control-panel{overflow:auto}
+#panel-movinghead .mh-panel{padding:8px;min-width:0}
+#panel-movinghead .mh-panel-title{font-size:18px!important;line-height:1.2;letter-spacing:0}
+#panel-movinghead :is(.mh-subtitle,.mh-fader-head,.mh-readout span,.mh-status-line,.mh-note,.mh-led,.mh-res-scale,.mh-cal-mark,.mh-cal-error-stop){font-size:14px!important;line-height:1.35}
+#panel-movinghead .mh-note{font-size:16px!important;overflow-wrap:anywhere}
+#panel-movinghead .mh-readout strong{font-size:18px!important;overflow-wrap:anywhere}
+#panel-movinghead :is(.mh-btn,.mh-mode-btn){font-size:14px!important;min-height:36px}
+#panel-movinghead .mh-topbar{flex-wrap:wrap}
+#panel-movinghead .mh-status-line{flex-wrap:wrap;gap:3px}
+#panel-movinghead .mh-fader-head{flex-wrap:wrap;gap:2px}
+#panel-movinghead .mh-fader-wrap{grid-template-columns:30px 42px 32px;gap:3px}
+#panel-movinghead .mh-res-fader-wrap{grid-template-columns:27px 42px 28px;gap:3px}
+#panel-movinghead .mh-step-btn{min-height:30px;font-size:14px!important}
+/* Standalone communication-speed page */
+body.dmx-speed-next-ui .dmx-live-shell .panel{background:#131a21;border:1px solid #52616e;border-radius:8px;box-shadow:none}
+body.dmx-speed-next-ui .dmx-live-intro h1{font-size:clamp(22px,2.05vw,27px)}
+body.dmx-speed-next-ui :is(.dmx-live-heading h2,.dmx-live-teacher h2){font-size:18px}
+body.dmx-speed-next-ui :is(.dmx-live-heading p,.dmx-live-note,.dmx-live-details,.dmx-live-teacher p){font-size:16px;line-height:1.45}
+body.dmx-speed-next-ui :is(.dmx-live-facts span,.dmx-live-results span,.dmx-live-results small,.dmx-live-recognizer,.dmx-live-recognizer small,.dmx-live-track-label){font-size:14px;line-height:1.3}
+body.dmx-speed-next-ui .dmx-live-controls{flex-wrap:wrap}
+body.dmx-speed-next-ui .dmx-live-controls .btn{font-size:16px;min-height:36px}
+body.dmx-speed-next-ui .dmx-live-main{min-height:380px;overflow:auto}
+body.dmx-speed-next-ui .dmx-live-track{min-height:160px}
+@media(max-width:1050px){
+ #panel-movinghead .mh-layout{grid-template-columns:minmax(220px,26%) minmax(300px,1fr)}
+ #panel-movinghead .mh-info-panel{grid-column:1/-1}
+ #panel-movinghead .mh-canvas-panel{min-height:340px}
+ #panel-ledcolormix .ledmix-stage{overflow:auto!important}
+ #panel-scroller .scr-root{grid-template-columns:165px minmax(0,1fr)}
+}
+@media(max-width:760px){
+ #panel-simdmx .simdmx-v2{height:auto;grid-template-rows:auto 160px auto}
+ #panel-simdmx .sd-teacher{grid-template-columns:80px minmax(0,1fr)}
+ #panel-simdmx .sd-wave-panel{grid-column:1/-1;min-height:150px}
+ #panel-simdmx .sd-bottom{grid-template-columns:minmax(0,1fr)}
+ #panel-simdmx .sd-faders{min-height:230px}
+ #panel-ledcolormix .ledmix-root{height:auto;min-height:0}
+ #panel-ledcolormix .ledmix-stage{display:flex!important;flex-direction:column;overflow:visible!important}
+ #panel-ledcolormix .ledmix-left,#panel-ledcolormix .ledmix-right{min-height:500px}
+ #panel-scroller .scr-root{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto!important}
+ #panel-scroller .scr-left,#panel-scroller .scr-main,#panel-scroller .scr-bottom{grid-column:1;grid-row:auto}
+ #panel-scroller .scr-main{min-height:360px}
+ #panel-scroller .scr-bottom{grid-template-columns:minmax(0,1fr)}
+ #panel-scroller .scr-sense-note{border-left:0;padding-left:0}
+ #panel-movinghead .mh-layout{grid-template-columns:minmax(0,1fr)}
+ #panel-movinghead .mh-info-panel{grid-column:1}
+ #panel-movinghead .movinghead-root{height:auto}
+ body.dmx-speed-next-ui .dmx-live-recognizer{max-width:95%;white-space:normal;text-align:center}
+}
