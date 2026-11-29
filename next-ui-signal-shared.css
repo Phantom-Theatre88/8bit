@@ -135,3 +135,9 @@ body.dmx-speed-next-ui .dmx-live-track{min-height:160px}
 #panel-ledcolormix .ledmix-point::after{font-size:14px;line-height:1.1;padding:2px 4px}
 @media(orientation:landscape) and (max-height:820px){#panel-ledcolormix .common-lesson-page{grid-template-rows:auto minmax(0,1fr) 184px 24px}}
 @media(orientation:portrait),(max-width:959px){#panel-ledcolormix .common-lesson-page{height:auto;grid-template-rows:auto auto auto auto;overflow:visible}#panel-ledcolormix .common-page-titlebar{flex-wrap:wrap}#panel-ledcolormix .common-page-titlebar .ledmix-mode-area{margin-left:0;flex-wrap:wrap}#panel-ledcolormix .ledmix-mode-tabs{flex-wrap:wrap}#panel-ledcolormix .common-page-main{height:auto;overflow:visible}#panel-ledcolormix .ledmix-stage{display:grid!important;grid-template-columns:minmax(0,1fr);overflow:visible!important}#panel-ledcolormix .ledmix-left,#panel-ledcolormix .ledmix-right{min-height:0}#panel-ledcolormix .ledmix-channel-grid{min-height:220px;grid-template-columns:repeat(9,minmax(0,1fr))}#panel-ledcolormix .map-side .ledmix-cie-card{flex:none!important;height:350px!important}}
+
+/* CIE xy chart: equal axis scale, no stretching, pointer interaction. */
+#panel-ledcolormix .ledmix-cie-svg{display:block;width:100%;height:100%;min-height:0;touch-action:none;cursor:crosshair;user-select:none}
+#panel-ledcolormix .cie-point-label{font-size:14px;font-weight:800;fill:#fff;stroke:#111;stroke-width:3px;paint-order:stroke}
+#panel-ledcolormix .ledmix-xy-readout{font-size:14px;color:#cbd5e1;text-align:center;flex:0 0 auto}
+#panel-ledcolormix [data-ledmix-explain] b,#panel-ledcolormix [data-ledmix-concept] b{color:#ffd18d;font-weight:800}
