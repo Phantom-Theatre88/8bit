@@ -8,26 +8,50 @@
 <link rel="stylesheet" href="next-ui-console-header.css?v=shared-dom-v1">
 <link rel="stylesheet" href="eightbit-layout-width.css?v=8">
 <link rel="stylesheet" href="next-ui-learning-common.css?v=theme12-portrait-order-20261105">
-</head>
+<style>
+body.wave-next-ui .meter-view[hidden],body.wave-next-ui #waveStage[hidden],body.wave-next-ui #waveBottom[hidden]{display:none!important}
+body.wave-next-ui .meter-toggle{padding:5px 12px;min-height:36px;font-size:16px}
+body.wave-next-ui .wave-view-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+body.wave-next-ui .meter-view{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.78fr);gap:8px;min-height:0}
+body.wave-next-ui .meter-view .panel{padding:12px;overflow:visible}
+body.wave-next-ui .meter-view h2{font-size:19px;margin:0 0 8px}
+body.wave-next-ui .meter-view p{font-size:16px;line-height:1.5;margin:6px 0}
+body.wave-next-ui .meter-scope{display:block;width:100%;height:auto;max-height:250px;background:#101820;border:1px solid #526171;border-radius:8px}
+body.wave-next-ui .meter-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+body.wave-next-ui .meter-card{border:1px solid #627488;border-radius:8px;padding:10px;background:#111a22;min-width:0}
+body.wave-next-ui .meter-card strong{display:block;font-size:16px;line-height:1.4}
+body.wave-next-ui .meter-digits{display:block;font:700 34px/1.4 monospace;color:#f9d28c;text-align:center;white-space:nowrap;background:#263a35;border:2px solid #829a8d;border-radius:5px;margin:8px 0}
+body.wave-next-ui .meter-view .meter-note{color:#cbd5dc;font-size:15px}
+body.wave-next-ui .meter-switch{display:flex;gap:6px;margin:8px 0}.meter-switch button{flex:1;min-height:38px;padding:5px;font-size:16px}
+body.wave-next-ui .meter-view a{color:#8ad4ff}
+body.wave-next-ui .meter-view .meter-teacher{display:flex;gap:12px;align-items:center}
+body.wave-next-ui .meter-teacher img{width:110px;max-height:150px;object-fit:contain}
+body.wave-next-ui .meter-teacher .teacher-speech{flex:1}
+body.wave-next-ui .rms-intro{color:#ffcf83}
+@media(max-width:959px),(orientation:portrait){body.wave-next-ui .meter-view{grid-template-columns:1fr}.meter-cards{grid-template-columns:1fr 1fr}}
+</style></head>
 <body class="wave-next-ui eightbit-unified-width">
 <div id="shared-console-header-root"></div>
 <script src="next-ui-console-header.js?v=20261111-8-16-menu"></script>
 <main class="app">
-<header class="topbar"><div class="title"><span class="bolt">⚡</span><h1>電気って波なの？</h1><span>交流の波と、50Hz・60Hzの違い</span></div><button id="helpButton" type="button">ⓘ 見かた</button></header>
+<header class="topbar"><div class="title"><span class="bolt">⚡</span><h1>電気って波なの？</h1><span>交流の波と、50Hz・60Hzの違い</span></div><div class="wave-view-actions"><button id="meterToggle" class="meter-toggle" type="button" aria-pressed="false">実効値・測定器</button><button id="helpButton" type="button">ⓘ 見かた</button></div></header>
 <section class="wave-intro" aria-label="最初に知っておこう"><p><strong>交流</strong>は、電圧の向きが繰り返し変わる電気。波の図は、<strong>時間とともに電圧が変わる様子</strong>を表します。</p><p><strong>Hz（ヘルツ）＝1秒間に繰り返す回数。</strong>山から谷を通って元に戻るまでが「1回の波（1周期）」です。</p></section>
-<section class="wave-stage" aria-label="交流の波を見てみよう">
+<section class="wave-stage" id="waveStage" aria-label="交流の波を見てみよう">
 <section class="wave-graph-card" id="graphCard"><div class="wave-graph-head"><h2 id="modeHeading">① まず1つの波を見る</h2><span id="waveStatus" hidden>停止中</span><button id="waveControl" class="wave-control">▶ ゆっくり見る</button></div><div class="wave-legend" id="waveLegend">交流の電圧の変化を表示</div><svg id="waveSvg" class="wave-svg" viewBox="0 0 1000 440" role="img" aria-labelledby="modeHeading svgDescription"><desc id="svgDescription"></desc><g id="axes"></g><g id="traces"></g><g id="annotations"></g><g id="cursor"></g></svg><p id="pointMeaning" class="wave-graph-footer"></p></section>
 <aside class="wave-side-card">
 <section class="control-group"><h3>② 50Hz・60Hzを比べる</h3><div class="hz-buttons" role="group" aria-label="周波数"><button data-hz="50" aria-pressed="true">50Hz</button><button data-hz="60" aria-pressed="false">60Hz</button><button id="compareHz" aria-pressed="false">上下で比較</button></div><p id="periodInfo"></p></section>
 <section class="control-group cursor-controls"><h3><label for="timeSlider">③ 波を止めて読む <output id="timeValue">5.00ms</output></label></h3><input id="timeSlider" type="range" min="0" max="40" step="0.01" value="5" aria-label="読む時刻（ミリ秒）"><div class="position-buttons"><button data-position="180">0を通る</button><button data-position="90">山</button><button data-position="270">谷</button></div><dl id="instantReadout" aria-live="off"></dl></section>
 </aside>
 </section>
-<section class="lesson-bottom">
-<section class="panel bottom-explain"><h3>波の読みかた</h3><div class="explain-list"><span><strong>横＝時間</strong>。右へ進むほど後の時刻。</span><span><strong>山と谷は逆向き</strong>。谷でも電圧があります。</span><span><strong>0Vを通るところ</strong>で、向きが切り替わります。</span><span>msは時間の単位。1ms＝1秒の1000分の1。</span></div></section>
+<section class="lesson-bottom" id="waveBottom">
+<section class="panel bottom-explain"><h3>波の読みかた</h3><div class="explain-list"><span><strong>横＝時間</strong>。右へ進むほど後の時刻。</span><span><strong>山と谷は逆向き</strong>。谷でも電圧があります。</span><span><strong>0Vを通るところ</strong>で、向きが切り替わります。</span><span>msは時間の単位。1ms＝1秒の1000分の1。</span><span class="rms-intro">交流100Vは実効値。山は約＋141V、谷は約−141V。</span></div></section>
 <section class="panel equipment"><h3>日本では、地域でHzが違う</h3><p><strong>東京は50Hz、大阪は60Hz。</strong><br>同じ100Vでも、波を繰り返す速さが違います。</p><p>昔の一部の時計は進み方、テープレコーダーは音の高さが変わるため、50／60Hzの切り替えや調整が必要でした。</p><p class="equipment-check">機材を持ち込むときは、対応するHzも確認。</p></section>
 <section class="eightbit-shared-teacher panel teacher"><img class="teacher-character" src="assets/wave_teacher_transparent.svg?v=teacher-standard-20261014" alt="照明教材の先生" decoding="async"><div class="teacher-copy"><h3>先生のひとこと</h3><p id="teacherSpeech" class="teacher-speech">赤い点を動かして、<br>山・谷・0を見てみよう。</p><p class="next-learning">調光では、光の明るさを変えて舞台の印象を変えます。<a href="DimmingIntro.html">「調光とは？」へ →</a></p></div></section>
 </section>
-</main>
+<section class="meter-view" id="meterView" hidden aria-label="実効値と測定器の比較">
+<section class="panel"><h2>交流100Vとは、どの数字？</h2><svg class="meter-scope" id="meterScope" viewBox="0 0 560 260" role="img" aria-label="実効値100Vの正弦波と最大値141.4V"></svg><p><strong>実効値（RMS）100V</strong>とは、抵抗に直流100Vと同じ発熱を生じる交流の大きさです。山の最大値は約141.4V、谷は−141.4V。1周期の電圧の平均は0Vです。</p><p>オシロスコープは波形を見て、最大値や瞬時値などを読み取る道具です。</p><div class="meter-teacher"><img src="assets/wave_teacher_transparent.svg?v=teacher-standard-20261014" alt="先生"><p class="teacher-speech">100Vと141Vは矛盾しないよ。どの値を見ているのかが大切なんだ。</p></div></section>
+<section class="panel"><h2>同じ交流でも、測定方式が違う</h2><div class="meter-switch" role="group" aria-label="比較する例"><button data-meter="sine" aria-pressed="true">正弦波100V</button><button data-meter="field" aria-pressed="false">現場の測定例</button></div><div class="meter-cards"><div class="meter-card"><strong>平均値応答型</strong><output id="meanMeter" class="meter-digits">100 V</output><p>整流平均値を正弦波の実効値に換算。</p></div><div class="meter-card"><strong>True RMS型</strong><output id="trueMeter" class="meter-digits">100 V</output><p>波形から実効値を求める。</p></div></div><p id="meterExplanation">歪みのない正弦波では、どちらも原理上100Vを示します。</p><p class="meter-note" id="meterCaution">数値は理論例。測定器の精度・帯域・波高率などの仕様範囲内で使用します。</p><p class="meter-note">参考：<a href="https://hiokisupport.zendesk.com/hc/ja/articles/9370567121935" target="_blank" rel="noopener">日置電機</a> ／ <a href="https://www.sanwa-meter.co.jp/japan/support/faq/faq08.html" target="_blank" rel="noopener">三和電気計器</a></p><p>波形を変える調光の仕組みは <a href="DimmingIntro.html">「調光とは？」</a> で学びます。</p></section>
+</section></main>
 <dialog id="helpDialog" class="help-dialog"><div class="help-head"><h2>交流の波と周波数</h2><button id="helpClose">閉じる</button></div><div class="help-body">
 <p>電圧は、電気を流そうとする「押す力」にたとえられます。交流では、その向きと大きさが時間とともに変わります。これは電線が波の形に曲がっている図ではありません。</p>
 <p>縦軸は電圧の向きと大きさ。＋と−は向きの違いで、−が「電気がない」という意味ではありません。横軸は時間（ms）です。</p>
@@ -41,7 +65,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 'use strict';
 const M=window.WaveModel,$=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
 let hz=50,compare=false,running=false,time=5,last=performance.now(),lastFrame=0;
-const X=t=>90+t/40*850;
+const X=t=>130+t/40*810;
 function el(tag,attrs={},value){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(value!==undefined)e.textContent=value;return e;}
 function line(g,x1,y1,x2,y2,cls='grid'){g.append(el('line',{x1,y1,x2,y2,class:cls}));}
 function text(g,x,y,t,cls='axis-text',anchor='middle'){g.append(el('text',{x,y,class:cls,'text-anchor':anchor},t));}
@@ -53,14 +77,14 @@ function draw(){
  text(axes,940,432,'時間 [ms]','axis-text','end');
  const waves=series();
  waves.forEach(s=>{
-  line(axes,90,s.base,940,s.base,'axis');
+  line(axes,130,s.base,940,s.base,'axis');
   let d='';for(let i=0;i<=800;i++){const t=40*i/800;d+=(i?'L':'M')+X(t).toFixed(2)+' '+Y(s,t).toFixed(2)+' ';}
   traces.append(el('path',{d,class:'wave '+s.cls,'data-series':s.name}));
   if(compare){text(axes,90,s.base-s.amp-15,s.name,'annotation','start');text(axes,78,s.base+8,'0','axis-text','end');}
  });
  if(!compare){
-  line(axes,90,55,90,335,'axis');text(axes,90,45,'電圧の向きと大きさ','axis-text','start');
-  [[90,'＋'],[200,'0'],[310,'−']].forEach(([y,v])=>text(axes,78,y+8,v,'axis-text','end'));
+  line(axes,130,55,130,335,'axis');text(axes,130,45,'電圧の向きと大きさ（実効値100V）','axis-text','start');
+  [[90,'＋141.4V'],[200,'0V'],[310,'−141.4V']].forEach(([y,v])=>text(axes,118,y+8,v,'axis-text','end'));
   const p=M.period(hz);text(notes,X(p/4),70,'山','annotation');text(notes,X(p*3/4),340,'谷','annotation');
   line(notes,X(0),365,X(p),365,'axis');line(notes,X(0),358,X(0),372,'axis');line(notes,X(p),358,X(p),372,'axis');text(notes,X(p/2),355,'1回の波','angle-text');
  }else text(axes,940,45,'同じ時間・同じ電圧の大きさで比較','angle-text','end');
@@ -88,7 +112,7 @@ function readCursor(){
  const g=$('cursor');g.replaceChildren();line(g,X(time),55,X(time),365,'cursor-line');
  const waves=series(),r=$('instantReadout');
  if(r.children.length!==waves.length)r.replaceChildren(...waves.map(()=>{const row=document.createElement('div');row.className='voltage-row';row.append(document.createElement('dt'),document.createElement('dd'));return row;}));
- waves.forEach((s,i)=>{let v=M.sine(100,s.freq,time);if(Math.abs(v)<.05)v=0;g.append(el('circle',{cx:X(time),cy:Y(s,time),r:8,class:'cursor-point'}));r.children[i].firstElementChild.textContent=s.name;r.children[i].lastElementChild.textContent=v===0?'0':Math.abs(v)>141.3?(v>0?'山（＋）':'谷（−）'):(v>0?'＋の向き':'−の向き');});
+ waves.forEach((s,i)=>{let v=M.sine(100,s.freq,time);if(Math.abs(v)<.05)v=0;g.append(el('circle',{cx:X(time),cy:Y(s,time),r:8,class:'cursor-point'}));r.children[i].firstElementChild.textContent=s.name;r.children[i].lastElementChild.textContent=(v>0?'+':'')+v.toFixed(1)+' V';});
  $('timeSlider').value=time.toFixed(2);$('timeValue').value=time.toFixed(2)+'ms';
  const v=M.sine(100,hz,time);
  $('pointMeaning').textContent=compare?'上下の波を、同じ時刻で読み取ります。':Math.abs(v)<.05?'0：電圧の向きが切り替わるところ。':Math.abs(v)>141.3?(v>0?'山：＋側で最も大きい電圧。':'谷：逆向きで最も大きい電圧。'):(v>0?'＋側：電圧は一方の向き。':'−側：電圧は、その逆向き。');
@@ -104,6 +128,19 @@ function closeMenus(){document.querySelectorAll('.next-ui-category-menu').forEac
 document.querySelectorAll('.next-ui-category-tab').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.closest('.next-ui-category-menu'),on=!m.classList.contains('open');closeMenus();m.classList.toggle('open',on);b.setAttribute('aria-expanded',String(on));});
 document.addEventListener('click',closeMenus);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus();});
 function animate(now){const dt=Math.min(100,now-last);last=now;if(running){time=(time+dt/100)%40;if(now-lastFrame>=33){readCursor();lastFrame=now;}}requestAnimationFrame(animate);}
+function renderMeterExample(kind){
+ document.querySelectorAll('[data-meter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.meter===kind)));
+ $('meanMeter').textContent=kind==='field'?'97 V':'100 V';$('trueMeter').textContent=kind==='field'?'104–105 V':'100 V';
+ $('meterExplanation').textContent=kind==='field'?'調光回路での現場測定例。波形が歪むと平均値応答型の換算値とTrue RMS型の表示に差が出ることがあります。':'歪みのない正弦波では、どちらも原理上100Vを示します。';
+ $('meterCaution').textContent=kind==='field'?'97Vと104〜105Vは舞台照明現場での経験値。波形・測定条件は未記録で、左の理論波形と同一の測定結果ではありません。差の原因は断定しません。':'数値は理論例。測定器の精度・帯域・波高率などの仕様範囲内で使用します。';
+}
+function drawMeterScope(){const g=$('meterScope');g.replaceChildren();const x=i=>92+440*i/200,y=v=>125-v*.65;
+ [141.421356,100,0,-100,-141.421356].forEach(v=>{g.append(el('line',{x1:92,x2:532,y1:y(v),y2:y(v),stroke:v===0?'#93a3b1':'#455565','stroke-dasharray':v===0?'none':'5 5'}));g.append(el('text',{x:82,y:y(v)+5,'text-anchor':'end',fill:'#e8edf1','font-size':15},(v>0?'+':'')+v.toFixed(Math.abs(v)>140?1:0)+'V'));});
+ let d='';for(let i=0;i<=200;i++)d+=(i?'L':'M')+x(i)+' '+y(Math.SQRT2*100*Math.sin(i/200*2*Math.PI))+' ';
+ g.append(el('path',{d,fill:'none',stroke:'#ffbd51','stroke-width':3}));g.append(el('text',{x:312,y:248,fill:'#d7e1e9','font-size':16,'text-anchor':'middle'},'正弦波100V（実効値）の理論例・1周期'));
+}
+$('meterToggle').onclick=()=>{const on=$('meterView').hidden;running=false;$('meterView').hidden=!on;$('waveStage').hidden=on;$('waveBottom').hidden=on;$('meterToggle').setAttribute('aria-pressed',String(on));$('meterToggle').textContent=on?'波形・周波数に戻る':'実効値・測定器';if(on){drawMeterScope();renderMeterExample('sine')}else render();};
+document.querySelectorAll('[data-meter]').forEach(b=>b.onclick=()=>renderMeterExample(b.dataset.meter));
 render();requestAnimationFrame(animate);
 });
 </script></body></html>
