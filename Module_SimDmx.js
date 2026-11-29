@@ -101,6 +101,25 @@ const Module_SimDmx = {
 #panel-simdmx .bulb-image-container{min-height:0;max-height:100%;overflow:hidden}
 #panel-simdmx .large-bulb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 }
+/* Speed mode: reuse the lower-left slot; do not resize the approved three rows. */
+#panel-simdmx .sd-mode-buttons{margin-left:auto;display:flex;gap:8px;align-items:center}
+#panel-simdmx .sd-mode-buttons .sd-go{margin-left:0;white-space:nowrap}
+#panel-simdmx .sd-mode-buttons .sd-go[aria-pressed="true"]{background:#086ba6;border-color:#33c7ff}
+#panel-simdmx .sd-mode-buttons .sd-go[aria-pressed="false"]{background:#192532;border-color:#52616e}
+#panel-simdmx .sd-mode-content[hidden],#panel-simdmx .sd-overlay[hidden]{display:none!important}
+#panel-simdmx .sd-fader-view{display:flex;flex-direction:column;flex:1;min-height:0;gap:6px}
+#panel-simdmx .sd-speed-view{display:flex;flex-direction:column;flex:1;min-height:0;gap:6px;font-size:16px;line-height:1.4}
+#panel-simdmx .sd-speed-row{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #394552}
+#panel-simdmx .sd-speed-row b{color:#ffcf80}
+#panel-simdmx .sd-speed-rate{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+#panel-simdmx .sd-speed-rate strong{font-size:clamp(26px,3vw,42px);line-height:1.12;color:#ffcf80;font-variant-numeric:tabular-nums}
+#panel-simdmx .sd-speed-rate small{display:block;font-size:14px;color:#c3d2de}
+#panel-simdmx .sd-speed-foot{font-size:14px;color:#c3d2de}
+#panel-simdmx .sd-fast-flow{position:absolute;inset:auto 0 8px;height:82px;pointer-events:none;background:repeating-linear-gradient(90deg,#58dfff00 0 24px,#58dfff26 24px 45px,#58dfff00 45px 74px);opacity:0}
+#panel-simdmx .sd-fast .sd-fast-flow{opacity:.7;animation:sd-flow .24s linear infinite}
+@keyframes sd-flow{to{background-position:-74px 0}}
+@media(prefers-reduced-motion:reduce){#panel-simdmx .sd-fast .sd-fast-flow{animation:none}}
+@media(max-width:760px){#panel-simdmx .sd-speed-view{min-height:230px}#panel-simdmx .sd-speed-row{grid-template-columns:90px minmax(0,1fr)}#panel-simdmx .sd-mode-buttons{margin-left:0}}
 </style>
         <div class="simdmx-v2" id="simdmx-v2">
           <section class="sd-panel sd-teacher">
@@ -113,11 +132,11 @@ const Module_SimDmx = {
             </div>
           </section>
           <section class="sd-panel sd-train">
-            <div class="sd-train-head"><span class="sd-title">🚂 DMX通信列車</span><span class="sd-note">機関車 → 客車（最大512CH） → 車掌車｜発車すると右から左へ</span><button class="sd-go" id="simdmx-depart">▶ 次へ（発車）</button></div>
-            <div class="sd-track"><div class="sd-rails"></div><div id="simdmx-train-wagon-line" class="sd-consist"></div><div id="simdmx-speed-overlay" class="sd-overlay" hidden><b>DMXは数字を繰り返し届ける</b><br>512CHの送信例では約44回／秒。実際の更新頻度は送信条件で変わるよ。次は数字でLEDの色を変えてみよう。<br><button id="simdmx-speed-continue">次のページへ →</button></div></div>
+            <div class="sd-train-head"><span class="sd-title">🚂 DMX通信列車</span><span class="sd-note">機関車 → 客車（最大512CH） → 車掌車｜発車すると右から左へ</span><div class="sd-mode-buttons"><button class="sd-go" id="simdmx-depart" type="button" aria-pressed="true">▶ 走行</button><button class="sd-go" id="simdmx-real-speed" type="button" aria-pressed="false">実際の速度</button></div></div>
+            <div class="sd-track"><div class="sd-rails"></div><div class="sd-fast-flow" aria-hidden="true"></div><div id="simdmx-train-wagon-line" class="sd-consist"></div><div id="simdmx-speed-overlay" class="sd-overlay" hidden><b>この列車は、どれ位の速さで走る？</b><br>512CHの送信例では約44回／秒。実際の速さを体験してみよう。<br><button id="simdmx-speed-continue" type="button">実際の速度</button></div></div>
           </section>
           <section class="sd-bottom">
-            <div class="sd-panel sd-faders"><div class="sd-title">フェーダーを動かして、客車の8bit波形を変えてみよう</div><div id="simdmx-multi-fader-container" class="sd-fader-row">${fadersHTML}</div></div>
+            <div class="sd-panel sd-faders"><div id="simdmx-fader-view" class="sd-mode-content sd-fader-view"><div class="sd-title">フェーダーを動かして、客車の8bit波形を変えてみよう</div><div id="simdmx-multi-fader-container" class="sd-fader-row">${fadersHTML}</div></div><div id="simdmx-speed-view" class="sd-mode-content sd-speed-view" hidden><div class="sd-title">DMX通信の仕組みと速度</div><div class="sd-speed-row"><b>機関車</b><span>BREAK → MAB → START CODE（通常0）</span></div><div class="sd-speed-row"><b>客車</b><span>最大512CH。1CHは11bit（Start 1＋Data 8＋Stop 2）</span></div><div class="sd-speed-rate"><div><strong>約44回/s</strong><small>512CH送信時の代表例</small></div><div><strong>約23ms</strong><small>1回の送信周期</small></div><div><strong id="simdmx-rate-count">0</strong><small>直近1秒の模擬送信回数</small></div></div><div class="sd-speed-foot">250kbit/s・追加MARKなしの例。列車は疑似速度表現。同じ値を送り続けるので電球は点滅しない。<a href="https://tsp.esta.org/tsp/documents/docs/ANSI%20E1.11%20-%202024.pdf" target="_blank" rel="noopener noreferrer" style="color:#71dfff">規格出典</a></div></div></div>
             <div class="sd-panel sd-bulb"><div class="sd-title">受信側：裸電球</div><div class="sd-bulb-content">
               <div class="sd-bulb-value">CH<span id="simdmx-selected-ch">1</span><div style="font-size:14px;color:#c3d2de">DMX値（0〜255）</div><b id="simdmx-selected-value">191</b><span id="simdmx-selected-percent">約75%</span></div>
               <div class="bulb-image-container"><div id="simdmx-ambient-glow" class="ambient-glow"></div><img src="assets/Light.webp" class="large-bulb-img" alt="裸電球"><div id="simdmx-gas-glow" class="internal-gas-glow"></div><div id="simdmx-filament-glow" class="filament-glow-layer"></div></div>
@@ -127,7 +146,7 @@ const Module_SimDmx = {
     },
 
     init() {
-        this.running=false;this.trainPosition=0;this.speedFactor=1;this.selectedChannel=1;
+        this.running=false;this.realSpeed=false;this.speedElapsed=0;this.trainPosition=0;this.speedFactor=1;this.selectedChannel=1;
         this.buildTrainWagons();
         this.bindFaderEvents(Array.from({length:10},(_,i)=>'dmx'+(i+1)));
         this.syncPositionsFromValues();this.updateSystem();
@@ -135,24 +154,46 @@ const Module_SimDmx = {
         document.getElementById('simdmx-details')?.addEventListener('click',()=>{
           alert('機関車：BREAK → MAB → START CODE（通常0）。START CODEもスタート1bit・データ8bit・ストップ2bitの11bitスロットです。\n客車：各CHの入口がスタート1bit、内部が8bit、後部連結器がストップ2bit。\n車掌車：次のBREAKまでのMARK区間（MBB）の比喩。END CODEはありません。MBBの長さは0の場合もあります。');
         });
-        document.getElementById('simdmx-speed-continue')?.addEventListener('click',()=>{
-          // 次の正式教材はLED色混ぜ。
-          window.location.href='Top.html?tab=ledcolormix';
-        });
+        document.getElementById('simdmx-speed-continue')?.addEventListener('click',()=>this.setRealSpeed(true));
+        document.getElementById('simdmx-real-speed')?.addEventListener('click',()=>this.setRealSpeed(true));
+        this._visibilityHandler=()=>{this.lastTime=null};document.addEventListener('visibilitychange',this._visibilityHandler);
         this.lastTime=performance.now();
         const loop=t=>{this.animationLoop(t);this.animationFrameId=requestAnimationFrame(loop)};
         this.animationFrameId=requestAnimationFrame(loop);
     },
     depart(){
-      if(this.running)return;
+      const wasFast=this.realSpeed;
+      this.setRealSpeed(false);
       this.running=true;
-      const btn=document.getElementById('simdmx-depart');if(btn){btn.textContent='走行中';btn.disabled=true}
       const overlay=document.getElementById('simdmx-speed-overlay');
-      if(overlay){overlay.hidden=false;overlay.style.display='block'}
+      if(overlay&&!wasFast){overlay.hidden=false;overlay.style.display='block'}
+    },
+    setRealSpeed(on){
+      this.handleGlobalEnd();
+      this.realSpeed=on;
+      this.running=true;
+      this.speedElapsed=0;
+      this.lastTime=null;
+      this.trainPosition=0;
+      const root=document.getElementById('simdmx-v2');
+      root?.classList.toggle('sd-fast',on);
+      const normal=document.getElementById('simdmx-fader-view');
+      const speed=document.getElementById('simdmx-speed-view');
+      if(normal)normal.hidden=on;
+      if(speed)speed.hidden=!on;
+      const overlay=document.getElementById('simdmx-speed-overlay');
+      if(overlay){overlay.hidden=true;overlay.style.display='none'}
+      const go=document.getElementById('simdmx-depart'),fast=document.getElementById('simdmx-real-speed');
+      if(go){go.disabled=false;go.textContent=on?'▶ 走行':'走行中';go.setAttribute('aria-pressed',String(!on))}
+      if(fast)fast.setAttribute('aria-pressed',String(on));
+      const count=document.getElementById('simdmx-rate-count');
+      if(count)count.textContent='0';
+      this.syncPositionsFromValues();this.updateSystem();
     },
 
     destroy() {
         if (this.animationFrameId) cancelAnimationFrame(this.animationFrameId);
+        document.removeEventListener("visibilitychange",this._visibilityHandler);
         window.removeEventListener('mousemove', this._moveHandler);
         window.removeEventListener('touchmove', this._moveHandler);
         window.removeEventListener('mouseup', this._endHandler);
@@ -327,16 +368,30 @@ const Module_SimDmx = {
     },
 
     animationLoop(timestamp) {
-        if(!this.lastTime)this.lastTime=timestamp;
-        const delta=Math.min(.05,(timestamp-this.lastTime)/1000);this.lastTime=timestamp;
-        if(!this.running)return;
+        if(this.lastTime==null)this.lastTime=timestamp;
+        const elapsed=Math.max(0,timestamp-this.lastTime);
+        const delta=Math.min(.05,elapsed/1000);this.lastTime=timestamp;
+        if(!this.running||document.hidden)return;
         const line=document.getElementById('simdmx-train-wagon-line');
         const track=document.querySelector('.simdmx-v2 .sd-track');
         if(!line||!track)return;
         // 約44Hzは512データスロット・250kbit/s・追加MARKなしの送信例。画面更新速度とは異なる。
-        this.trainPosition-=210*delta;
         const width=line.scrollWidth;
-        if(this.trainPosition < -width)this.trainPosition=track.clientWidth;
+        if(this.realSpeed){
+          const packetMs=(92+12+513*44)/1000;
+          this.speedElapsed+=elapsed;
+          const n=Math.floor(this.speedElapsed/packetMs)-Math.floor(Math.max(0,this.speedElapsed-1000)/packetMs);
+          const counter=document.getElementById('simdmx-rate-count');
+          if(counter)counter.textContent=String(n);
+          // 44Hz packet cadence is simulated in time; visible motion is a rapid, non-flashing proxy.
+          if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+            const travel=width+track.clientWidth;
+            this.trainPosition=track.clientWidth-((this.speedElapsed*2.8)%Math.max(1,travel));
+          }else this.trainPosition=0;
+        }else{
+          this.trainPosition-=210*delta;
+          if(this.trainPosition < -width)this.trainPosition=track.clientWidth;
+        }
         line.style.transform='translateX('+this.trainPosition+'px)';
     }
 };
