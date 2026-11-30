@@ -162,7 +162,7 @@ const Module_Scroller = (() => {
       {p:6,phase:'READY',pos:'normal',ms:500,ready:true}
     ];
     let i=0;
-    const next=()=>{const x=seq[i++];if(!x){S.calibrating=false;S.ready=true;S.phase='READY';S.calPos='normal';render();return}S.phase=x.phase;S.calPos=x.pos;S.calStep=x.p;if(x.ready){S.ready=true;S.calibrating=false}render();if(x.ready){S.animTimer=null;return}S.animTimer=setTimeout(next,x.ms)};next();
+    const next=()=>{const x=seq[i++];if(!x){S.calibrating=false;S.ready=true;S.phase='READY';S.calPos='normal';render();return}S.phase=x.phase;S.calPos=x.pos;S.calStep=x.p;if(x.ready){S.ready=S.detectedStart&&S.detectedEnd;S.calibrating=false;if(!S.ready)S.phase='CAL ERROR / 基準未検出'}render();if(x.ready){S.animTimer=null;return}S.animTimer=setTimeout(next,x.ms)};next();
   }
 
   function segmentWidth(windowW){return windowW*SEGMENT_RATIO}
@@ -210,7 +210,7 @@ const Module_Scroller = (() => {
     const x=br&&br.width>0?br.left+br.width/2:wr.left+wr.width/2;
     const rects=Array.from(win.querySelectorAll('.scr-seal')).map(el=>{const r=el.getBoundingClientRect();return {kind:el.closest('.scr-ref').dataset.kind,left:r.left,right:r.right,top:r.top,bottom:r.bottom}});
     // The sensor is on the transparent edge lane; evaluate the actual animated seal position.
-    const laneY=wr.top+wr.height*.88;
+    const laneY=wr.top+win.clientTop+win.clientHeight*.88;
     const hit=S.power&&wr.width>0?sealAtPosition(x,rects.filter(r=>laneY>=r.top&&laneY<=r.bottom)):null;
     sensor.classList.toggle('detect',!!hit);
     const label=sensor.querySelector('.scr-sensor-label');
@@ -232,6 +232,7 @@ const Module_Scroller = (() => {
   function teacherText(){
     if(!S.power)return '電源を入れてみよう。最初にフィルムの移動範囲を確認するよ。';
     if(S.calibrating)return '透明な #00 の検出ラインに注目。黒い遮断シールが固定センサーを通過すると、基準位置を検出するよ。';
+    if(!S.ready)return '基準位置を検出できなかったよ。電源を入れ直して確認しよう。';
     return 'READYになったね。フェーダーを動かそう。同じDMX値の変化でも、2色と24色ではフィルムの移動距離が違うよ。';
 
   }
