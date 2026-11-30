@@ -169,13 +169,13 @@ body.analog-next-ui .teacher-card.current small {
   display: block !important;
   margin-bottom: 8px !important;
   color: #ffb33b !important;
-  font-size: 12px !important;
+  font-size: var(--eightbit-type-support,14px) !important;
   font-weight: 900 !important;
 }
 body.analog-next-ui .teacher-card.current strong {
   display: inline-block !important;
   margin: 3px 0 6px !important;
-  font-size: 18px !important;
+  font-size: var(--eightbit-type-panel-heading,18px) !important;
   line-height: 1.3 !important;
 }
 

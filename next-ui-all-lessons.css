@@ -518,15 +518,8 @@ body.network-sim-overlay-open { overflow: hidden; }
 .common-teacher-card {
   padding: 5px 10px 0;
   display: grid;
-  grid-template-columns: 132px 1fr;
+  grid-template-columns: var(--eightbit-teacher-width,150px) minmax(0,1fr);
   align-items: end;
-}
-.common-teacher-img {
-  width: 132px;
-  height: 100%;
-  max-height: 212px;
-  object-fit: contain;
-  object-position: center bottom;
 }
 .common-teacher-copy {
   align-self: stretch;
@@ -586,8 +579,6 @@ body.network-sim-overlay-open { overflow: hidden; }
   .common-bottom-title { margin-bottom: 5px; }
   .common-explain-list,
   .common-remember-list { gap: 4px; line-height: 1.35; }
-  .common-teacher-card { grid-template-columns: 105px 1fr; }
-  .common-teacher-img { width: 105px; max-height: 154px; }
   .common-teacher-copy h3 { margin-bottom: 4px; }
   .common-page-main.sim16bit-main #sim16bit-root .fader-area {
     height: 285px !important;
@@ -621,4 +612,4 @@ body.network-sim-overlay-open { overflow: hidden; }
 /* Opt-in common two-card footer: explanation and teacher, not a new page-specific skin. */
 .common-page-bottom.common-page-bottom-two{grid-template-columns:minmax(0,57fr) minmax(0,43fr)}
 .common-page-bottom-two .common-teacher-copy{justify-content:center}
-@media(orientation:portrait),(max-width:959px){.common-page-bottom.common-page-bottom-two{grid-template-columns:minmax(0,1fr)}.common-page-bottom-two .common-bottom-card{overflow:visible}.common-page-bottom-two .common-teacher-img{height:auto;max-height:150px}}
+@media(orientation:portrait),(max-width:959px){.common-page-bottom.common-page-bottom-two{grid-template-columns:minmax(0,1fr)}.common-page-bottom-two .common-bottom-card{overflow:visible}}

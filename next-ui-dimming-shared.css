@@ -94,11 +94,6 @@
 .dimming-unified-page .dimming-unified-footer .dimming-unified-info .history-details{
  display:flex;flex-direction:column;gap:3px;
 }
-.dimming-unified-page .dimming-unified-footer > .dimming-unified-teacher > img{
- display:block;flex:0 0 auto;align-self:end;
- width:var(--eightbit-teacher-width,150px);height:var(--eightbit-teacher-height,150px);max-height:100%;
- object-fit:contain;object-position:center bottom;
-}
 .dimming-unified-page .dimming-unified-footer .dimming-unified-teacher-copy{
  flex:1 1 0;min-width:0;min-height:0;
  display:flex;flex-direction:column;align-items:flex-start;

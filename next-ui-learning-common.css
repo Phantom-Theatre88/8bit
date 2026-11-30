@@ -3,9 +3,22 @@
   min-width:0;
   box-sizing:border-box;
 }
+/* Shared teacher image slot. Legacy individual layouts migrate separately. */
 .eightbit-unified-width .eightbit-shared-teacher img {
   display:block;
   max-width:100%;
+}
+.eightbit-unified-width :is(.common-teacher-card,.dimming-unified-teacher) > img {
+  display:block;
+  flex:0 0 auto;
+  align-self:end;
+  width:var(--eightbit-teacher-width,150px);
+  height:var(--eightbit-teacher-height,150px);
+  max-width:100%;
+  max-height:100%;
+  min-height:0;
+  object-fit:contain;
+  object-position:center bottom;
 }
 .eightbit-unified-width .eightbit-shared-teacher :is(.teacher-copy,.teacher-intro-wrap,.sim8-teacher-copy,.s16-teacher>div) {
   min-width:0;
@@ -93,7 +106,7 @@
     max-height:none!important;
     height:auto!important;
     overflow:visible!important;
-    font-size:16px!important;
+    font-size:var(--eightbit-type-body,16px)!important;
     line-height:1.45!important;
   }
   body.analog-next-ui .bottom-explain .teacher-card.current {
