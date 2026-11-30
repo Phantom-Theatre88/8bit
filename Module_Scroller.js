@@ -227,7 +227,7 @@ const Module_Scroller = (() => {
     sampleSensor('2');sampleSensor('24');
     const st=document.getElementById('scr-status');
     if(st)st.textContent=`${S.phase}${S.detectedStart?' / START ✓':''}${S.detectedEnd?' / END ✓':''}`;
-    if(S.calibrating)S.sensorFrame=requestAnimationFrame(sensorLoop);
+    if(S.power&&(S.calibrating||performance.now()<S.sensorUntil))S.sensorFrame=requestAnimationFrame(sensorLoop);
   }
   function teacherText(){
     if(!S.power)return '電源を入れてみよう。最初にフィルムの移動範囲を確認するよ。';
@@ -245,7 +245,7 @@ const Module_Scroller = (() => {
     if(S.power && S.ready && !S.calibrating) S.filmDmx=S.dmx;
     updateFilm('2',2);updateFilm('24',24);
     const teacher=document.querySelector('#panel-scroller .common-teacher-speech');if(teacher)teacher.textContent=teacherText();
-    if(S.calibrating&&S.sensorFrame===null)S.sensorFrame=requestAnimationFrame(sensorLoop);
+    if(S.power){S.sensorUntil=performance.now()+750;if(S.sensorFrame===null)S.sensorFrame=requestAnimationFrame(sensorLoop);}
     const pb=document.getElementById('scr-power');pb.classList.toggle('on',S.power);pb.textContent=S.power?(S.calibrating?'POWER ON / CALIBRATING…':'POWER ON / 電源OFF'):'POWER OFF / 電源投入';
     const st=document.getElementById('scr-status');st.textContent=`${S.phase}${S.detectedStart?' / START ✓':''}${S.detectedEnd?' / END ✓':''}`;st.classList.toggle('ready',S.ready);st.classList.toggle('run',S.calibrating);
     document.querySelectorAll('.scr-stepcard').forEach((el,i)=>{const n=i+1;el.classList.toggle('active',S.calibrating&&S.calStep===n);el.classList.toggle('done',S.ready||S.calStep>n)});
