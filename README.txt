@@ -1,3 +1,10 @@
+
+【2026-11-30 正本参照】
+設計原則・聖典・LOCK・判断・進捗の正本はNotion。作業開始時に最新の共通聖典とLOCKを確認する。
+共通聖典: https://www.notion.so/41f765a919dc8111966ce132cef31bdf
+LOCK・判断記録: https://www.notion.so/426765a919dc812d935add28a1d96294
+以下のGitHub内聖典への旧参照は履歴参照として扱う。GitHubはコード・CSS・素材・実装・検証の正本。
+
 Top MovingHead integrated V1.0
 
 変更点:
