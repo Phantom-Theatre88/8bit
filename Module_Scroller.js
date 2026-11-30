@@ -61,6 +61,7 @@ const Module_Scroller = (() => {
     .scr-bottom{grid-column:2;padding:9px 11px;display:grid;grid-template-columns:1.35fr .8fr;gap:10px}.scr-cal{min-width:0}.scr-cal h3{margin:0 0 4px;color:#24dfff;font-size:15px}.scr-cal p{margin:0 0 7px;color:#dbe7ed;font-size:10.5px}.scr-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.scr-stepcard{min-width:0;background:#071018;border:1px solid #28536a;border-radius:6px;padding:5px;text-align:center;font-size:8.5px;color:#c9d7df;line-height:1.25}.scr-stepcard b{display:block;color:#fff;font-size:10px;margin-bottom:3px}.scr-stepcard.active{border-color:#ffd54f;box-shadow:0 0 10px rgba(255,213,79,.28)}.scr-stepcard.done{border-color:#00e676;color:#baffd2}
     .scr-sense-note{border-left:1px solid #2b4656;padding-left:10px;font-size:10px;line-height:1.45;color:#d2e0e6}.scr-sense-note h3{margin:0 0 5px;color:#ffd54f;font-size:14px}.scr-legend{display:flex;gap:7px;align-items:center;margin:5px 0}.scr-demo-transparent,.scr-demo-seal{width:34px;height:13px;border:1px solid #94a7b3}.scr-demo-transparent{background:#eaf7fc}.scr-demo-seal{background:#111}.scr-status{margin-top:5px;padding:5px 7px;border-radius:5px;background:#05090c;border:1px solid #345361;color:#a7bed0}.scr-status.ready{border-color:#00e676;color:#adffd0}.scr-status.run{border-color:#ffd54f;color:#ffe99a}
     @media(max-width:1050px){.scr-root{grid-template-columns:160px 1fr}.scr-deck{grid-template-columns:120px 1fr}.scr-steps{grid-template-columns:repeat(3,1fr)}}
+    .scr-mechanism{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:3px;min-height:0;padding:5px;background:linear-gradient(#35424c,#171f27);border:1px solid #687986;border-radius:6px;box-shadow:inset 0 0 0 2px #202a32}.scr-housing-top{position:absolute;inset:1px 5px auto;height:3px;background:#81919b;pointer-events:none}.scr-roller{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.scr-roller svg{width:100%;height:100%;min-height:0;flex:1}.scr-roller span{font-size:14px;color:#e7f1f6;line-height:1.1;white-space:nowrap}.scr-mechanism .scr-window{border:2px solid #53616a;min-height:0}.scr-aperture{position:absolute;inset:3px 32%;border:2px solid #e3e9edaa;border-radius:50%;box-shadow:0 0 0 1000px #0a11152e;pointer-events:none;z-index:5}.scr-stage{min-height:0}.scr-mechanism .scr-sensor{bottom:3px;transform:translateX(-50%);background:#111c24;padding:2px 4px;border-radius:4px}.scr-mechanism .scr-sensor:before{display:inline-block;vertical-align:middle;margin-right:4px;width:12px;height:8px}.scr-mechanism .scr-axis-label{top:4px}.scr-mechanism .scr-seg{font-size:16px}
   `;
 
   function insertStyle(){
@@ -77,10 +78,16 @@ const Module_Scroller = (() => {
     </div>`;
   }
 
+  // Front cutaway, inspired by Coloram II drive/spring roller arrangement.
+  // Roll diameter is a schematic indication of stored film, not measured dimensions.
+  function roller(id,side){
+    const drive=side==='left';
+    return `<div class="scr-roller ${side}" aria-label="${drive?'駆動ローラー':'スプリングローラー'}"><svg viewBox="0 0 60 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="scr-metal-${id}-${side}"><stop stop-color="#384550"/><stop offset=".45" stop-color="#c1cbd2"/><stop offset="1" stop-color="#46535e"/></linearGradient></defs><rect x="3" y="3" width="54" height="114" rx="5" fill="#151d24" stroke="#657581"/><rect x="26" y="8" width="8" height="102" fill="#b8c3cb"/><rect id="scr-roll-${id}-${side}" x="12" y="16" width="36" height="80" rx="5" fill="url(#scr-metal-${id}-${side})" stroke="#95a5b0"/><g id="scr-roll-lines-${id}-${side}" stroke="#263746" opacity=".7"><path d="M22 20V92 M30 20V92 M38 20V92" stroke-width="2"/></g><ellipse cx="30" cy="12" rx="16" ry="5" fill="#8999a4" stroke="#25323c"/><ellipse cx="30" cy="100" rx="16" ry="5" fill="#8999a4" stroke="#25323c"/>${drive?'<rect x="12" y="102" width="36" height="15" rx="3" fill="#344451" stroke="#a2b4be"/><path d="M18 105v9m6-9v9m6-9v9m6-9v9m6-9v9" stroke="#14212a"/>':'<path d="M14 108h4l4-6 5 12 5-12 5 12 5-6h4" fill="none" stroke="#ffcc76" stroke-width="2"/>'}</svg><span>${drive?'駆動':'ばね'}</span></div>`;
+  }
   function deck(id,count,title,cls){
     return `<div class="scr-panel scr-deck ${cls}">
-      <div class="scr-meta"><h3>${title}</h3><p>フィルム構成：<strong>${count}色</strong></p><p>色枠の物理幅：<strong>2色 / 24色 共通</strong></p><p>${count===2?'短いフィルム。ENDは近い。':'長いフィルム。現在色＋前後の約3色を表示。'}</p></div>
-      <div class="scr-stage"><div class="scr-window" id="scr-window-${id}"><div class="scr-axis"></div><div class="scr-axis-label" id="scr-axis-label-${id}">現在位置 DMX 128</div>${buildFilm(id,count)}<div class="scr-sensor" id="scr-sensor-${id}">透過センサー</div></div><div class="scr-direction"><b>START</b><span>← FILM MOVE →</span><b>END</b></div></div>
+      <div class="scr-meta"><h3>${title}</h3><p>フィルム構成：<strong>${count}色</strong></p><p>色枠の幅：<strong>共通</strong></p><p>${count===2?'短いフィルム。':'長いフィルム。巻取り量に注目。'}</p></div>
+      <div class="scr-stage"><div class="scr-mechanism"><div class="scr-housing-top"></div>${roller(id,"left")}<div class="scr-window" id="scr-window-${id}"><div class="scr-axis"></div><div class="scr-axis-label" id="scr-axis-label-${id}">現在位置 DMX 128</div>${buildFilm(id,count)}<div class="scr-sensor" id="scr-sensor-${id}">透過センサー</div><div class="scr-aperture" aria-hidden="true"></div></div>${roller(id,"right")}</div><div class="scr-direction"><b>START</b><span>← FILM MOVE →</span><b>END</b></div></div>
     </div>`;
   }
 
@@ -158,6 +165,18 @@ const Module_Scroller = (() => {
     const win=document.getElementById(`scr-window-${id}`),film=document.getElementById(`scr-film-${id}`);if(!win||!film)return;
     const w=win.clientWidth||600,segW=segmentWidth(w);film.querySelectorAll('.scr-seg').forEach(s=>s.style.width=`${segW}px`);
     const off=S.calibrating?calibrationOffset(count,w,S.calPos):normalOffset(count,w);film.style.transform=`translateX(${off}px)`;film.classList.toggle('cal-move',S.calibrating);
+    // Leader is attached to the right spring roller; trailer to the left drive roller.
+    // More film is wound onto the right as the displayed frame approaches END.
+    const travel=Math.max(0,Math.min(1,(-off+w*.5-segW*.5)/(segW*(count+1))));
+    const maxRadius=count===2?14:23;
+    for(const side of ['left','right']){
+      const fraction=side==='left'?1-travel:travel;
+      const radius=Math.sqrt(7*7+(maxRadius*maxRadius-49)*fraction);
+      const roll=document.getElementById(`scr-roll-${id}-${side}`);
+      if(roll){roll.setAttribute('x',30-radius);roll.setAttribute('width',radius*2);}
+      const lines=document.getElementById(`scr-roll-lines-${id}-${side}`);
+      if(lines)lines.setAttribute('opacity',String(.3+.5*fraction));
+    }
     const label=document.getElementById(`scr-axis-label-${id}`);if(label)label.textContent=S.calibrating?S.phase:(S.power?`位置 DMX ${S.filmDmx}`:`電源OFF / 位置保持 ${S.filmDmx}`);
     const sensor=document.getElementById(`scr-sensor-${id}`);const detectStart=S.phase==='START SEAL DETECTED';const detectEnd=S.phase==='END SEAL DETECTED';sensor?.classList.toggle('detect',detectStart||detectEnd);
   }
