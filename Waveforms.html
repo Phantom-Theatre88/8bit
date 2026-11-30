@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>電気って波なの？｜交流と50Hz・60Hzを知る</title>
-<link rel="stylesheet" href="next-ui-typography.css"><link rel="stylesheet" href="next-ui-page-shell.css"><link rel="stylesheet" href="next-ui-waveforms.css?v=hz-text-fit-v4">
+<link rel="stylesheet" href="next-ui-typography.css?v=footerless-20261201"><link rel="stylesheet" href="next-ui-page-shell.css?v=vwa-common-20261130"><link rel="stylesheet" href="next-ui-waveforms.css?v=vwa-common-20261130">
 <script src="wave-model.js?v=20261010a" defer></script>
-<link rel="stylesheet" href="next-ui-console-header.css?v=shared-dom-v1">
-<link rel="stylesheet" href="eightbit-layout-width.css?v=8">
-<link rel="stylesheet" href="next-ui-learning-common.css?v=theme12-portrait-order-20261105">
+<link rel="stylesheet" href="next-ui-console-header.css?v=vwa-common-20261130">
+<link rel="stylesheet" href="eightbit-layout-width.css?v=vwa-common-20261130">
+<link rel="stylesheet" href="next-ui-learning-common.css?v=footerless-20261201">
 <style>
 body.wave-next-ui .meter-view[hidden],body.wave-next-ui #waveStage[hidden],body.wave-next-ui #waveBottom[hidden]{display:none!important}
 body.wave-next-ui .meter-toggle{padding:5px 12px;min-height:36px;font-size:16px}
@@ -26,24 +26,24 @@ body.wave-next-ui .meter-switch{display:flex;gap:6px;margin:8px 0}.meter-switch 
 body.wave-next-ui .meter-view a{color:#8ad4ff}
 body.wave-next-ui .meter-view .meter-teacher{display:flex;gap:12px;align-items:center}
 body.wave-next-ui .meter-teacher img{width:110px;max-height:150px;object-fit:contain}
-body.wave-next-ui .meter-teacher .teacher-speech{flex:1}
+
 body.wave-next-ui .rms-intro{color:#ffcf83}
 @media(max-width:959px),(orientation:portrait){body.wave-next-ui .meter-view{grid-template-columns:1fr}.meter-cards{grid-template-columns:1fr 1fr}}
-body.wave-next-ui .wave-lesson-tabs{display:flex;gap:4px;align-items:center}body.wave-next-ui .teacher-next{margin:6px 0 0;color:#f0e2b5;font-size:16px;line-height:1.4}body.wave-next-ui .teacher-next p{margin:0 0 5px}body.wave-next-ui .teacher-next button,body.wave-next-ui #teacherWaveBack{display:block;width:100%;border-color:#e7ac58;background:#493725;color:#ffe0a6;padding:7px 8px;min-height:40px;font-size:16px;text-align:left;font-weight:700;white-space:normal}body.wave-next-ui .meter-teacher-copy{min-width:0;flex:1}body.wave-next-ui .meter-teacher-copy h3{margin:0 0 5px;color:#ffd078}body.wave-next-ui #teacherWaveBack{margin-top:6px}body.wave-next-ui .wave-view-actions{justify-content:flex-end}body.wave-next-ui .wave-lesson-tabs button{white-space:nowrap}body.wave-next-ui .lesson-bottom>.teacher{overflow:visible!important}body.wave-next-ui .teacher-next button:focus-visible,body.wave-next-ui #teacherWaveBack:focus-visible{outline:2px solid #ffda8c;outline-offset:2px}
+body.wave-next-ui .wave-lesson-tabs{display:flex;gap:4px;align-items:center}body.wave-next-ui .teacher-next{margin:6px 0 0;color:#f0e2b5;font-size:16px;line-height:1.4}body.wave-next-ui .teacher-next p{margin:0 0 5px}body.wave-next-ui .teacher-next button,body.wave-next-ui #teacherWaveBack{display:block;width:100%;border-color:#e7ac58;background:#493725;color:#ffe0a6;padding:7px 8px;min-height:40px;font-size:16px;text-align:left;font-weight:700;white-space:normal}body.wave-next-ui .meter-teacher-copy{min-width:0;flex:1}body.wave-next-ui .meter-teacher-copy h3{margin:0 0 5px;color:#ffd078}body.wave-next-ui #teacherWaveBack{margin-top:6px}body.wave-next-ui .wave-view-actions{justify-content:flex-end}body.wave-next-ui .wave-lesson-tabs button{white-space:nowrap}body.wave-next-ui .lesson-bottom>.teacher{overflow:visible!important;}body.wave-next-ui .teacher-next button:focus-visible,body.wave-next-ui #teacherWaveBack:focus-visible{outline:2px solid #ffda8c;outline-offset:2px}
 /* Preserve canonical 220px footer: question replaces the old speech, not an extra paragraph. */
 body.wave-next-ui #waveBottom .teacher-copy{align-self:center;padding-bottom:5px!important}
 body.wave-next-ui #waveBottom .teacher-next{margin:7px 0 0}
 body.wave-next-ui #waveBottom .teacher-next button{min-height:38px;padding:5px 8px;line-height:1.35}
-body.wave-next-ui #waveBottom .explain-list{gap:3px;line-height:1.4}
-body.wave-next-ui #waveBottom .teacher-character{min-height:0}
-body.wave-next-ui #waveBottom .teacher-speech{margin:0}
-body.wave-next-ui #waveBottom .teacher{grid-template-columns:clamp(100px,9vw,130px) minmax(0,1fr)!important}
+body.wave-next-ui #waveBottom .explain-list{gap:3px;}
+
+body.wave-next-ui #waveBottom .teacher-speech{margin:0;}
+
 @media (orientation:landscape) and (min-width:960px){
 body.wave-next-ui.eightbit-unified-width>.app:has(#meterView:not([hidden])){grid-template-rows:42px 70px minmax(0,1fr)!important}
 body.wave-next-ui #meterView{overflow:auto;align-items:start}
 body.wave-next-ui #meterView .meter-digits{font-size:clamp(19px,2.25vw,32px)}
 }
-@media (orientation:portrait),(max-width:959px){body.wave-next-ui #waveBottom .teacher{grid-template-columns:110px minmax(0,1fr)!important}}
+
 @media (orientation:landscape) and (min-width:960px) and (max-height:650px){body.wave-next-ui.eightbit-unified-width{height:auto!important;max-height:none!important;min-height:100dvh!important;overflow:auto!important}body.wave-next-ui.eightbit-unified-width>.app{flex:none!important;grid-template-rows:42px 70px minmax(290px,1fr) 220px!important}body.wave-next-ui.eightbit-unified-width>.app:has(#meterView:not([hidden])){grid-template-rows:42px 70px auto!important}}
 /* Measurement lesson: use the same four-row shell as the waveform lesson. */
 body.wave-next-ui #meterIntro[hidden],body.wave-next-ui #waveIntro[hidden],body.wave-next-ui #meterBottom[hidden]{display:none!important}
@@ -61,7 +61,7 @@ body.wave-next-ui .instrument-value small{font-size:.58em}
 body.wave-next-ui .instrument-card p{font-size:16px;line-height:1.35;margin:0;max-width:100%}
 body.wave-next-ui .instrument-caption{font-size:14px;line-height:1.4;margin:0;color:#ccd3dc}
 body.wave-next-ui #meterBottom .teacher-copy{align-self:center}
-body.wave-next-ui #meterBottom .teacher{grid-template-columns:clamp(100px,9vw,130px) minmax(0,1fr)!important}
+
 body.wave-next-ui #meterBottom a{color:#8ad4ff}
 body.wave-next-ui #meterBottom .meter-sources{margin:6px 0;font-size:14px}
 @media(orientation:landscape) and (min-width:960px){body.wave-next-ui.eightbit-unified-width>.app:has(#meterView:not([hidden])){grid-template-rows:42px 70px minmax(0,1fr) 220px!important}}

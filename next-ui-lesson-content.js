@@ -11,7 +11,7 @@
       teacher: 'まずCoarseを動かして、大きな位置変化を確認します。次にFineを動かし、同じCoarseの段の中を細かく追い込めることを見てみよう。Masterは16-bit全体をまとめて動かす操作です。',
       remember: ['□ 16-bit = 65,536段階', '□ Coarse = 上位8-bit', '□ Fine = 下位8-bit'],
       tip: 'まずCoarse、次にFineの順で操作。',
-      footer: 'Master / Coarse / Fine操作'
+      operationGuide: 'Master / Coarse / Fine操作'
     },
     simdmx: {
       title: 'DMX通信列車',
@@ -24,7 +24,7 @@
       teacher: 'フェーダーを動かし、列車の同じチャンネル番号の値が変わることを確認しよう。表示速度は観察用です。実際のDMXは止まらず、およそ1秒間に42回ほど繰り返し送られます。',
       remember: ['□ 1系統は最大512ch', '□ 各chは0〜255', '□ 機材は必要な番地を読む'],
       tip: 'スロー表示で順番を確認。',
-      footer: 'フェーダー操作 / 速度表示 / 波形確認'
+      operationGuide: 'フェーダー操作 / 速度表示 / 波形確認'
     },
     ledcolormix: {
       title: 'LED色混ぜ',
@@ -38,7 +38,7 @@
       teacher: '最初にLED構成を選び、同じ色をそれぞれの構成で作ってみよう。RGBだけの白と、WhiteやAmberなどを使った白を比べると、数値が似ていても色の質が同じではないことが分かります。',
       remember: ['□ RGB全点灯でも白の質は別', '□ 補助色で色域が広がる', '□ 灯具ごとに構成が違う'],
       tip: '白・肌色・淡色を見比べる。',
-      footer: 'LED構成切替 / 色混ぜ / 色地図'
+      operationGuide: 'LED構成切替 / 色混ぜ / 色地図'
     },
     scroller: {
       title: 'Scroller',
@@ -52,7 +52,7 @@
       teacher: 'まずPOWERを入れ、STARTシールからENDシールまでを探すキャリブレーションを見よう。READYになったらフェーダーを動かし、同じDMX値でも2色と24色ではフィルム全体の移動距離が違うことを確認します。',
       remember: ['□ START / ENDで基準出し', '□ 位置制御は8-bit', '□ 色数が多いほどENDが遠い'],
       tip: 'READY後にフェーダーを操作。',
-      footer: 'POWER / Calibration / 8-bit位置操作'
+      operationGuide: 'POWER / Calibration / 8-bit位置操作'
     },
     movinghead: {
       title: 'Moving Head',
@@ -65,7 +65,7 @@
       teacher: 'まずPOWERを入れ、PANとTILTが端を探して基準位置へ戻る流れを確認しよう。次に精度比較をONにし、8-bitでは止めにくい位置へ16-bitのFineで近づける違いを見ます。',
       remember: ['□ 起動時に基準位置を検出', '□ PAN / TILTに可動限界', '□ Fineで位置を追い込む'],
       tip: 'POWER → 精度比較の順で確認。',
-      footer: 'Calibration / Error / 8・16-bit比較'
+      operationGuide: 'Calibration / Error / 8・16-bit比較'
     },
     netipaddress: {
       title: 'IPアドレス',
@@ -78,7 +78,7 @@
       teacher: 'CHALLENGEの順に数値を変え、どこまでが同じネットワークなのかを確認しよう。アドレスが違って見えても同じ範囲の場合があり、同じアドレスを2台へ付けると重複になります。',
       remember: ['□ IPは機器ごとの住所', '□ Maskで範囲を決める', '□ 同じIPを重複させない'],
       tip: 'IPだけでなくMaskも確認。',
-      footer: 'IP変更 / Mask確認 / 重複テスト'
+      operationGuide: 'IP変更 / Mask確認 / 重複テスト'
     },
     netartnet: {
       title: 'DMX on LAN',
@@ -91,7 +91,7 @@
       teacher: '左の教材図を順番に見て、DMXがLAN用パケットへ変わり、スイッチを通ってNodeへ届く流れを確認しよう。LANケーブルの中をDMX信号そのものがそのまま走るわけではありません。',
       remember: ['□ DMX値をPacket化', '□ 複数Universeを運べる', '□ NodeでDMXへ戻す'],
       tip: 'Universe番号と送信先を確認。',
-      footer: '教材図切替 / Packet表示 / 速度切替'
+      operationGuide: '教材図切替 / Packet表示 / 速度切替'
     },
     netbroadcast: {
       title: 'Broadcast / Art-Net 1',
@@ -104,7 +104,7 @@
       teacher: '教材図を進め、1つの送信が全Nodeへ届く様子を見よう。小規模では分かりやすい方式ですが、必要のないNodeにも届くため、規模が大きくなるほど負荷を意識する必要があります。',
       remember: ['□ 同一範囲へ一斉送信', '□ 不要なNodeにも届く', '□ 大規模化で負荷が増える'],
       tip: '通信量とNode数を確認。',
-      footer: '教材図切替 / 全体配信 / 負荷表示'
+      operationGuide: '教材図切替 / 全体配信 / 負荷表示'
     },
     netsacn: {
       title: 'Multicast / sACN',
@@ -117,7 +117,7 @@
       teacher: 'どのNodeがどのUniverseを必要としているかを見てみよう。IGMP Snooping対応スイッチでは、参加情報を使って必要なポートへだけ流しやすくなります。設定と機器対応の確認が重要です。',
       remember: ['□ UniverseごとのGroup', '□ NodeがGroupへ参加', '□ IGMP Snoopingを確認'],
       tip: '対応スイッチと設定を確認。',
-      footer: 'Group表示 / IGMP / 速度切替'
+      operationGuide: 'Group表示 / IGMP / 速度切替'
     },
     explain: {
       title: '結線 / 冗長化',
@@ -130,7 +130,7 @@
       teacher: '画面上のハサミを押し、ケーブル断線を再現しよう。Starでは切れた枝の先だけが止まり、Ringでは別経路へ回れる場合があります。ただし、輪にしただけで自動的に冗長化されるわけではありません。',
       remember: ['□ Starは枝ごとに影響', '□ Ringは別経路を持つ', '□ 対応機器と設定が必要'],
       tip: '断線箇所と影響範囲を確認。',
-      footer: '断線操作 / Star・Ring比較'
+      operationGuide: '断線操作 / Star・Ring比較'
     }
   };
 
@@ -158,15 +158,15 @@
     const explain = key === 'ledcolormix' ? '<div data-ledmix-explain></div><div data-ledmix-concept></div>' : lesson.explain.map(item => `<div>${item}</div>`).join('');
     const remember = lesson.remember.map(item => `<div class="common-remember-item">${item}</div>`).join('');
     return `
-      <div class="common-lesson-page ${key}-page">
+      <div class="common-lesson-page ${key}-page" data-version="3.0.1">
         <header class="common-page-titlebar"><div class="common-page-heading"><h1 class="common-page-title">${lesson.title}</h1><div class="common-page-sub">${lesson.sub}</div></div>${titleExtra}</header>
         <section class="common-page-main ${key}-main${networkClass}">${moduleHTML}</section>
         <section class="common-page-bottom${two ? ' common-page-bottom-two' : ''}">
-          <section class="common-bottom-card"><h2 class="common-bottom-title">▤ 解説</h2><div class="common-explain-list"${networkExplainId}>${explain}</div></section>
+          <section class="common-bottom-card"><h2 class="common-bottom-title">▤ 解説</h2><div class="common-explain-list"${networkExplainId}>${explain}</div><details class="common-lesson-supplement"><summary>操作の確認</summary><p>${lesson.operationGuide}</p></details></section>
           <section class="common-bottom-card common-teacher-card"><img class="common-teacher-img" src="assets/analog_teacher_pointing.webp" alt="照明教材の先生"><div class="common-teacher-copy"><h3>先生のひとこと</h3><div class="common-teacher-speech"${teacherSpeechId}>${lesson.teacher}</div></div></section>
           ${two ? '' : `<section class="common-bottom-card common-remember-card"><h2 class="common-bottom-title">♙ 覚えておこう</h2><div class="common-remember-list">${remember}</div><div class="common-tip">⚡ 操作TIP<br>${lesson.tip}</div></section>`}
         </section>
-        <footer class="common-page-footer"><span>8bit Lighting Theatre　v3.0.1</span><span>${lesson.footer}</span></footer>
+
       </div>`;
   }
 

@@ -1,6 +1,4 @@
-/* 8bit theme 1-2: shared teacher containment only.
-   The approved lesson layouts, illustration sizes, colors and individual simulator geometry
-   remain owned by their existing page/module styles. */
+/* Shared presentation contract derived from V-W-A. */
 .eightbit-unified-width .eightbit-shared-teacher {
   min-width:0;
   box-sizing:border-box;
@@ -53,34 +51,38 @@
     height:auto!important;
     overflow:visible!important;
   }
-  body.analog-next-ui .app > .lesson-bottom {
+  body.analog-next-ui .app > .lesson-bottom{
     display:grid!important;
     position:static!important;
-    grid-template-columns:minmax(0,1fr)!important;
+    
     grid-template-rows:none!important;
     grid-auto-rows:max-content!important;
-    gap:8px!important;
+    
   }
-  body.analog-next-ui .lesson-bottom > .bottom-explain,
-  body.analog-next-ui .lesson-bottom > .teacher,
-  body.analog-next-ui .lesson-bottom > .bottom-remember {
+  body.analog-next-ui .lesson-bottom > .bottom-explain, body.analog-next-ui .lesson-bottom > .bottom-remember{
+    grid-column:1!important;
+    grid-row:auto!important;
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+  }body.analog-next-ui .lesson-bottom > .teacher{
     grid-column:1!important;
     grid-row:auto!important;
     height:auto!important;
     min-height:0!important;
     overflow:visible!important;
   }
-  body.analog-next-ui .lesson-bottom > .teacher {
+  body.analog-next-ui .lesson-bottom > .teacher{
     display:grid!important;
-    grid-template-columns:80px minmax(0,1fr)!important;
+    
     align-items:center!important;
   }
-  body.analog-next-ui .lesson-bottom > .teacher > .teacher-character {
+  body.analog-next-ui .lesson-bottom > .teacher > .teacher-character{
     grid-column:1!important;
     grid-row:1!important;
-    width:80px!important;
-    max-height:128px!important;
-    height:auto!important;
+    
+    
+    
   }
   body.analog-next-ui .lesson-bottom > .teacher > .teacher-intro-wrap {
     grid-column:2!important;
@@ -91,14 +93,14 @@
     min-height:0!important;
     overflow:visible!important;
   }
-  body.analog-next-ui .lesson-bottom .speech {
-    max-height:none!important;
+  body.analog-next-ui .lesson-bottom .speech{
+    
     height:auto!important;
-    overflow:visible!important;
-    font-size:16px!important;
-    line-height:1.45!important;
+    
+    
+    
   }
-  body.analog-next-ui .bottom-explain .teacher-card.current {
+  body.analog-next-ui .bottom-explain .teacher-card.current{
     grid-column:auto!important;
     grid-row:auto!important;
     margin:0!important;
@@ -112,17 +114,15 @@
    The approved landscape grids remain unchanged. */
 @media (orientation:portrait), (max-width:959px) {
   /* One common reading order for Electric V/W/A and single-phase lessons. */
-  body.analog-next-ui .lesson-bottom,
-  body.singlephase-next-ui .lesson-bottom,
-  body.wave-next-ui .lesson-bottom {
+  body.analog-next-ui .lesson-bottom, body.singlephase-next-ui .lesson-bottom, body.wave-next-ui .lesson-bottom{
     display:grid!important;
-    grid-template-columns:minmax(0,1fr)!important;
+    
     grid-template-rows:none!important;
     grid-auto-rows:max-content!important;
     height:auto!important;
     min-height:0!important;
     overflow:visible!important;
-    gap:10px!important;
+    
   }
   body.analog-next-ui .lesson-bottom > *,
   body.singlephase-next-ui .lesson-bottom > *,
@@ -136,22 +136,19 @@
   body.singlephase-next-ui .lesson-bottom > .bottom-explain,
   body.wave-next-ui .lesson-bottom > .bottom-explain {order:1!important}
   body.wave-next-ui .lesson-bottom > .equipment {order:2!important}
-  body.analog-next-ui .lesson-bottom > .teacher,
-  body.singlephase-next-ui .lesson-bottom > .teacher,
-  body.wave-next-ui .lesson-bottom > .teacher {order:3!important}
+  body.analog-next-ui .lesson-bottom > .teacher, body.singlephase-next-ui .lesson-bottom > .teacher, body.wave-next-ui .lesson-bottom > .teacher{order:3!important;}
   body.analog-next-ui .lesson-bottom > .bottom-remember,
   body.singlephase-next-ui .lesson-bottom > .bottom-remember {order:4!important}
   /* Single-phase panels must not occupy the old landscape grid cells. */
-  body.singlephase-next-ui .lesson-bottom > .teacher {
+  body.singlephase-next-ui .lesson-bottom > .teacher{
     display:grid!important;
-    grid-template-columns:95px minmax(0,1fr)!important;
+    
     overflow:visible!important;
   }
   /* The 8-bit and 16-bit dimming panels share the same lower reading order. */
-  body.eightbit-console .sim8-page-bottom,
-  body.eightbit-console .s16-bottom {
+  body.eightbit-console .sim8-page-bottom, body.eightbit-console .s16-bottom{
     display:grid!important;
-    grid-template-columns:minmax(0,1fr)!important;
+    
     grid-template-rows:none!important;
     grid-auto-rows:max-content!important;
     height:auto!important;
@@ -166,17 +163,65 @@
   }
   body.eightbit-console .sim8-page-bottom > :first-child,
   body.eightbit-console .s16-bottom > :first-child {order:1!important}
-  body.eightbit-console .sim8-page-bottom > .sim8-teacher-card,
-  body.eightbit-console .s16-bottom > .s16-teacher {order:2!important}
-  body.eightbit-console .sim8-page-bottom > .sim8-remember,
-  body.eightbit-console .s16-bottom > :last-child {order:3!important}
+  body.eightbit-console .sim8-page-bottom > .sim8-teacher-card, body.eightbit-console .s16-bottom > .s16-teacher{order:2!important;}
+  body.eightbit-console .sim8-page-bottom > .sim8-remember{order:3!important;}body.eightbit-console .s16-bottom > :last-child{order:3!important;}
   /* Dimming introduction has no 'remember' card: place its teacher last. */
-  body.dimming-intro-page .di-footer {
+  body.dimming-intro-page .di-footer{
     display:grid!important;
-    grid-template-columns:minmax(0,1fr)!important;
+    
     grid-template-rows:none!important;
     height:auto!important;
   }
   body.dimming-intro-page .di-footer > .di-next {order:1!important}
   body.dimming-intro-page .di-footer > .di-teacher {order:2!important}
 }
+
+/* Common semantic roles: V-W-A base. Teacher placement and simulator geometry stay local. */
+:root{--eightbit-teacher-slot:clamp(145px,14vw,185px);--eightbit-teacher-height:200px;--eightbit-teacher-ink:#e1edf4}
+.eightbit-unified-width :is(.teacher,.teacher-panel,.sim8-teacher-card,.common-teacher-card,.s16-teacher){grid-template-columns:var(--eightbit-teacher-slot) minmax(0,1fr)}
+.eightbit-unified-width :is(.teacher-character,.sim8-teacher-img,.common-teacher-img),
+.eightbit-unified-width :is(.teacher,.teacher-panel,.di-teacher,.dimming-unified-teacher,.s16-teacher,.sd-teacher)>img{display:block;width:100%;max-width:var(--eightbit-teacher-slot);height:var(--eightbit-teacher-height);max-height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center bottom;align-self:end}
+.eightbit-unified-width .dimming-unified-teacher>img{width:var(--eightbit-teacher-slot);flex:0 0 auto}
+.eightbit-unified-width :is(.speech,.teacher-speech,.teacher-bubble,.sim8-teacher-speech,.common-teacher-speech,.sd-teacher-copy),
+.eightbit-unified-width :is(.s16-teacher,.di-teacher-copy,.dimming-unified-teacher-copy) p{font-size:var(--eightbit-type-body);line-height:1.47;font-weight:500;color:var(--eightbit-teacher-ink);background:transparent;border:0;box-shadow:none;padding:0;max-height:none;overflow:visible;overflow-wrap:anywhere;flex:0 1 auto}
+.eightbit-unified-width :is(.bottom-title,.sim8-bottom-title,.common-bottom-title,.sd-title),
+.eightbit-unified-width :is(.teacher,.teacher-panel,.teacher-copy,.teacher-intro-wrap,.sim8-teacher-copy,.common-teacher-copy,.dimming-unified-teacher,.s16-teacher,.s16-zone,.dimming-unified-info,.equipment,.bottom-explain) :is(h2,h3),
+.eightbit-unified-width :is(.di-teacher-copy,.dimming-unified-teacher-copy)>strong,.eightbit-unified-width .sd-teacher-copy>strong{font-size:var(--eightbit-type-panel-heading);line-height:1.33}
+.eightbit-unified-width :is(.explain-list,.common-explain-list,.sim8-explain-list),.eightbit-unified-width .bottom-explain .teacher-card.current,.eightbit-unified-width .dimming-unified-info p,.eightbit-unified-width .bottom-explain p,.eightbit-unified-width .s16-bottom>.s16-zone:first-child p{font-size:var(--eightbit-type-body);line-height:1.47}
+.eightbit-unified-width :is(.remember-list,.common-remember-list,.sim8-remember),.eightbit-unified-width .s16-bottom>.s16-zone:last-child p{font-size:var(--eightbit-type-support);line-height:1.5}
+.eightbit-unified-width .sd-train-head > .sd-title,.eightbit-unified-width :is(.sim8-page-title,.common-page-title,.module-page-title),.eightbit-unified-width :is(.title,.di-title,.s16-title,.dimming-unified-header,.heading,.topbar) h1{font-size:var(--eightbit-type-page-title);line-height:1.25}
+.eightbit-unified-width :is(.sim8-page-sub,.common-page-sub,.module-page-sub),.eightbit-unified-width .title span:not(.bolt),.eightbit-unified-width .s16-title p{font-size:var(--eightbit-type-page-subtitle);line-height:1.4}
+@media (orientation:portrait),(max-width:959px){:root{--eightbit-teacher-slot:110px;--eightbit-teacher-height:150px}}
+
+/* Common lesson spacing; content allocation and mechanisms remain local. */
+:root{--eightbit-explain-padding:8px 10px;--eightbit-teacher-padding:7px 9px 0;--eightbit-teacher-gap:8px}
+.eightbit-unified-width :is(.lesson-bottom,.common-page-bottom,.sim8-page-bottom,.s16-bottom,.dimming-unified-footer,.bottom-grid,.bottom){gap:var(--eightbit-lesson-gap);padding-top:0}
+.eightbit-unified-width :is(.bottom-explain,.bottom-remember,.sim8-bottom-card,.common-bottom-card,.dimming-unified-info){padding:var(--eightbit-explain-padding)}
+.eightbit-unified-width :is(.teacher,.teacher-panel,.sim8-teacher-card,.common-teacher-card,.s16-teacher,.dimming-unified-teacher,.di-teacher){gap:var(--eightbit-teacher-gap);padding:var(--eightbit-teacher-padding)}
+.eightbit-unified-width .dimming-unified-teacher > img{max-height:var(--eightbit-teacher-height)}
+@media(orientation:portrait),(max-width:959px){.eightbit-unified-width .common-lesson-page{height:auto;grid-template-rows:auto auto auto;overflow:visible}.eightbit-unified-width .common-page-bottom{grid-template-columns:minmax(0,1fr)}.eightbit-unified-width .common-bottom-card{overflow:visible}}
+
+/* Single base for typeface and explanatory-card layouts. */
+:root{--eightbit-font-family:"Hiragino Sans","Yu Gothic",Meiryo,system-ui,-apple-system,sans-serif;--eightbit-footer-three:minmax(0,32fr) minmax(0,44fr) minmax(0,24fr);--eightbit-footer-two:minmax(0,57fr) minmax(0,43fr);--eightbit-footer-equipment:minmax(0,29fr) minmax(0,39fr) minmax(0,32fr)}
+body.eightbit-unified-width{font-family:var(--eightbit-font-family)}
+body.eightbit-unified-width :is(button,input,select,textarea){font-family:inherit}
+.eightbit-unified-width :is(.lesson-bottom,.sim8-page-bottom,.s16-bottom,.common-page-bottom,.bottom){grid-template-columns:var(--eightbit-footer-three);gap:var(--eightbit-lesson-gap)}
+.eightbit-unified-width :is(.dimming-unified-footer,.common-page-bottom-two,.bottom-grid){grid-template-columns:var(--eightbit-footer-two);gap:var(--eightbit-lesson-gap)}
+.eightbit-unified-width .lesson-bottom:has(>.equipment){grid-template-columns:var(--eightbit-footer-equipment)}
+@media(orientation:portrait),(max-width:959px){.eightbit-unified-width :is(.lesson-bottom,.sim8-page-bottom,.s16-bottom,.common-page-bottom,.common-page-bottom-two,.dimming-unified-footer,.bottom,.bottom-grid),.eightbit-unified-width .lesson-bottom:has(>.equipment){grid-template-columns:minmax(0,1fr)}}
+
+.eightbit-unified-width :is(.teacher,.teacher-panel,.sim8-teacher-card,.common-teacher-card,.s16-teacher,.dimming-unified-teacher,.sd-teacher,.lesson-bottom,.common-page-bottom,.dimming-unified-footer,.sim8-page-bottom,.s16-bottom,.bottom-grid) {font-family:var(--eightbit-font-family)}
+
+.eightbit-unified-width .bottom .panel > h2{font-size:var(--eightbit-type-panel-heading);line-height:1.33}
+.eightbit-unified-width .bottom-explain .teacher-card.current small,.eightbit-unified-width .equipment p,.eightbit-unified-width .bottom-remember p{font-size:var(--eightbit-type-support);line-height:1.5}
+.eightbit-unified-width .bottom .panel > #bottomFacts{font-size:var(--eightbit-type-body);line-height:1.47}
+.eightbit-unified-width .bottom .check,.eightbit-unified-width .bottom .notice{font-size:var(--eightbit-type-support);line-height:1.5}
+
+/* Supplemental information belongs to its explanatory card, not a page footer.
+   The warning stays visible beside the simulated operation. */
+.eightbit-unified-width .common-lesson-supplement{margin-top:6px;font-size:var(--eightbit-type-support);line-height:1.5;color:#c0d5e2;min-width:0}
+.eightbit-unified-width .common-lesson-supplement summary{cursor:pointer;color:#ffd18d;font-weight:700;min-height:28px;touch-action:manipulation}
+.eightbit-unified-width .common-lesson-supplement summary:focus-visible{outline:2px solid #ffd18d;outline-offset:2px}
+.eightbit-unified-width .common-lesson-supplement p{margin:4px 0 0;font-size:var(--eightbit-type-support);line-height:1.5;overflow-wrap:anywhere}
+.eightbit-unified-width .common-bottom-card:has(>.common-lesson-supplement){overflow-y:auto;overscroll-behavior-y:contain}
+.eightbit-unified-width .common-lesson-safety{font-size:var(--eightbit-type-support);color:#ffd18d;line-height:1.5}

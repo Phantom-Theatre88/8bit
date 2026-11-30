@@ -42,11 +42,11 @@ const Module_SimDmx = {
 .simdmx-v2{height:100%;min-height:0;display:grid;grid-template-rows:minmax(138px,1.05fr) minmax(122px,.83fr) minmax(185px,1.42fr);gap:8px;color:#e8edf5;font-family:inherit}
 .simdmx-v2 *{box-sizing:border-box}
 .simdmx-v2 .sd-panel{background:linear-gradient(180deg,#121d2a,#080f17);border:1px solid #27546d;border-radius:9px;min-height:0;overflow:hidden}
-.simdmx-v2 .sd-title{font-size:18px;font-weight:800;letter-spacing:.02em;color:#f5f7ff}
+.simdmx-v2 .sd-title{font-weight:800;letter-spacing:.02em;color:#f5f7ff;}
 .simdmx-v2 .sd-teacher{display:grid;grid-template-columns:minmax(80px,14%) minmax(250px,32%) minmax(0,1fr);align-items:center;gap:12px;padding:10px 14px;border-color:#bf338f}
-.simdmx-v2 .sd-teacher img{max-width:100%;max-height:100%;height:100%;object-fit:contain;align-self:end}
-.simdmx-v2 .sd-teacher-copy{font-size:clamp(15px,1.15vw,18px);line-height:1.5;color:#f3e8c9;overflow:auto;max-height:100%;min-width:0}
-.simdmx-v2 .sd-teacher-copy strong{display:block;color:#ffdd91;font-size:19px;margin-bottom:5px}
+
+.simdmx-v2 .sd-teacher-copy{min-width:0;}
+.simdmx-v2 .sd-teacher-copy strong{display:block;color:#ffdd91;margin-bottom:5px;}
 .simdmx-v2 .sd-wave-panel{height:100%;min-width:0;display:flex;flex-direction:column;gap:5px}
 .simdmx-v2 .sd-wave-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(14px,1.1vw,17px)}
 .simdmx-v2 .sd-wave{width:100%;flex:1;min-height:50px;background:#050b13;border:1px solid #354d63;border-radius:6px}
@@ -62,7 +62,7 @@ const Module_SimDmx = {
 .simdmx-v2 .sd-engine-art{font-size:53px;line-height:1;filter:drop-shadow(0 0 8px #e08a32)}
 .simdmx-v2 .sd-engine-note{font-size:12px;color:#ffdfae;line-height:1.25;background:#111b28df;border:1px solid #b67b37;padding:4px;border-radius:5px}
 .simdmx-v2 .sd-car{height:82px;min-width:102px;border:2px solid var(--car);background:#0d1b2b;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;flex:none}
-.simdmx-v2 .sd-car::before{content:'';position:absolute;left:-6px;top:32px;width:5px;height:6px;background:#a9aeb6}
+.simdmx-v2 .sd-car::before{content:"";position:absolute;left:-6px;top:32px;width:5px;height:6px;background:#a9aeb6}
 .simdmx-v2 .sd-car .sd-ch{font-size:14px;color:var(--car);font-weight:800}
 .simdmx-v2 .sd-car svg{width:94px;height:34px;display:block}
 .simdmx-v2 .sd-car .sd-value{font-size:16px;letter-spacing:.025em;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
@@ -84,13 +84,13 @@ const Module_SimDmx = {
 .simdmx-v2 .filament-glow-layer{position:absolute;top:25%;left:36%;width:28%;height:12%;border-radius:50%;z-index:3;mix-blend-mode:screen;opacity:0;pointer-events:none}
 .simdmx-v2 .sd-overlay{position:absolute;z-index:12;top:22%;left:50%;transform:translateX(-50%);max-width:390px;width:calc(100% - 24px);background:#0b1b2bf5;border:2px solid #25baf0;border-radius:10px;box-shadow:0 10px 35px #000b;padding:18px;text-align:center;font-size:13px;line-height:1.6}
 .simdmx-v2 .sd-overlay button{margin-top:10px;background:#127cae;color:#fff;border:1px solid #51d3ff;border-radius:6px;padding:7px 15px;cursor:pointer}
-@media(max-width:850px){.simdmx-v2 .sd-teacher{grid-template-columns:70px minmax(185px,35%) minmax(0,1fr);gap:6px;padding:7px}.simdmx-v2 .sd-teacher-copy{font-size:15px}.simdmx-v2 .sd-title{font-size:16px}.simdmx-v2 .sd-bottom{grid-template-columns:minmax(0,2fr) minmax(160px,.8fr)}}
+@media(max-width:850px){.simdmx-v2 .sd-teacher{grid-template-columns:70px minmax(185px,35%) minmax(0,1fr);gap:6px;padding:7px}.simdmx-v2 .sd-bottom{grid-template-columns:minmax(0,2fr) minmax(160px,.8fr)}}
 /* Landscape fit: scoped to this module; shared outer canvas stays unchanged. */
 @media (orientation:landscape) and (min-width:960px){
 #panel-simdmx > .simdmx-v2{min-height:0;grid-template-rows:minmax(0,1.05fr) minmax(0,.83fr) minmax(0,1.42fr);gap:8px}
 #panel-simdmx .sd-teacher{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(80px,14%) minmax(0,35%) minmax(0,1fr);padding:8px 12px;gap:10px}
-#panel-simdmx .sd-teacher-copy{min-height:0;overflow:visible;line-height:1.4}
-#panel-simdmx .sd-teacher img{min-height:0;min-width:0;width:100%;height:100%;max-height:100%;object-fit:contain}
+#panel-simdmx .sd-teacher-copy{min-height:0;}
+
 #panel-simdmx .sd-wave-panel{min-height:0;min-width:0}
 #panel-simdmx .sd-wave{min-height:0}
 #panel-simdmx .sd-train{position:relative}

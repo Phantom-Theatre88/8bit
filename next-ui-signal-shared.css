@@ -2,15 +2,15 @@
    Reference: completed sim8/16 and dimming shared styles. */
 :is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead){
  --signal-panel:#131a21;--signal-border:#52616e;--signal-ink:#e5edf4;
- --lesson-support-font-size:16px;--lesson-teacher-font-size:16px;
+ 
  color:var(--signal-ink);
 }
-:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) .module-page-title{font-size:clamp(22px,2.05vw,27px)!important;line-height:1.25}
-:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) .module-page-sub{font-size:16px!important;line-height:1.4;color:#d0d9e3}
+
+:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) .module-page-sub{color:#d0d9e3;}
 :is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) .module-page-header{min-height:max-content!important;gap:6px}
 :is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) .module-page-body{min-width:0;min-height:0;overflow:auto!important}
-:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) :is(.common-bottom-title,.common-teacher-copy h3){font-size:18px!important}
-:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) :is(.common-explain-list,.common-remember-list,.common-teacher-speech){font-size:16px!important;line-height:1.45}
+
+
 .master-console-container:is(.simdmx-active,.ledmix-active,.scroller-active,.movinghead-active) .help-text-content{font-size:16px!important;line-height:1.45!important}
 :is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) :is(.sd-panel,.ledmix-left,.ledmix-right,.ledmix-channel-bank,.scr-panel,.mh-panel){border-color:var(--signal-border);border-radius:8px;box-shadow:none;background-color:var(--signal-panel)}
 /* Existing approved cap artwork: keep the original hit areas and travel equations. */
@@ -30,11 +30,11 @@
  border-radius:5px;
 }
 #panel-simdmx .simdmx-v2{grid-template-rows:minmax(170px,1.05fr) minmax(132px,.83fr) minmax(210px,1.42fr);min-height:530px;gap:8px!important}
-#panel-simdmx .sd-title,#panel-simdmx .sd-teacher-copy strong{font-size:18px!important}
-#panel-simdmx :is(.sd-teacher-copy,.sd-wave-head,.sd-overlay){font-size:16px!important;line-height:1.4}
+
+#panel-simdmx .sd-wave-head, #panel-simdmx .sd-overlay{font-size:16px!important;line-height:1.4;}
 #panel-simdmx :is(.sd-note,.sd-wave-caption,.sd-engine-note,.sd-caboose,.sd-caboose span){font-size:14px!important;line-height:1.3}
 #panel-simdmx .sd-wave-caption{flex-wrap:wrap;gap:2px 8px}
-#panel-simdmx .sd-teacher-copy{overflow:auto}
+
 #panel-simdmx .sd-engine-note{max-width:150px}
 #panel-simdmx .sd-caboose{height:auto;min-height:69px;padding:4px;gap:2px}
 #panel-simdmx .sd-fader-row{overflow-x:auto;overflow-y:visible}
@@ -90,7 +90,7 @@ body.dmx-speed-next-ui .dmx-live-track{min-height:160px}
 }
 @media(max-width:760px){
  #panel-simdmx .simdmx-v2{height:auto;grid-template-rows:auto 160px auto}
- #panel-simdmx .sd-teacher{grid-template-columns:80px minmax(0,1fr)}
+ #panel-simdmx .sd-teacher{grid-template-columns:var(--eightbit-teacher-slot) minmax(0,1fr)}
  #panel-simdmx .sd-wave-panel{grid-column:1/-1;min-height:150px}
  #panel-simdmx .sd-bottom{grid-template-columns:minmax(0,1fr)}
  #panel-simdmx .sd-faders{min-height:230px}
@@ -109,9 +109,9 @@ body.dmx-speed-next-ui .dmx-live-track{min-height:160px}
 }
 
 /* LED lesson geometry only; common shell owns the footer and cards. */
-#panel-ledcolormix .common-lesson-page{--lesson-support-font-size:16px;--lesson-teacher-font-size:16px;grid-template-rows:auto minmax(0,1fr) 220px 24px}
-#panel-ledcolormix .common-page-title{font-size:clamp(22px,2.05vw,27px);line-height:1.25}
-#panel-ledcolormix .common-page-sub{font-size:16px;line-height:1.4}
+
+
+
 #panel-ledcolormix .ledmix-root{min-height:0;height:100%;padding:0;background:transparent}
 #panel-ledcolormix .ledmix-stage{min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;overflow:hidden!important}
 #panel-ledcolormix .ledmix-left.fader-side,#panel-ledcolormix .ledmix-right.map-side{padding:8px;gap:8px!important;overflow:hidden!important}
@@ -133,8 +133,8 @@ body.dmx-speed-next-ui .dmx-live-track{min-height:160px}
 #panel-ledcolormix .map-side .ledmix-cie-card{min-height:0!important;flex:1 1 0!important}
 #panel-ledcolormix .map-side .ledmix-cie-plot{width:94%!important;height:92%!important;max-width:none!important;max-height:none!important}
 #panel-ledcolormix .ledmix-point::after{font-size:14px;line-height:1.1;padding:2px 4px}
-@media(orientation:landscape) and (max-height:820px){#panel-ledcolormix .common-lesson-page{grid-template-rows:auto minmax(0,1fr) 184px 24px}}
-@media(orientation:portrait),(max-width:959px){#panel-ledcolormix .common-lesson-page{height:auto;grid-template-rows:auto auto auto auto;overflow:visible}#panel-ledcolormix .common-page-titlebar{flex-wrap:wrap}#panel-ledcolormix .common-page-titlebar .ledmix-mode-area{margin-left:0;flex-wrap:wrap}#panel-ledcolormix .ledmix-mode-tabs{flex-wrap:wrap}#panel-ledcolormix .common-page-main{height:auto;overflow:visible}#panel-ledcolormix .ledmix-stage{display:grid!important;grid-template-columns:minmax(0,1fr);overflow:visible!important}#panel-ledcolormix .ledmix-left,#panel-ledcolormix .ledmix-right{min-height:0}#panel-ledcolormix .ledmix-channel-grid{min-height:220px;grid-template-columns:repeat(9,minmax(0,1fr))}#panel-ledcolormix .map-side .ledmix-cie-card{flex:none!important;height:350px!important}}
+
+@media(orientation:portrait),(max-width:959px){#panel-ledcolormix .common-lesson-page{height:auto;grid-template-rows:auto auto auto;overflow:visible}#panel-ledcolormix .common-page-titlebar{flex-wrap:wrap}#panel-ledcolormix .common-page-titlebar .ledmix-mode-area{margin-left:0;flex-wrap:wrap}#panel-ledcolormix .ledmix-mode-tabs{flex-wrap:wrap}#panel-ledcolormix .common-page-main{height:auto;overflow:visible}#panel-ledcolormix .ledmix-stage{display:grid!important;grid-template-columns:minmax(0,1fr);overflow:visible!important}#panel-ledcolormix .ledmix-left,#panel-ledcolormix .ledmix-right{min-height:0}#panel-ledcolormix .ledmix-channel-grid{min-height:220px;grid-template-columns:repeat(9,minmax(0,1fr))}#panel-ledcolormix .map-side .ledmix-cie-card{flex:none!important;height:350px!important}}
 
 /* CIE xy chart: equal axis scale, no stretching, pointer interaction. */
 #panel-ledcolormix .ledmix-cie-svg{display:block;width:100%;height:100%;min-height:0;touch-action:none;cursor:crosshair;user-select:none}
@@ -147,12 +147,21 @@ body.dmx-speed-next-ui .dmx-live-track{min-height:160px}
 #panel-ledcolormix .ledmix-readout{width:100%;min-width:0;white-space:nowrap;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;font-size:14px;line-height:20px}
 
 /* Scroller adopts the existing shared two-card footer; no duplicate skin. */
-#panel-scroller .common-page-title{font-size:clamp(22px,2.05vw,27px);line-height:1.25}
-#panel-scroller .common-page-sub{font-size:16px;line-height:1.4}
-#panel-scroller .common-page-bottom-two .common-teacher-card{grid-template-columns:clamp(100px,10vw,132px) minmax(0,1fr);min-width:0;align-items:stretch}
-#panel-scroller .common-page-bottom-two .common-teacher-img{width:100%;height:100%;min-height:0;max-height:100%;align-self:end}
+
+
+#panel-scroller .common-page-bottom-two .common-teacher-card{min-width:0;align-items:stretch;}
+
 #panel-scroller .common-page-bottom-two .common-teacher-copy{min-height:0;overflow-wrap:anywhere;padding:6px 0}
-#panel-scroller .common-page-bottom-two .common-teacher-speech{min-height:0;overflow-wrap:anywhere}
+#panel-scroller .common-page-bottom-two .common-teacher-speech{min-height:0;overflow-wrap:anywhere;}
 #panel-scroller .scr-root{min-height:0;grid-template-rows:minmax(0,1fr) auto!important}
 #panel-scroller .scr-deck{min-height:0}
-@media(orientation:portrait),(max-width:959px){#panel-scroller .common-lesson-page{height:auto;grid-template-rows:auto auto auto auto;overflow:visible}#panel-scroller .common-page-main{height:auto;overflow:visible}#panel-scroller .scr-root{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto!important;overflow:visible}#panel-scroller .scr-left,#panel-scroller .scr-main,#panel-scroller .scr-bottom{grid-column:1;grid-row:auto}#panel-scroller .scr-main{min-height:360px}#panel-scroller .scr-bottom{grid-template-columns:minmax(0,1fr)}#panel-scroller .common-page-bottom-two .common-teacher-img{height:auto;max-height:150px}}
+@media(orientation:portrait),(max-width:959px){#panel-scroller .common-lesson-page{height:auto;grid-template-rows:auto auto auto;overflow:visible}#panel-scroller .common-page-main{height:auto;overflow:visible}#panel-scroller .scr-root{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto!important;overflow:visible}#panel-scroller .scr-left,#panel-scroller .scr-main,#panel-scroller .scr-bottom{grid-column:1;grid-row:auto}#panel-scroller .scr-main{min-height:360px}#panel-scroller .scr-bottom{grid-template-columns:minmax(0,1fr)}}
+
+@media(orientation:portrait),(max-width:959px){
+ #panel-simdmx .simdmx-v2{height:auto;min-height:0;grid-template-rows:auto minmax(160px,auto) auto}
+ #panel-simdmx .sd-teacher{grid-template-rows:auto auto;grid-template-columns:var(--eightbit-teacher-slot) minmax(0,1fr);overflow:visible}
+ #panel-simdmx .sd-wave-panel{grid-column:1/-1;height:auto;min-height:150px}
+ #panel-simdmx .sd-bottom{grid-template-columns:minmax(0,1fr);min-height:0}
+ #panel-simdmx .sd-faders{min-height:230px}
+ #panel-simdmx .sd-bulb{min-height:210px}
+}

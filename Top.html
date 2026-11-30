@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="next-ui-typography.css?v=step5-console-v2">
+    <link rel="stylesheet" href="next-ui-typography.css?v=footerless-20261201">
     
     <style>
         :root {
@@ -26,305 +26,74 @@
             user-select: none;
         }
 
-        body {
+        body{
             background-color: var(--bg-dark);
             color: var(--text-light);
-            font-family: 'Roboto', 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
+            
         }
 
         .main-tab-container.next-ui-module-tabs { display: none !important; }
 
-        .next-ui-header {
-            position: relative;
-            width: calc(100% + 30px);
-            max-width: none;
-            margin: -15px -15px 10px;
-            flex-shrink: 0;
-            border: 0;
-            border-bottom: 1px solid #292f35;
-            border-radius: 0;
-            background:
-                radial-gradient(circle at 15% -50%,rgba(255,111,0,.08),transparent 28%),
-                linear-gradient(180deg,#101419 0%,#080b0e 100%);
-            box-shadow: 0 10px 30px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.035);
-            overflow: visible;
-            z-index: 30;
-        }
+        
 
-        .next-ui-header-top {
-            min-height: 58px;
-            display: flex;
-            align-items: stretch;
-            border-bottom: 1px solid rgba(255,111,0,.72);
-            box-shadow: inset 0 -1px 0 rgba(255,111,0,.08);
-        }
+        
 
-        .next-ui-brand {
-            width: 144px;
-            padding: 8px 20px 5px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            color: #fff;
-            font-size: 25px;
-            font-weight: 900;
-            letter-spacing: .03em;
-            line-height: .86;
-            text-decoration: none;
-            white-space: nowrap;
-            text-shadow: 0 0 15px rgba(255,183,77,.17);
-        }
+        
 
-        .next-ui-brand small {
-            margin-top: 6px;
-            color: #d8dde2;
-            font-size: 9px;
-            letter-spacing: .08em;
-        }
+        
 
 
         /* STEP4 logo fix: reserve header height and preserve the original logo aspect ratio (530:239). */
-        .next-ui-header .next-ui-brand {
-            width: 144px;
-            min-width: 144px;
-            height: 58px;
-            padding: 2px 8px;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            text-shadow: none;
-        }
-        .next-ui-header .next-ui-brand img {
-            display: block;
-            width: 124px;
-            max-width: 100%;
-            height: auto;
-            max-height: 54px;
-            aspect-ratio: 530 / 239;
-            object-fit: contain;
-            flex: none;
-        }
-        @media (max-width: 980px) {
-            .next-ui-header .next-ui-brand { width: 105px; min-width: 105px; height: 50px; padding: 2px 5px; }
-            .next-ui-header .next-ui-brand img { width: 94px; max-height: 46px; }
-        }
+        
+        
+        
 
-        .next-ui-category-tabs {
-            display: flex;
-            align-items: stretch;
-            gap: 4px;
-        }
+        
 
-        .next-ui-category-menu {
-            position: relative;
-            display: flex;
-            align-items: stretch;
-        }
+        
 
-        .next-ui-category-tab {
-            min-width: 124px;
-            height: 100%;
-            padding: 0 17px;
-            border: 1px solid #2b3238;
-            border-bottom: 0;
-            border-radius: 6px 6px 0 0;
-            background: linear-gradient(180deg,rgba(21,26,31,.96),rgba(12,15,18,.96));
-            color: #c3cbd2;
-            font: 800 14px inherit;
-            cursor: pointer;
-            letter-spacing: .02em;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
-            transition: color .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
-        }
+        
 
-        .next-ui-category-tab:hover {
-            color: #fff;
-            border-color: #4a535b;
-            background: linear-gradient(180deg,#1b2126,#101419);
-        }
+        
 
-        .next-ui-category-tab.active {
-            color: #ff9800;
-            border-color: #b94f00;
-            background:
-                radial-gradient(circle at 50% 110%,rgba(255,111,0,.18),transparent 54%),
-                linear-gradient(180deg,#1b1b19,#11100e);
-            box-shadow:
-                inset 0 -3px 0 #ff6f00,
-                inset 0 1px 0 rgba(255,184,89,.13),
-                0 0 18px rgba(255,111,0,.2);
-            text-shadow: 0 0 10px rgba(255,111,0,.48);
-        }
+        
 
-        .next-ui-category-icon {
-            width: 20px;
-            height: 20px;
-            margin-right: 8px;
-            display: inline-flex;
-            vertical-align: middle;
-            color: currentColor;
-        }
+        
 
-        .next-ui-category-icon svg {
-            width: 100%;
-            height: 100%;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
+        
 
-        .next-ui-dropdown {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            z-index: 50;
-            width: max-content;
-            min-width: 252px;
-            padding: 8px;
-            display: grid;
-            gap: 5px;
-            border: 1px solid #465059;
-            border-top: 2px solid #ff6f00;
-            border-radius: 0 0 8px 8px;
-            background:
-                radial-gradient(circle at 50% 0,rgba(255,111,0,.08),transparent 40%),
-                linear-gradient(180deg,rgba(23,28,33,.995),rgba(8,11,14,.995));
-            box-shadow: 0 20px 46px rgba(0,0,0,.82), 0 0 18px rgba(255,111,0,.08), inset 0 1px 0 rgba(255,255,255,.04);
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transform: translateY(-5px);
-            transition: opacity .13s ease, visibility .13s ease, transform .13s ease;
-        }
+        
 
-        .next-ui-category-menu:hover .next-ui-dropdown,
-        .next-ui-category-menu:focus-within .next-ui-dropdown,
-        .next-ui-category-menu.open .next-ui-dropdown {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-            transform: translateY(0);
-        }
+        
 
-        .next-ui-dropdown a,
-        .next-ui-dropdown button,
-        .next-ui-dropdown span {
-            width: 100%;
-            min-height: 36px;
-            padding: 7px 11px;
-            display: flex;
-            align-items: center;
-            border: 1px solid #343c43;
-            border-radius: 6px;
-            background: #11161a;
-            color: #d8dfe5;
-            font: 700 12px inherit;
-            text-align: left;
-            text-decoration: none;
-            white-space: nowrap;
-        }
+        
 
-        .next-ui-dropdown a:hover,
-        .next-ui-dropdown button:hover {
-            border-color: #ff7d16;
-            color: #fff;
-            background: rgba(255,111,0,.11);
-        }
+        
 
-        .next-ui-dropdown .active {
-            border-color: #ff6f00;
-            color: #ff9b3d;
-            box-shadow: inset 3px 0 0 #ff6f00;
-        }
+        
 
-        .next-ui-dropdown .pending {
-            border-style: dashed;
-            color: #68737c;
-            cursor: default;
-        }
+        
 
-        .next-ui-tools {
-            margin-left: auto;
-            padding: 9px 14px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+        
 
-        .next-ui-tool {
-            min-height: 35px;
-            padding: 0 12px;
-            border: 1px solid #394149;
-            border-radius: 6px;
-            background: linear-gradient(180deg,#151a1f,#0c1014);
-            color: #c0c8cf;
-            font-size: 11px;
-            font-weight: 700;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
-        }
+        
 
-        .next-ui-tool.menu { min-width: 34px; padding: 0; font-size: 19px; }
+        
 
-        .next-ui-subbar {
-            min-height: 50px;
-            padding: 7px 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(180deg,rgba(12,15,18,.94),rgba(7,9,11,.96));
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
-        }
+        
 
-        .next-ui-home,
-        .next-ui-page-button {
-            height: 34px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid #414a52;
-            border-radius: 6px;
-            background: linear-gradient(180deg,#151a1f,#0c1014);
-            color: #eef2f5;
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: 800;
-        }
+        
 
-        .next-ui-home { width: 46px; font-size: 19px; }
+        
 
-        .next-ui-current-page {
-            width: min(390px,42vw);
-            height: 34px;
-            padding: 0 13px;
-            display: flex;
-            align-items: center;
-            border: 1px solid #47515a;
-            border-radius: 6px;
-            background: linear-gradient(180deg,#151a1f,#0d1115);
-            color: #eef2f5;
-            font: 700 12px inherit;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
-        }
+        
 
-        .next-ui-page-controls { margin-left: auto; display: flex; gap: 10px; }
-        .next-ui-page-button { min-width: 88px; cursor: pointer; }
-        .next-ui-page-button:disabled { opacity: .35; cursor: default; }
-        .next-ui-tools .next-ui-page-controls {
-            margin-left: 6px;
-            padding-left: 10px;
-            gap: 6px;
-            border-left: 1px solid #353d44;
-        }
+        
+        
+        
+        
 
-        @media(max-width:980px) {
-            .next-ui-brand { width: 105px; font-size: 18px; }
-            .next-ui-category-tab { min-width: 88px; padding: 0 9px; }
-            .next-ui-tools .next-ui-tool:not(.menu) { display: none; }
-        }
+        
 
         .main-tab-btn {
             font-family: inherit;
@@ -402,9 +171,9 @@
             position: relative;
         }
 
-        .console-main-screen {
+        .console-main-screen{
             width: 100%;
-            aspect-ratio: 1200 / 530; 
+             
             position: relative;
             flex-shrink: 0; 
         }
@@ -426,12 +195,12 @@
             line-height: 1.65;
             text-align: justify;
             margin: 0;
-            font-family: 'Roboto', sans-serif;
+            font-family: "Roboto", sans-serif;
         }
 
-        .stage-view-panel {
+        .stage-view-panel{
             width: 100%;
-            height: 100%;
+            
             display: none;
             opacity: 0;
         }
@@ -452,8 +221,8 @@
         .master-console-container.movinghead-active {
             gap: 10px;
         }
-        .master-console-container.movinghead-active .console-main-screen {
-            aspect-ratio: 1200 / 650;
+        .master-console-container.movinghead-active .console-main-screen{
+            
             flex-shrink: 0;
         }
         .master-console-container.movinghead-active .console-help-display {
@@ -470,8 +239,8 @@
         .master-console-container.sim16bit-active {
             gap: 10px;
         }
-        .master-console-container.sim16bit-active .console-main-screen {
-            aspect-ratio: 1200 / 650;
+        .master-console-container.sim16bit-active .console-main-screen{
+            
             flex-shrink: 0;
         }
         .master-console-container.sim16bit-active .console-help-display {
@@ -658,7 +427,7 @@
         #panel-sim16bit #sim16bit-root #sim16bit-txt-coarse-val,
         #panel-sim16bit #sim16bit-root #sim16bit-txt-fine-val {
             font-size: 16px !important;
-            font-family: 'Roboto Mono', monospace !important;
+            font-family: "Roboto Mono", monospace !important;
         }
         #panel-sim16bit #sim16bit-root .matrix-cell {
             min-width: 20px !important;
@@ -695,7 +464,7 @@
         .sim16-help-block strong { color: #fff; font-size: 14px; }
         .sim16-help-block b { color: #fff; }
         .sim16-formula {
-            font-family: 'Roboto Mono', monospace;
+            font-family: "Roboto Mono", monospace;
             font-size: 16px;
             font-weight: 700;
             color: #fff;
@@ -734,8 +503,8 @@
                 linear-gradient(180deg, #151919 0%, #111 100%);
         }
 
-        .master-console-container.network-active .console-main-screen {
-            aspect-ratio: 1200 / 600;
+        .master-console-container.network-active .console-main-screen{
+            
             flex-shrink: 0;
             background:
                 linear-gradient(90deg, rgba(0,229,255,0.035) 1px, transparent 1px),
@@ -780,9 +549,9 @@
             overflow: hidden;
         }
 
-        .network-carousel-window {
+        .network-carousel-window{
             width: 100%;
-            height: 100%;
+            
             display: none;
             overflow: hidden;
             position: relative;
@@ -792,17 +561,17 @@
             display: block;
         }
 
-        .network-slide-carousel {
+        .network-slide-carousel{
             display: flex;
             width: 400%; 
-            height: 100%;
+            
             transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             will-change: transform;
         }
 
-        .network-room-cell {
+        .network-room-cell{
             width: 25%;
-            height: 100%;
+            
         }
 
 
@@ -815,12 +584,7 @@
             gap: 8px;
         }
 
-        .master-console-container.sim8bit-active .console-main-screen,
-        .master-console-container.simdmx-active .console-main-screen {
-            aspect-ratio: 1200 / 650;
-            flex: 1 1 auto;
-            min-height: 0;
-        }
+        
 
         .master-console-container.sim8bit-active .console-help-display,
         .master-console-container.simdmx-active .console-help-display {
@@ -848,11 +612,7 @@
             gap: 8px;
         }
 
-        .master-console-container.sim16bit-active .console-main-screen {
-            aspect-ratio: 1200 / 720;
-            flex: 1 1 auto;
-            min-height: 0;
-        }
+        
 
         .master-console-container.sim16bit-active .console-help-display {
             display: none !important;
@@ -870,17 +630,9 @@
             padding: 6px 14px;
         }
 
-        .module-page-root.sim8bit .module-page-title,
-        .module-page-root.simdmx .module-page-title {
-            font-size: 19px;
-            line-height: 1.1;
-        }
+        
 
-        .module-page-root.sim8bit .module-page-sub,
-        .module-page-root.simdmx .module-page-sub {
-            font-size: 11.5px;
-            line-height: 1.15;
-        }
+        
 
         .module-page-root.sim8bit .module-page-body,
         .module-page-root.simdmx .module-page-body,
@@ -892,11 +644,7 @@
         .master-console-container.network-layout-active {
             gap: 10px;
         }
-        .master-console-container.network-layout-active .console-main-screen {
-            aspect-ratio: 1200 / 760;
-            flex: 1 1 auto;
-            min-height: 0;
-        }
+        
         .master-console-container.network-layout-active .console-help-display {
             display: none !important;
         }
@@ -951,8 +699,7 @@
         .network-lesson-root.broadcast .network-lesson-header { border-color: rgba(255,64,129,0.28); }
         .network-lesson-root.sacn .network-lesson-header { border-color: rgba(0,230,118,0.30); }
 
-        .network-lesson-page-title,
-        .module-page-title {
+        .network-lesson-page-title{
             color: #fff;
             font-size: 21px;
             font-weight: 900;
@@ -961,13 +708,29 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }.module-page-title{
+            color: #fff;
+            
+            font-weight: 900;
+            
+            letter-spacing: .02em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        .network-lesson-page-sub,
-        .module-page-sub {
+        .network-lesson-page-sub{
             color: #b9cacc;
             font-size: 12.5px;
             font-weight: 700;
             line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }.module-page-sub{
+            color: #b9cacc;
+            
+            font-weight: 700;
+            
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -1201,12 +964,10 @@
             .network-lesson-left {
                 grid-template-rows: minmax(0, 58%) minmax(0, 42%);
             }
-            .network-lesson-page-title,
-            .module-page-title {
+            .network-lesson-page-title{
                 font-size: 18px;
             }
-            .network-lesson-page-sub,
-            .module-page-sub {
+            .network-lesson-page-sub{
                 font-size: 11.5px;
             }
         }
@@ -1237,7 +998,7 @@
             .mh-res-fader-block { padding:8px 6px; }
             .mh-res-fader-block .mh-fader-head { font-size:10.5px; gap:4px; }
             .mh-res-fader-wrap { display:grid; grid-template-columns:22px 36px 28px; gap:6px; align-items:center; justify-content:center; }
-            .mh-res-scale { height:220px; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-end; font-family:'Roboto Mono',monospace; font-size:10px; color:#606060; font-weight:900; }
+            .mh-res-scale { height:220px; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-end; font-family:"Roboto Mono",monospace; font-size:10px; color:#606060; font-weight:900; }
             .mh-res-track { height:220px; width:42px; }
             .mh-res-track .mh-fader-track { left:19px; }
             .mh-res-track .mh-fader-fill { left:19px; }
@@ -1250,7 +1011,7 @@
             .mh-fader-wrap { display:grid; grid-template-columns:30px 42px 44px; gap:8px; justify-content:center; align-items:center; }
             .mh-cal-indicator { height:210px; position:relative; border-left:2px solid #333; overflow:visible; }
             .mh-cal-mark { position:absolute; left:-2px; display:flex; align-items:center; gap:3px; font-size:9px; color:#555; font-weight:900; transform:translateY(-50%); white-space:nowrap; z-index:2; }
-            .mh-cal-mark::before { content:''; width:14px; height:3px; background:#444; display:block; }
+            .mh-cal-mark::before { content:""; width:14px; height:3px; background:#444; display:block; }
             .mh-cal-mark.end { top:8px; }
             .mh-cal-mark.start { top:calc(100% - 8px); }
             .mh-cal-mark.active { color:#00e676; text-shadow:0 0 8px rgba(0,230,118,.7); }
@@ -1261,7 +1022,7 @@
             .mh-cal-mark.error { color:#ff3d00; text-shadow:0 0 8px rgba(255,61,0,.8); }
             .mh-cal-mark.error::before { background:#ff3d00; box-shadow:0 0 10px rgba(255,61,0,.8); }
             .mh-cal-error-stop { position:absolute; left:-2px; display:none; align-items:center; gap:3px; font-size:9px; color:#ff3d00; font-weight:900; transform:translateY(-50%); white-space:nowrap; z-index:3; text-shadow:0 0 8px rgba(255,61,0,.8); pointer-events:none; }
-            .mh-cal-error-stop::before { content:''; width:14px; height:3px; background:#ff3d00; display:block; box-shadow:0 0 10px rgba(255,61,0,.8); }
+            .mh-cal-error-stop::before { content:""; width:14px; height:3px; background:#ff3d00; display:block; box-shadow:0 0 10px rgba(255,61,0,.8); }
             .mh-cal-error-stop.visible { display:flex; }
             .mh-fader-track-wrap { height:210px; width:42px; position:relative; touch-action:none; cursor:pointer; }
             .mh-fader-track { position:absolute; left:19px; top:0; width:5px; height:100%; background:#050505; border:1px solid #333; border-radius:4px; }
@@ -1273,14 +1034,14 @@
             .mh-readout-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; flex-shrink:0; }
             .mh-readout { background:#050505; border:2px solid #333; border-radius:8px; padding:6px 7px; min-width:0; }
             .mh-readout span { display:block; font-size:10.5px; color:#777; font-weight:900; margin-bottom:3px; }
-            .mh-readout strong { font-family:'Roboto Mono',monospace; font-size:16px; color:#00e5ff; }
+            .mh-readout strong { font-family:"Roboto Mono",monospace; font-size:16px; color:#00e5ff; }
             .mh-resolution-mode .mh-readout { padding:5px 6px; border-width:1px; }
             .mh-resolution-mode .mh-readout span { font-size:9px; margin-bottom:2px; }
             .mh-resolution-mode .mh-readout strong { font-size:13.5px; line-height:1.1; }
             .mh-status-box { background:#050505; border:2px solid #333; border-radius:10px; padding:10px; }
             .mh-status-line { display:flex; justify-content:space-between; gap:10px; margin:6px 0; font-size:12px; }
             .mh-status-line b { color:#fff; }
-            .mh-status-value { font-family:'Roboto Mono',monospace; color:#00e676; font-weight:900; text-align:right; }
+            .mh-status-value { font-family:"Roboto Mono",monospace; color:#00e676; font-weight:900; text-align:right; }
             .mh-note { background:#111; border-left:5px solid #00e5ff; border-radius:8px; padding:9px 10px; font-size:11.5px; line-height:1.45; color:#bbb; }
             .mh-error-note { border-left-color:#ff3d00; }
             .mh-mini-leds { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
@@ -1304,9 +1065,7 @@
         }
 
         /* --- IP Address module embed adjustment for Top.html --- */
-        .master-console-container.ipaddress-active .console-main-screen {
-            aspect-ratio: 1200 / 690;
-        }
+        
 
         .master-console-container.ipaddress-active .console-help-display {
             flex: 0 0 86px;
@@ -3880,10 +3639,10 @@
                 linear-gradient(180deg, #171616 0%, #111 100%);
         }
 
-        .master-console-container.ledmix-active .console-main-screen {
-            aspect-ratio: 1200 / 760;
-            flex: 1 1 auto;
-            min-height: 0;
+        .master-console-container.ledmix-active .console-main-screen{
+            
+            
+            
             background:
                 linear-gradient(90deg, rgba(255,183,77,0.032) 1px, transparent 1px),
                 linear-gradient(0deg, rgba(0,229,255,0.028) 1px, transparent 1px),
@@ -4238,7 +3997,7 @@
         }
 
         .ledmix-readout {
-            font-family: 'Roboto Mono', ui-monospace, monospace;
+            font-family: "Roboto Mono", ui-monospace, monospace;
             color: #d8f2ff;
             font-size: 11px;
             font-weight: 950;
@@ -4336,7 +4095,7 @@
         }
 
         .ledmix-slider-row output {
-            font-family: 'Roboto Mono', ui-monospace, monospace;
+            font-family: "Roboto Mono", ui-monospace, monospace;
             color: #d8f2ff;
             font-size: 11px;
             font-weight: 950;
@@ -4648,7 +4407,7 @@
             color: #fff;
             display: grid;
             place-items: center;
-            font-family: 'Roboto Mono', ui-monospace, monospace;
+            font-family: "Roboto Mono", ui-monospace, monospace;
             font-size: 12px;
             font-weight: 950;
             border: 1px solid rgba(255,255,255,.10);
@@ -4704,7 +4463,7 @@
 
         .ledmix-channel-zero {
             color: #8b98aa;
-            font-family: 'Roboto Mono', ui-monospace, monospace;
+            font-family: "Roboto Mono", ui-monospace, monospace;
             font-size: 10px;
             font-weight: 850;
             text-align: center;
@@ -5033,33 +4792,15 @@
         }
 
         /* --- Next UI Step 2: viewport-height adaptation --- */
-        html,
-        body {
-        }
+        
 
-        body {
-        }
+        
 
-        .next-ui-header {
-            flex: 0 0 auto;
-        }
+        
 
-        .master-console-container {
-        }
+        
 
-        .master-console-container .console-main-screen,
-        .master-console-container.movinghead-active .console-main-screen,
-        .master-console-container.sim8bit-active .console-main-screen,
-        .master-console-container.sim16bit-active .console-main-screen,
-        .master-console-container.simdmx-active .console-main-screen,
-        .master-console-container.ledmix-active .console-main-screen,
-        .master-console-container.network-active .console-main-screen,
-        .master-console-container.scroller-active .console-main-screen {
-            min-height: 0;
-            height: auto;
-            aspect-ratio: auto !important;
-            flex: 1 1 0 !important;
-        }
+        
 
         .master-console-container .console-help-display,
         .master-console-container.movinghead-active .console-help-display,
@@ -5074,21 +4815,16 @@
         }
 
         @media (max-height: 860px) {
-            body { }
-            .next-ui-header {
-                width: calc(100% + 20px);
-                margin: -8px -10px 7px;
-            }
-            .next-ui-header-top { min-height: 50px; }
-            .next-ui-brand { width: 126px; padding-left: 16px; font-size: 22px; }
-            .next-ui-category-tab { min-width: 108px; padding: 0 13px; font-size: 13px; }
-            .next-ui-tools { padding: 7px 10px; }
-            .next-ui-tool { min-height: 32px; padding: 0 9px; font-size: 10px; }
-            .next-ui-subbar { min-height: 43px; padding: 5px 12px; }
-            .next-ui-home,
-            .next-ui-current-page,
-            .next-ui-page-button { height: 32px; }
-            .master-console-container { }
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
             .master-console-container .console-help-display,
             .master-console-container.movinghead-active .console-help-display,
             .master-console-container.sim8bit-active .console-help-display,
@@ -5105,17 +4841,15 @@
         }
 
         @media (max-height: 720px) {
-            .next-ui-header-top { min-height: 44px; }
-            .next-ui-brand { width: 112px; padding-top: 5px; font-size: 20px; }
-            .next-ui-brand small { margin-top: 4px; font-size: 8px; }
-            .next-ui-category-tab { min-width: 96px; font-size: 12px; }
-            .next-ui-category-icon { width: 17px; height: 17px; margin-right: 6px; }
-            .next-ui-tools .next-ui-tool:not(.menu) { display: none; }
-            .next-ui-subbar { min-height: 39px; padding-top: 3px; padding-bottom: 3px; }
-            .next-ui-home,
-            .next-ui-current-page,
-            .next-ui-page-button { height: 30px; }
-            .master-console-container { }
+            
+            
+            
+            
+            
+            
+            
+            
+            
             .master-console-container .console-help-display,
             .master-console-container.movinghead-active .console-help-display,
             .master-console-container.sim8bit-active .console-help-display,
@@ -5169,8 +4903,8 @@
         }
 
         .sim8-page-heading { min-width: 0; }
-        .sim8-page-title { margin: 0; color: #f2f5f7; font-size: clamp(20px,1.55vw,27px); line-height: 1.08; }
-        .sim8-page-sub { margin-top: 5px; color: #aab2ba; font-size: clamp(10px,.78vw,13px); }
+        .sim8-page-title{ margin: 0; color: #f2f5f7;   }
+        .sim8-page-sub{ margin-top: 5px; color: #aab2ba;  }
         .sim8-page-main {
             min-height: 0;
             padding: 10px;
@@ -5258,123 +4992,80 @@
             box-shadow: 0 0 5px rgba(255,61,0,.75),0 1px 1px rgba(0,0,0,.9);
         }
 
-        .sim8-page-bottom {
+        .sim8-page-bottom{
             min-height: 0;
             display: grid;
-            grid-template-columns: 34% 46% 20%;
-            gap: 8px;
+            
+            
         }
-        .sim8-bottom-card {
+        .sim8-bottom-card{
             min-height: 0;
-            padding: 10px 13px;
+            
             overflow: hidden;
             border: 1px solid #475058;
             border-radius: 8px;
             background: linear-gradient(180deg,#13171b,#0d1013);
             box-shadow: inset 0 0 18px rgba(0,0,0,.4);
         }
-        .sim8-bottom-title { margin: 0 0 8px; color: #dfe5ea; font-size: 14px; letter-spacing: .04em; }
-        .sim8-explain-list { display: grid; gap: 7px; color: #c8cfd5; font-size: var(--lesson-support-font-size,12px); line-height: 1.48; }
+        .sim8-bottom-title{ margin: 0 0 8px; color: #dfe5ea;  letter-spacing: .04em; }
+        .sim8-explain-list{ display: grid; gap: 7px; color: #c8cfd5;   }
         .sim8-explain-list b { color: #ff9b36; }
         .sim8-explain-list .cyan { color: #54dff5; }
-        .sim8-teacher-card { padding: 5px 10px 0; display: grid; grid-template-columns: 132px 1fr; align-items: end; }
-        .sim8-teacher-img { width: 132px; height: 100%; max-height: 212px; object-fit: contain; object-position: center bottom; }
+        .sim8-teacher-card{  display: grid;  align-items: end; }
+        
         .sim8-teacher-copy { align-self: stretch; min-width: 0; display: flex; flex-direction: column; }
-        .sim8-teacher-copy h3 { margin: 0 0 6px; color: #ffd04d; font-size: 17px; }
-        .sim8-teacher-speech {
+        .sim8-teacher-copy h3{ margin: 0 0 6px; color: #ffd04d;  }
+        .sim8-teacher-speech{
             position: relative;
-            flex: 1;
-            padding: 12px 14px;
-            border: 1px solid #d6bd70;
-            border-radius: 10px;
-            background: linear-gradient(180deg,#f6e8bd,#eddca4);
-            color: #171717;
-            font-size: var(--lesson-teacher-font-size,12.5px);
-            font-weight: 700;
-            line-height: 1.55;
+            
+            
+            
+            
+            
+            
+            
+            
+            
         }
-        .sim8-teacher-speech::before {
-            content: "";
-            position: absolute;
-            left: -13px;
-            top: 35px;
-            border-top: 10px solid transparent;
-            border-bottom: 10px solid transparent;
-            border-right: 14px solid #f2e2af;
-        }
-        .sim8-remember { display: flex; flex-direction: column; gap: 7px; color: #d7dde2; font-size: var(--lesson-support-font-size,12px); line-height: 1.45; }
+        
+        .sim8-remember{ display: flex; flex-direction: column; gap: 7px; color: #d7dde2;   }
         .sim8-remember-item { padding: 6px 7px; border: 1px solid #303840; border-radius: 6px; background: #0b0e11; }
         .sim8-tip { margin-top: auto; padding: 8px; border-left: 2px solid #ff8a00; border-radius: 5px; background: #15191d; color: #ffc247; font-size: 10px; }
 
         @media (max-height: 820px) {
-            .module-page-root.sim8bit.sim8-common-page { }
+            
             .sim8-page-titlebar { padding: 6px 11px; }
             .sim8-page-main { padding: 7px; }
-            .sim8-page-bottom { gap: 6px; }
-            .sim8-bottom-card { padding: 7px 9px; }
-            .sim8-bottom-title { margin-bottom: 5px; font-size: 12px; }
-            .sim8-explain-list,.sim8-remember { gap: 4px; line-height: 1.35; }
-            .sim8-teacher-card { grid-template-columns: 105px 1fr; }
-            .sim8-teacher-img { width: 105px; max-height: 154px; }
-            .sim8-teacher-copy h3 { margin-bottom: 4px; font-size: 14px; }
-            .sim8-teacher-speech { padding: 8px 10px; line-height: 1.4; }
+            
+            
+            .sim8-bottom-title{ margin-bottom: 5px;  }
+            .sim8-explain-list{ gap: 4px;  }.sim8-remember{ gap: 4px;  }
+            
+            
+            .sim8-teacher-copy h3{ margin-bottom: 4px;  }
+            
         }
 
     
         /* Final cascade guard: later responsive rules must not stretch the logo. */
-        .next-ui-header-top .next-ui-brand { height:58px; overflow:hidden; align-self:center; }
-        .next-ui-header-top .next-ui-brand img { height:auto; max-height:54px; width:min(124px,100%); }
-        @media(max-width:980px) {
-            .next-ui-header-top .next-ui-brand {height:50px}
-            .next-ui-header-top .next-ui-brand img {max-height:46px;width:min(94px,100%)}
-        }
-        @media(max-width:600px) {
-            .next-ui-header-top .next-ui-brand {height:44px}
-            .next-ui-header-top .next-ui-brand img {max-height:40px}
-        }
+        
+        
+        
+        
 
         /* STEP4: eliminate the legacy MainLogo.webp background injected by next-ui-typography.css. */
-        body .next-ui-header .next-ui-brand {
-            background: none !important;
-            background-image: none !important;
-            width: 144px !important;
-            min-width: 144px !important;
-            height: 60px !important;
-            min-height: 60px !important;
-            flex: 0 0 144px !important;
-            margin: 0 !important;
-            padding: 3px 10px !important;
-            overflow: hidden !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-        }
-        body .next-ui-header .next-ui-brand img {
-            display: block !important;
-            width: 112px !important;
-            max-width: 100% !important;
-            height: auto !important;
-            max-height: 54px !important;
-            object-fit: contain !important;
-        }
-        @media(max-width:980px) {
-            body .next-ui-header .next-ui-brand {
-                width: 110px !important;
-                min-width: 110px !important;
-                flex-basis: 110px !important;
-                padding: 3px 6px !important;
-            }
-            body .next-ui-header .next-ui-brand img { width: 90px !important; }
-        }
+        
+        
+        
 </style>
 
-    <link rel="stylesheet" href="next-ui-all-lessons.css?v=20261130-led-two">
-    <link rel="stylesheet" href="next-ui-sim8bit.css?v=20261110-no-teacher-cushion">
-    <script src="next-ui-lesson-content.js?v=20261130-scroller-two"></script>
+    <link rel="stylesheet" href="next-ui-all-lessons.css?v=footerless-20261201">
+    <link rel="stylesheet" href="next-ui-sim8bit.css?v=vwa-common-20261130">
+    <script src="next-ui-lesson-content.js?v=footerless-20261201"></script>
 
     <script src="Module_Sim8Bit.js?v=20261110-sim8-16bit-nav"></script>
     <script src="Module_Sim16Bit.js?v=20261108-scr-fine-v3"></script>
-    <link rel="stylesheet" href="next-ui-sim16bit.css?v=20261110-no-teacher-cushion">
+    <link rel="stylesheet" href="next-ui-sim16bit.css?v=vwa-common-20261130">
     <script src="Module_SimDmx.js?v=20261130-timing-cards"></script>
     <script src="Module_LEDColorMixing.js?v=20261130-cie-stable-rgb"></script>
     <script src="Module_NetIpAddress.js?v=network-layout-v0-4-ip"></script>
@@ -5386,27 +5077,24 @@
     <script src="Module_MovingHead.js?v=20261129-signal-step2"></script>
     <script src="Module_Scroller.js?v=20261130-step3-two"></script>
 
-<link rel="stylesheet" href="next-ui-console-header.css?v=shared-dom-v1">
+<link rel="stylesheet" href="next-ui-console-header.css?v=vwa-common-20261130">
 <style id="simdmx-three-row-lock">
 .master-console-container.simdmx-active .console-help-display { display:none !important; }
-.master-console-container.simdmx-active .console-main-screen { flex:1 1 0 !important;min-height:0 !important; }
+
 #panel-simdmx {height:100%;min-height:0;overflow:hidden}
 #panel-simdmx > .simdmx-v2 {height:100%}
 </style>
 <style>
 /* Shared outer lesson frame: keep the existing interactive module geometry intact. */
 html, body { box-sizing: border-box; }
-body { }
+
 
 </style>
-<link rel="stylesheet" href="eightbit-layout-width.css?v=8">
-<link rel="stylesheet" href="next-ui-learning-common.css?v=theme12-portrait-order-20261105">
+<link rel="stylesheet" href="eightbit-layout-width.css?v=vwa-common-20261130">
+<link rel="stylesheet" href="next-ui-learning-common.css?v=footerless-20261201">
 <style>
 @media(max-width:899px), (orientation:portrait) {
- body.eightbit-console .master-console-container.sim16bit-active,
- body.eightbit-console .master-console-container.sim16bit-active .console-main-screen,
- body.eightbit-console #panel-sim16bit.stage-view-panel.active,
- body.eightbit-console #panel-sim16bit .s16-page { height:auto!important; max-height:none!important; overflow:visible!important; }
+ body.eightbit-console .master-console-container.sim16bit-active, body.eightbit-console #panel-sim16bit .s16-page{ height:auto!important; max-height:none!important; overflow:visible!important; }body.eightbit-console .master-console-container.sim16bit-active .console-main-screen, body.eightbit-console #panel-sim16bit.stage-view-panel.active{   overflow:visible!important; }
  body.eightbit-console #panel-sim16bit.stage-view-panel.active { position:relative!important; }
  body.eightbit-console #panel-sim16bit .s16-page { grid-template-rows:max-content auto auto!important; }
  body.eightbit-console #panel-sim8bit .sim8-common-page { grid-template-rows:max-content auto auto!important; }
@@ -5418,10 +5106,10 @@ body { }
 .bit-lesson-switch a[aria-current] { color:#a5f2ff; background:#234251; box-shadow:inset 0 -4px #58deef; }
 @media(max-width:1100px){.bit-lesson-switch a { min-width:86px; padding:4px 8px; font-size:15px; }}
 @media(max-width:899px){#panel-sim16bit .s16-title{flex-wrap:wrap;min-height:0;gap:8px;}#panel-sim16bit .s16-title p{flex-basis:100%;order:3;}#panel-sim16bit .bit-lesson-switch{margin-left:auto;}}
-@media(min-width:900px){#panel-sim16bit .s16-title{min-height:56px;}#panel-sim16bit .s16-page{grid-template-rows:minmax(56px,max-content) minmax(0,1fr) minmax(0,220px);}}
+@media(min-width:900px){#panel-sim16bit .s16-title{min-height:56px;}}
 .bit-lesson-switch a:focus-visible { outline:2px solid white; outline-offset:-3px; }
 </style>
-<link rel="stylesheet" href="next-ui-signal-shared.css?v=20261130-scroller-two">
+<link rel="stylesheet" href="next-ui-signal-shared.css?v=footerless-20261201">
 </head>
 <body class="eightbit-unified-width eightbit-console">
 

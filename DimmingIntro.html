@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>調光とは？ ― 光の明るさが、舞台を変える。｜照明図鑑</title>
-<link rel="stylesheet" href="next-ui-typography.css">
-<link rel="stylesheet" href="next-ui-page-shell.css">
-<link rel="stylesheet" href="next-ui-console-header.css?v=shared-dom-v1">
-<link rel="stylesheet" href="eightbit-layout-width.css?v=8">
-<link rel="stylesheet" href="next-ui-learning-common.css?v=theme12-portrait-order-20261105">
+<link rel="stylesheet" href="next-ui-typography.css?v=footerless-20261201">
+<link rel="stylesheet" href="next-ui-page-shell.css?v=vwa-common-20261130">
+<link rel="stylesheet" href="next-ui-console-header.css?v=vwa-common-20261130">
+<link rel="stylesheet" href="eightbit-layout-width.css?v=vwa-common-20261130">
+<link rel="stylesheet" href="next-ui-learning-common.css?v=footerless-20261201">
 <style>
-:root{color-scheme:dark;font-family:"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
+:root{color-scheme:dark;}
 *{box-sizing:border-box}
 html,body{margin:0;background:#0e151c;color:#f0f5f8}
-body.dimming-intro-page{font:16px/1.5 "Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;background:#151d25}
+body.dimming-intro-page{font-size:16px;line-height:1.5;background:#151d25;}
 /* Page/grid height, gutters and flow are owned by next-ui-dimming-shared.css. */
 .di-title{border-left:4px solid #2ac7ff;padding:1px 0 1px 14px;flex:none}
 .di-title .di-kicker{font-size:14px;font-weight:800;color:#83dcf9;margin:0}
-.di-title h1{font-size:clamp(22px,2.05vw,27px);line-height:1.32;color:#fff;margin:2px 0 4px}
+.di-title h1{color:#fff;margin:2px 0 4px;}
 .di-title .di-lead{font-size:16px;color:#d8e7ef;margin:0}
 .di-panel{background:linear-gradient(180deg,#202d39,#141d26);border:1px solid #526575;border-radius:9px;min-width:0}
 .di-demo{flex:none;padding:0 16px 10px;overflow:hidden}
@@ -64,14 +64,13 @@ body.dimming-intro-page{font:16px/1.5 "Hiragino Sans","Yu Gothic",Meiryo,system-
 
 
 
-.di-note{font-size:14px;color:#bcd0db;margin:0 1px;line-height:1.5}
 @media(max-height:850px) and (min-width:851px){.di-demo-head{margin-bottom:5px}}
 @media(max-width:850px){.di-workspace{grid-template-columns:1fr}.di-workspace .di-mechanism{height:auto;min-height:0;aspect-ratio:900/375}.di-demo{padding:0 9px 8px}.di-demo-head{margin:0 -9px 7px;padding:9px}.di-demo-head{display:block}.di-demo-head .di-helper{display:block}.di-conclusion{flex-wrap:wrap}}
-@media(max-width:560px){.di-demo{overflow-x:auto}.di-workspace .di-mechanism{min-width:700px;aspect-ratio:900/375}.di-title h1{font-size:23px}.di-teacher img{width:92px;height:110px}.di-teacher{gap:8px}}
+@media(max-width:560px){.di-demo{overflow-x:auto}.di-workspace .di-mechanism{min-width:700px;aspect-ratio:900/375}}
 /* Two-mode pilot: method choice lives in the title; mechanism and wave retain their approved footprint. */
 .di-title{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;row-gap:5px}
 .di-title .di-kicker{flex-basis:100%}
-.di-title h1{flex:1 1 390px;margin:0}
+.di-title h1{flex:1 1 390px;margin:0;}
 /* Dimming-mode selector: four engraved console segments on one shared chassis.
    Only the selected mode has a cyan illumination and underline. */
 .di-method-tabs{display:grid;grid-template-columns:repeat(4,max-content);align-items:stretch;gap:2px;flex:0 0 auto;padding:4px;border:1px solid #475c6e;border-radius:5px;background:linear-gradient(180deg,#0a121a,#1e2c38);box-shadow:inset 0 2px 5px #000a,0 1px 0 #4b5f6a55}
@@ -94,7 +93,7 @@ body.dimming-intro-page{font:16px/1.5 "Hiragino Sans","Yu Gothic",Meiryo,system-
 
 
 .di-wave-svg #di-firing-dots circle{stroke:#ffe0bc;stroke-width:1.2}
-@media(max-width:850px){.di-title h1{flex-basis:100%}.di-method-tabs{width:100%;flex-wrap:wrap}}
+@media(max-width:850px){.di-title h1{flex-basis:100%;}.di-method-tabs{width:100%;flex-wrap:wrap}}
 @media(max-width:560px){.di-method-tabs{width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}.di-method-tabs button{padding:8px 4px;font-size:12px}.di-title{gap:7px}}
 .di-wave-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .di-wave-heading h3{flex:1 1 150px}
@@ -138,11 +137,10 @@ body.dimming-intro-page{font:16px/1.5 "Hiragino Sans","Yu Gothic",Meiryo,system-
 @media(max-width:560px){.di-method-tabs button{font-size:14px}#di-animate-toggle{font-size:14px}}
 /* iPad landscape: fit the lesson and the next-chapter link inside the usable screen. */
 @media (orientation:landscape) and (min-width:851px) and (max-height:1050px){
-  .di-title h1{margin:0;font-size:clamp(22px,1.95vw,26px)}
+  .di-title h1{margin:0;}
   .di-demo{padding-bottom:6px}
   .di-demo-head{padding-top:6px;padding-bottom:6px;margin-bottom:5px}
   .di-conclusion{margin-top:4px;padding:6px 12px}
-  .di-note{line-height:1.3}
 }
 
 
@@ -150,7 +148,7 @@ body.dimming-intro-page{font:16px/1.5 "Hiragino Sans","Yu Gothic",Meiryo,system-
 
 
 </style>
-<link rel="stylesheet" href="next-ui-dimming-shared.css?v=20261112-unified-5">
+<link rel="stylesheet" href="next-ui-dimming-shared.css?v=footerless-20261201">
 </head>
 <body class="dimming-intro-page eightbit-unified-width dimming-unified-page">
 <div id="shared-console-header-root"></div>
@@ -160,7 +158,7 @@ body.dimming-intro-page{font:16px/1.5 "Hiragino Sans","Yu Gothic",Meiryo,system-
 <main class="dimming-lesson dimming-unified-main">
 <header class="di-title dimming-unified-header"><p class="di-kicker">DIMMING / 調光の入口</p><h1>調光とは？ ― 光の明るさが、舞台を変える。</h1><nav class="di-method-tabs" aria-label="調光ユニット方式の切り替え"><button type="button" data-di-mode="water" aria-pressed="true">水抵抗式</button><button type="button" data-di-mode="variac" aria-pressed="false">スライダック</button><button type="button" data-di-mode="scr" aria-pressed="false">サイリスタ式</button><button type="button" data-di-mode="pwm" aria-pressed="false">PWM</button></nav></header>
 <section class="di-panel di-demo dimming-unified-stage" aria-labelledby="demo-title">
-<div class="di-demo-head"><h2 id="demo-title">調光ユニットのしくみ｜水抵抗式</h2><span class="di-helper">フェーダーを上下してみよう</span></div>
+<div class="di-demo-head"><h2 id="demo-title">調光ユニットのしくみ｜水抵抗式</h2><div><span class="di-helper">フェーダーを上下してみよう</span> <strong class="common-lesson-safety">通電実験はしないでください。</strong></div></div>
 
 <div class="di-workspace">
 <div class="di-machine-stage"><div class="di-operation">
@@ -331,11 +329,11 @@ body.dimming-intro-page{font:16px/1.5 "Hiragino Sans","Yu Gothic",Meiryo,system-
 <div class="di-conclusion"><p id="di-action">フェーダーを上げると銅板が下がって電球が明るくなり、下げると銅板が上がって暗くなります。</p><output id="di-readout" aria-live="off">明るさの指示 50%</output></div>
 </section>
 <div class="di-footer dimming-unified-footer">
-<section class="di-panel di-next dimming-unified-info" aria-labelledby="di-detail-title"><h3 id="di-detail-title">水抵抗式調光の仕組み・特徴</h3><p id="di-detail-text">水抵抗式は、<strong class="di-key">塩水を電気抵抗として使う</strong>調光方式です。2枚の電極のうち片方を上下させ、<strong class="di-key">塩水に浸かる面積</strong>を変えることで抵抗を調整します。<strong class="di-effect">深く浸すと抵抗が小さくなり電球が明るく</strong>、浅くすると抵抗が大きくなり暗くなります。抵抗器と電球は<strong class="di-key">直列</strong>で、抵抗器で電圧が降下するため、電球にかかる電圧が変わります。電気エネルギーの一部が<strong class="di-key">熱</strong>になるため、水の温度上昇や蒸発、補水が必要でした。</p></section>
+<section class="di-panel di-next dimming-unified-info" aria-labelledby="di-detail-title"><h3 id="di-detail-title">水抵抗式調光の仕組み・特徴</h3><p id="di-detail-text">水抵抗式は、<strong class="di-key">塩水を電気抵抗として使う</strong>調光方式です。2枚の電極のうち片方を上下させ、<strong class="di-key">塩水に浸かる面積</strong>を変えることで抵抗を調整します。<strong class="di-effect">深く浸すと抵抗が小さくなり電球が明るく</strong>、浅くすると抵抗が大きくなり暗くなります。抵抗器と電球は<strong class="di-key">直列</strong>で、抵抗器で電圧が降下するため、電球にかかる電圧が変わります。電気エネルギーの一部が<strong class="di-key">熱</strong>になるため、水の温度上昇や蒸発、補水が必要でした。</p><details class="common-lesson-supplement"><summary>模式図の注意・補足</summary><p>※調光方式の比較用模式図。スライダック130Vでの球切れは危険性を伝える教材演出で、実際の電球が必ず即座に切れることを意味しません。</p></details></section>
 <section class="eightbit-shared-teacher di-panel di-teacher dimming-unified-teacher"><img id="di-teacher-img" src="assets/teacher_shy_story.svg?v=shy-story-20261105-deploy2" alt="照明教材の先生"><div class="di-teacher-copy dimming-unified-teacher-copy"><strong>先生のひとこと</strong><p id="di-teacher-text">昔の水抵抗器は、水が熱くなって蒸発したんだって。補充に「おしっこ」を使った、なんて逸話も……えへへ、ホントかな？</p><a class="di-teacher-next dimming-unified-next" href="DimmingControl.html">次へ｜制御とは？ ❯</a></div></section>
 </div>
 
-<p class="di-note">※調光方式の比較用模式図。スライダック130Vでの球切れは危険性を伝える教材演出で、実際の電球が必ず即座に切れることを意味しません。通電実験はしないでください。</p>
+
 </main>
 
 <script>
