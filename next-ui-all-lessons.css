@@ -49,13 +49,13 @@
 .common-page-title {
   margin: 0;
   color: #f2f5f7;
-  font-size: clamp(20px, 1.55vw, 27px);
+  font-size: var(--eightbit-type-page-title,22px);
   line-height: 1.08;
 }
 .common-page-sub {
   margin-top: 5px;
   color: #aab2ba;
-  font-size: clamp(10px, .78vw, 13px);
+  font-size: var(--eightbit-type-page-subtitle,16px);
   line-height: 1.25;
 }
 
@@ -324,7 +324,7 @@
 .netipaddress-page .ip-teacher-status.ng { color: #9a6a00; }
 .netipaddress-page .ip-teacher-status.error { color: #c62535; }
 .netipaddress-page .ip-teacher-status + span {
-  font-size: var(--lesson-teacher-font-size, 12.5px);
+  font-size: var(--eightbit-type-body,16px);
   line-height: 1.5;
 }
 
@@ -498,7 +498,7 @@ body.network-sim-overlay-open { overflow: hidden; }
 .common-bottom-title {
   margin: 0 0 8px;
   color: #dfe5ea;
-  font-size: 14px;
+  font-size: var(--eightbit-type-panel-heading,18px);
   letter-spacing: .04em;
 }
 
@@ -507,7 +507,7 @@ body.network-sim-overlay-open { overflow: hidden; }
   display: grid;
   gap: 7px;
   color: #c8cfd5;
-  font-size: var(--lesson-support-font-size, 12px);
+  font-size: var(--eightbit-type-body,16px);
   line-height: 1.48;
 }
 .common-explain-list b { color: #ff9b36; }
@@ -537,28 +537,19 @@ body.network-sim-overlay-open { overflow: hidden; }
 .common-teacher-copy h3 {
   margin: 0 0 6px;
   color: #ffd04d;
-  font-size: 17px;
+  font-size: var(--eightbit-type-panel-heading,18px);
 }
 .common-teacher-speech {
-  position: relative;
-  flex: 1;
-  padding: 12px 14px;
-  border: 1px solid #d6bd70;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #f6e8bd, #eddca4);
-  color: #171717;
-  font-size: var(--lesson-teacher-font-size, 12.5px);
-  font-weight: 700;
-  line-height: 1.55;
-}
-.common-teacher-speech::before {
-  content: "";
-  position: absolute;
-  left: -13px;
-  top: 35px;
-  border-top: 10px solid transparent;
-  border-bottom: 10px solid transparent;
-  border-right: 14px solid #f2e2af;
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #e1edf4;
+  font-size: var(--eightbit-type-body,16px);
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .common-remember-card {
@@ -592,13 +583,12 @@ body.network-sim-overlay-open { overflow: hidden; }
   .common-page-main { padding: 7px; }
   .common-page-bottom { gap: 6px; }
   .common-bottom-card { padding: 7px 9px; }
-  .common-bottom-title { margin-bottom: 5px; font-size: 12px; }
+  .common-bottom-title { margin-bottom: 5px; }
   .common-explain-list,
   .common-remember-list { gap: 4px; line-height: 1.35; }
   .common-teacher-card { grid-template-columns: 105px 1fr; }
   .common-teacher-img { width: 105px; max-height: 154px; }
-  .common-teacher-copy h3 { margin-bottom: 4px; font-size: 14px; }
-  .common-teacher-speech { padding: 8px 10px; line-height: 1.4; }
+  .common-teacher-copy h3 { margin-bottom: 4px; }
   .common-page-main.sim16bit-main #sim16bit-root .fader-area {
     height: 285px !important;
   }
@@ -630,9 +620,5 @@ body.network-sim-overlay-open { overflow: hidden; }
 
 /* Opt-in common two-card footer: explanation and teacher, not a new page-specific skin. */
 .common-page-bottom.common-page-bottom-two{grid-template-columns:minmax(0,57fr) minmax(0,43fr)}
-.common-page-bottom-two .common-bottom-title,.common-page-bottom-two .common-teacher-copy h3{font-size:18px;line-height:1.3}
-.common-page-bottom-two .common-explain-list,.common-page-bottom-two .common-teacher-speech{font-size:16px;line-height:1.45}
-.common-page-bottom-two .common-teacher-speech{background:transparent;border:0;box-shadow:none;color:#e1edf4;padding:0;font-weight:500;flex:0 1 auto}
-.common-page-bottom-two .common-teacher-speech::before{display:none}
 .common-page-bottom-two .common-teacher-copy{justify-content:center}
 @media(orientation:portrait),(max-width:959px){.common-page-bottom.common-page-bottom-two{grid-template-columns:minmax(0,1fr)}.common-page-bottom-two .common-bottom-card{overflow:visible}.common-page-bottom-two .common-teacher-img{height:auto;max-height:150px}}

@@ -2,15 +2,12 @@
    Reference: completed sim8/16 and dimming shared styles. */
 :is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead){
  --signal-panel:#131a21;--signal-border:#52616e;--signal-ink:#e5edf4;
- --lesson-support-font-size:16px;--lesson-teacher-font-size:16px;
  color:var(--signal-ink);
 }
-:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) .module-page-title{font-size:clamp(22px,2.05vw,27px)!important;line-height:1.25}
+:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) .module-page-title{font-size:var(--eightbit-type-page-title,22px)!important;line-height:1.25}
 :is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) .module-page-sub{font-size:16px!important;line-height:1.4;color:#d0d9e3}
 :is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) .module-page-header{min-height:max-content!important;gap:6px}
 :is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) .module-page-body{min-width:0;min-height:0;overflow:auto!important}
-:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) :is(.common-bottom-title,.common-teacher-copy h3){font-size:18px!important}
-:is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) :is(.common-explain-list,.common-remember-list,.common-teacher-speech){font-size:16px!important;line-height:1.45}
 .master-console-container:is(.simdmx-active,.ledmix-active,.scroller-active,.movinghead-active) .help-text-content{font-size:16px!important;line-height:1.45!important}
 :is(#panel-simdmx,#panel-ledcolormix,#panel-scroller,#panel-movinghead) :is(.sd-panel,.ledmix-left,.ledmix-right,.ledmix-channel-bank,.scr-panel,.mh-panel){border-color:var(--signal-border);border-radius:8px;box-shadow:none;background-color:var(--signal-panel)}
 /* Existing approved cap artwork: keep the original hit areas and travel equations. */
@@ -73,7 +70,7 @@
 #panel-movinghead .mh-step-btn{min-height:30px;font-size:14px!important}
 /* Standalone communication-speed page */
 body.dmx-speed-next-ui .dmx-live-shell .panel{background:#131a21;border:1px solid #52616e;border-radius:8px;box-shadow:none}
-body.dmx-speed-next-ui .dmx-live-intro h1{font-size:clamp(22px,2.05vw,27px)}
+body.dmx-speed-next-ui .dmx-live-intro h1{font-size:var(--eightbit-type-page-title,22px)}
 body.dmx-speed-next-ui :is(.dmx-live-heading h2,.dmx-live-teacher h2){font-size:18px}
 body.dmx-speed-next-ui :is(.dmx-live-heading p,.dmx-live-note,.dmx-live-details,.dmx-live-teacher p){font-size:16px;line-height:1.45}
 body.dmx-speed-next-ui :is(.dmx-live-facts span,.dmx-live-results span,.dmx-live-results small,.dmx-live-recognizer,.dmx-live-recognizer small,.dmx-live-track-label){font-size:14px;line-height:1.3}
@@ -109,8 +106,8 @@ body.dmx-speed-next-ui .dmx-live-track{min-height:160px}
 }
 
 /* LED lesson geometry only; common shell owns the footer and cards. */
-#panel-ledcolormix .common-lesson-page{--lesson-support-font-size:16px;--lesson-teacher-font-size:16px;grid-template-rows:auto minmax(0,1fr) 220px 24px}
-#panel-ledcolormix .common-page-title{font-size:clamp(22px,2.05vw,27px);line-height:1.25}
+ #panel-ledcolormix .common-lesson-page{grid-template-rows:auto minmax(0,1fr) 220px 24px}
+#panel-ledcolormix .common-page-title{font-size:var(--eightbit-type-page-title,22px);line-height:1.25}
 #panel-ledcolormix .common-page-sub{font-size:16px;line-height:1.4}
 #panel-ledcolormix .ledmix-root{min-height:0;height:100%;padding:0;background:transparent}
 #panel-ledcolormix .ledmix-stage{min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;overflow:hidden!important}
@@ -147,7 +144,7 @@ body.dmx-speed-next-ui .dmx-live-track{min-height:160px}
 #panel-ledcolormix .ledmix-readout{width:100%;min-width:0;white-space:nowrap;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;font-size:14px;line-height:20px}
 
 /* Scroller adopts the existing shared two-card footer; no duplicate skin. */
-#panel-scroller .common-page-title{font-size:clamp(22px,2.05vw,27px);line-height:1.25}
+#panel-scroller .common-page-title{font-size:var(--eightbit-type-page-title,22px);line-height:1.25}
 #panel-scroller .common-page-sub{font-size:16px;line-height:1.4}
 #panel-scroller .common-page-bottom-two .common-teacher-card{grid-template-columns:clamp(100px,10vw,132px) minmax(0,1fr);min-width:0;align-items:stretch}
 #panel-scroller .common-page-bottom-two .common-teacher-img{width:100%;height:100%;min-height:0;max-height:100%;align-self:end}

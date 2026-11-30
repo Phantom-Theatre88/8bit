@@ -1,6 +1,4 @@
-/* 8bit theme 1-2: shared teacher containment only.
-   The approved lesson layouts, illustration sizes, colors and individual simulator geometry
-   remain owned by their existing page/module styles. */
+/* Shared lesson containment. Canonical typography and dimensions are defined in eightbit-layout-width.css. Individual simulator geometry remains module-owned. */
 .eightbit-unified-width .eightbit-shared-teacher {
   min-width:0;
   box-sizing:border-box;

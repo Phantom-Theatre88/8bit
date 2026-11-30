@@ -110,11 +110,13 @@ body.eightbit-unified-width > .map-app {display:grid}
    Apply to semantic lesson text; numeric displays, axes, and controls retain
    module-owned sizes. */
 :root {
- --eightbit-type-page-title:20px;
+ --eightbit-type-page-title:clamp(22px,2.05vw,27px);
  --eightbit-type-panel-heading:18px;
- --eightbit-type-body:17px;
- --eightbit-type-support:16px;
- --eightbit-type-page-subtitle:15px;
+ --eightbit-type-body:16px;
+ --eightbit-type-support:14px;
+ --eightbit-type-page-subtitle:16px;
+ --eightbit-teacher-width:150px;
+ --eightbit-teacher-height:150px;
 }
 body.analog-next-ui .title h1,
 body.singlephase-next-ui .title h1,

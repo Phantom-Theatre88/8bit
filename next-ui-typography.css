@@ -1,6 +1,6 @@
 :root {
-  --lesson-support-font-size: 12px;
-  --lesson-teacher-font-size: 12.5px;
+  --lesson-support-font-size: var(--eightbit-type-body,16px);
+  --lesson-teacher-font-size: var(--eightbit-type-body,16px);
 }
 
 /* Shared header: keep only page navigation controls on the right. */
@@ -13,23 +13,6 @@
   padding-left: 0 !important;
   border-left: 0 !important;
 }
-
-/* Shared soft category tabs. */
-.next-ui-category-tab,
-body .next-ui-category-tab {
-  min-width: 96px !important;
-  height: 46px !important;
-  margin: 7px 0 !important;
-  padding-left: 10px !important;
-  padding-right: 10px !important;
-  border-radius: 12px !important;
-  border-bottom: 1px solid #2b3238 !important;
-}
-
-/* STEP5: all seven categories exist as real menu buttons in current pages.
-   Do not generate duplicate Fixture / Shoot pseudo-tabs. */
-.next-ui-category-tabs::before,
-.next-ui-category-tabs::after { content:none !important; display:none !important; }
 
 /* STEP6: legacy background logo removed. The official C-logo is managed by next-ui-console-header.css and .js. */
 /* Analog UI rule: outlined = interactive, borderless = information/display. */
@@ -148,15 +131,16 @@ body.analog-next-ui .teacher-intro-wrap {
 body.analog-next-ui .teacher h3,
 body.analog-next-ui .teacher-intro-wrap h3 {
   margin: 0 0 4px !important;
-  font-size: 15px !important;
+  font-size: var(--eightbit-type-panel-heading,18px) !important;
 }
 body.analog-next-ui .speech {
   padding: 6px 8px !important;
-  background: #f2e4b2 !important;
-  font-size: 10.5px !important;
-  line-height: 1.32 !important;
-  max-height: 78px !important;
-  overflow: hidden !important;
+  background: transparent !important;
+  color: #e1edf4 !important;
+  font-size: var(--eightbit-type-body,16px) !important;
+  line-height: 1.45 !important;
+  max-height: none !important;
+  overflow: visible !important;
 }
 body.analog-next-ui .speech::before { display: none !important; }
 
@@ -177,7 +161,7 @@ body.analog-next-ui .teacher-card.current {
   overflow: auto !important;
   background: transparent !important;
   color: #d7dde2 !important;
-  font-size: 13px !important;
+  font-size: var(--eightbit-type-body,16px) !important;
   line-height: 1.48 !important;
   z-index: 3 !important;
 }
@@ -207,20 +191,16 @@ body.analog-next-ui .bottom-remember {
 body.analog-next-ui .remember-list {
   grid-template-columns: repeat(3,minmax(0,1fr)) !important;
   gap: 6px !important;
-  font-size: 10px !important;
+  font-size: var(--eightbit-type-body,16px) !important;
 }
 body.analog-next-ui .remember-tip {
   margin-top: 5px !important;
   padding: 5px 7px !important;
   background: rgba(255,157,0,.07) !important;
-  font-size: 9px !important;
+  font-size: var(--eightbit-type-support,14px) !important;
 }
 
 @media (max-height: 820px) {
-  :root {
-    --lesson-support-font-size: 10.5px;
-    --lesson-teacher-font-size: 10.5px;
-  }
   body.analog-next-ui .app {
     grid-template-rows: 54px minmax(0,1fr) 205px 26px !important;
   }

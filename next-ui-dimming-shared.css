@@ -28,7 +28,7 @@
  border-left:4px solid #2bcaff;padding:1px 0 1px 14px;
 }
 .dimming-unified-page .dimming-unified-header h1{
- margin:1px 0;font-size:clamp(22px,2.05vw,27px);
+ margin:1px 0;font-size:var(--eightbit-type-page-title,22px);
  font-weight:800;line-height:1.33;color:#f5f8fc;
 }
 .dimming-unified-page .dimming-unified-header .di-kicker,
@@ -85,18 +85,18 @@
 }
 .dimming-unified-page .dimming-unified-footer .dimming-unified-info h3,
 .dimming-unified-page .dimming-unified-footer .dimming-unified-teacher h3{
- margin:0 0 5px;color:#ffd18d;font-size:16px;line-height:1.3;
+ margin:0 0 5px;color:#ffd18d;font-size:var(--eightbit-type-panel-heading,18px);line-height:1.3;
 }
 .dimming-unified-page .dimming-unified-footer .dimming-unified-info p,
 .dimming-unified-page .dimming-unified-footer .dimming-unified-info .history-details p{
- margin:2px 0;font-size:14px;line-height:1.37;color:#e0eaf2;
+ margin:2px 0;font-size:var(--eightbit-type-body,16px);line-height:1.45;color:#e0eaf2;
 }
 .dimming-unified-page .dimming-unified-footer .dimming-unified-info .history-details{
  display:flex;flex-direction:column;gap:3px;
 }
 .dimming-unified-page .dimming-unified-footer > .dimming-unified-teacher > img{
  display:block;flex:0 0 auto;align-self:end;
- width:94px;height:clamp(90px,12dvh,120px);max-height:100%;
+ width:var(--eightbit-teacher-width,150px);height:var(--eightbit-teacher-height,150px);max-height:100%;
  object-fit:contain;object-position:center bottom;
 }
 .dimming-unified-page .dimming-unified-footer .dimming-unified-teacher-copy{
@@ -105,12 +105,12 @@
  justify-content:center;gap:4px;
 }
 .dimming-unified-page .dimming-unified-footer .dimming-unified-teacher-copy > strong{
- color:#ffd18d;font-size:16px;margin:0;
+ color:#ffd18d;font-size:var(--eightbit-type-panel-heading,18px);margin:0;
 }
 .dimming-unified-page .dimming-unified-footer .dimming-unified-teacher-copy p,
 .dimming-unified-page .dimming-unified-footer .dimming-unified-teacher-copy .teacher-bubble{
  margin:0;padding:0;border:0;border-radius:0;box-shadow:none;
- background:transparent;color:#e1edf4;font-size:14px;
+ background:transparent;color:#e1edf4;font-size:var(--eightbit-type-body,16px);
  font-weight:500;line-height:1.4;
 }
 .dimming-unified-page .dimming-unified-next{
