@@ -412,6 +412,8 @@ body.dimming-intro-page{font:16px/1.5 "Hiragino Sans","Yu Gothic",Meiryo,system-
   const waterWords='昔の水抵抗器は、水が熱くなって蒸発したんだって。補充に「おしっこ」を使った、なんて逸話も……えへへ、ホントかな？';
   const scrWords='ON／OFFは電球を点滅させる指示じゃないよ。交流の＋側と－側が交代で電気を通して、通す範囲を変えると明るさが変わるんだ。';
   const waterExplanation="水抵抗式は、<strong class=\"di-key\">塩水を電気抵抗として使う</strong>調光方式です。2枚の電極のうち片方を上下させ、<strong class=\"di-key\">塩水に浸かる面積</strong>を変えることで抵抗を調整します。<strong class=\"di-effect\">深く浸すと抵抗が小さくなり電球が明るく</strong>、浅くすると抵抗が大きくなり暗くなります。抵抗器と電球は<strong class=\"di-key\">直列</strong>で、抵抗器で電圧が降下するため、電球にかかる電圧が変わります。電気エネルギーの一部が<strong class=\"di-key\">熱</strong>になるため、水の温度上昇や蒸発、補水が必要でした。";
+  const variacConfusedPose=new Image();
+  variacConfusedPose.src='assets/teacher/teacher_confused.webp';
   const variacWords='コイルは固定で、回転するブラシが電圧の取り出し位置を変えるよ。100V定格の電球に130Vをかけると危険！ この教材では球切れを演出しているよ。';
   const variacExplanation='<strong class="di-key">スライダック</strong>は、コイルの途中から電圧を取り出す<strong class="di-key">可変単巻変圧器</strong>です。回転ノブに連動して<strong class="di-effect">カーボンブラシが固定された巻線の上を移動</strong>し、取り出す巻数が変わることで交流の<strong class="di-key">出力電圧</strong>を連続的に調整します。この教材では<strong class="di-effect">AC100V入力・0〜130V出力</strong>の例を示します。100Vを超える出力も可能ですが、100V定格の灯具には<strong class="di-effect">過電圧</strong>となるため注意が必要です。水抵抗式とは異なり、電圧を変圧器の巻線から取り出す方式です。<strong class="di-key">単巻変圧器の入力と出力は電気的に絶縁されません。</strong>';
   const pwmWords='スイッチの動きはONかOFFだけ。でも、ONでいる時間の割合を変えると、明るさも変えられるよ！ サイリスタとの違いを見てね。';
@@ -588,6 +590,11 @@ body.dimming-intro-page{font:16px/1.5 "Hiragino Sans","Yu Gothic",Meiryo,system-
     const volts=Math.round(130*level);
     // Teaching illustration: 130V triggers simulated failure of a 100V-rated bulb; not a physical certainty.
     const burnedOut=mode==='variac' && volts>=130;
+    if(mode==='variac'){
+      const teacher=document.getElementById('di-teacher-img');
+      const pose=burnedOut?'assets/teacher/teacher_confused.webp':'assets/wave_teacher_transparent.svg?v=teacher-standard-20261014';
+      if(teacher.getAttribute('src')!==pose)teacher.setAttribute('src',pose);
+    }
     document.getElementById('di-burnout').toggleAttribute('hidden',!burnedOut);
     for(const layer of [halo,gas,filament])layer.toggleAttribute('hidden',burnedOut);
     const glow=Math.pow(mode==='variac'?Math.min(1,level*1.3):level,1.35); // illustration only, not a calibrated light-output curve
