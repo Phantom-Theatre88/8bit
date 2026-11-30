@@ -11,7 +11,9 @@ const Module_Scroller = (() => {
     dragging: false,
     animTimer: null,
     detectedStart: false,
-    detectedEnd: false
+    detectedEnd: false,
+    sensorFrame: null,
+    sensorHits: {}
   };
 
   const COLORS24 = [
@@ -62,6 +64,22 @@ const Module_Scroller = (() => {
     .scr-sense-note{border-left:1px solid #2b4656;padding-left:10px;font-size:10px;line-height:1.45;color:#d2e0e6}.scr-sense-note h3{margin:0 0 5px;color:#ffd54f;font-size:14px}.scr-legend{display:flex;gap:7px;align-items:center;margin:5px 0}.scr-demo-transparent,.scr-demo-seal{width:34px;height:13px;border:1px solid #94a7b3}.scr-demo-transparent{background:#eaf7fc}.scr-demo-seal{background:#111}.scr-status{margin-top:5px;padding:5px 7px;border-radius:5px;background:#05090c;border:1px solid #345361;color:#a7bed0}.scr-status.ready{border-color:#00e676;color:#adffd0}.scr-status.run{border-color:#ffd54f;color:#ffe99a}
     @media(max-width:1050px){.scr-root{grid-template-columns:160px 1fr}.scr-deck{grid-template-columns:120px 1fr}.scr-steps{grid-template-columns:repeat(3,1fr)}}
     .scr-mechanism{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:3px;min-height:0;padding:5px;background:linear-gradient(#35424c,#171f27);border:1px solid #687986;border-radius:6px;box-shadow:inset 0 0 0 2px #202a32}.scr-housing-top{position:absolute;inset:1px 5px auto;height:3px;background:#81919b;pointer-events:none}.scr-roller{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.scr-roller svg{width:100%;height:100%;min-height:0;flex:1}.scr-roller span{font-size:14px;color:#e7f1f6;line-height:1.1;white-space:nowrap}.scr-mechanism .scr-window{border:2px solid #53616a;min-height:0}.scr-aperture{position:absolute;inset:3px 32%;border:2px solid #e3e9edaa;border-radius:50%;box-shadow:0 0 0 1000px #0a11152e;pointer-events:none;z-index:5}.scr-stage{min-height:0}.scr-mechanism .scr-sensor{bottom:3px;transform:translateX(-50%);background:#111c24;padding:2px 4px;border-radius:4px}.scr-mechanism .scr-sensor:before{display:inline-block;vertical-align:middle;margin-right:4px;width:12px;height:8px}.scr-mechanism .scr-axis-label{top:4px}.scr-mechanism .scr-seg{font-size:16px}
+    /* Transparent edge lane, separate from the illuminated aperture. */
+    #panel-scroller .scr-mechanism .scr-film{box-sizing:border-box;border-bottom:0}
+    #panel-scroller .scr-mechanism .scr-seg{isolation:isolate}
+    #panel-scroller .scr-mechanism .scr-seg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:repeating-linear-gradient(135deg,#e5eff3 0 5px,#c5d8df 5px 10px);border-top:1px solid #fff;z-index:1}
+    #panel-scroller .scr-mechanism .scr-ref{background:repeating-linear-gradient(135deg,#edf5f8 0 8px,#d1e2e8 8px 16px)}
+    #panel-scroller .scr-mechanism .scr-ref-label{bottom:auto;top:26%;left:50%;transform:translateX(-50%);font-size:14px;white-space:nowrap;color:#25353d}
+    #panel-scroller .scr-mechanism .scr-seal{top:76%;bottom:0;left:50%;width:34%;height:auto;z-index:3;writing-mode:horizontal-tb;font-size:12px;color:#fff;background:#101316;box-shadow:none;border:1px solid #56616a}
+    #panel-scroller .scr-mechanism .scr-aperture{inset:5px 32% 27%;box-shadow:none}
+    #panel-scroller .scr-sensor-line{position:absolute;bottom:12%;left:0;right:0;border-top:1px dashed #557984;pointer-events:none;z-index:4}
+    #panel-scroller .scr-mechanism .scr-sensor{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:12;padding:0;background:none;color:#76e7ff;white-space:nowrap;font-size:14px;pointer-events:none}
+    #panel-scroller .scr-mechanism .scr-sensor::before{display:none}
+    #panel-scroller .scr-sensor-beam{position:absolute;left:50%;bottom:100%;width:10px;height:14px;transform:translateX(-50%);border:2px solid #72e8ff;background:#133e49;border-radius:2px}
+    #panel-scroller .scr-sensor.detect .scr-sensor-beam{background:#ffcc59;border-color:#fff0ac}
+    #panel-scroller .scr-sensor.detect{color:#ffdf80}
+    #panel-scroller .scr-sensor-label{display:block;background:#111c24e8;padding:1px 4px;border-radius:3px}
+    #panel-scroller .scr-mechanism .scr-axis{bottom:24%}
   `;
 
   function insertStyle(){
@@ -72,9 +90,9 @@ const Module_Scroller = (() => {
   function buildFilm(id,count){
     const colors=count===2?['#d74444','#275ec7']:COLORS24;
     return `<div class="scr-film" id="scr-film-${id}">
-      <div class="scr-seg scr-ref" data-kind="start"><div class="scr-seal">START</div><span class="scr-ref-label">0 / CLEAR</span></div>
+      <div class="scr-seg scr-ref" data-kind="start"><span class="scr-ref-label">#00 / CLEAR</span><div class="scr-seal" aria-label="START 遮断シール">START</div></div>
       ${colors.map((c,i)=>`<div class="scr-seg" style="background:${c}">${count===2?(i===0?'色 A':'色 B'):(i+1)}</div>`).join('')}
-      <div class="scr-seg scr-ref" data-kind="end"><div class="scr-seal">END</div><span class="scr-ref-label">END / CLEAR</span></div>
+      <div class="scr-seg scr-ref" data-kind="end"><span class="scr-ref-label">#00 / CLEAR</span><div class="scr-seal" aria-label="END 遮断シール">END</div></div>
     </div>`;
   }
 
@@ -87,7 +105,7 @@ const Module_Scroller = (() => {
   function deck(id,count,title,cls){
     return `<div class="scr-panel scr-deck ${cls}">
       <div class="scr-meta"><h3>${title}</h3><p>フィルム構成：<strong>${count}色</strong></p><p>色枠の幅：<strong>共通</strong></p><p>${count===2?'短いフィルム。':'長いフィルム。巻取り量に注目。'}</p></div>
-      <div class="scr-stage"><div class="scr-mechanism"><div class="scr-housing-top"></div>${roller(id,"left")}<div class="scr-window" id="scr-window-${id}"><div class="scr-axis"></div><div class="scr-axis-label" id="scr-axis-label-${id}">現在位置 DMX 128</div>${buildFilm(id,count)}<div class="scr-sensor" id="scr-sensor-${id}">透過センサー</div><div class="scr-aperture" aria-hidden="true"></div></div>${roller(id,"right")}</div><div class="scr-direction"><b>START</b><span>← FILM MOVE →</span><b>END</b></div></div>
+      <div class="scr-stage"><div class="scr-mechanism"><div class="scr-housing-top"></div>${roller(id,"left")}<div class="scr-window" id="scr-window-${id}"><div class="scr-axis"></div><div class="scr-axis-label" id="scr-axis-label-${id}">現在位置 DMX 128</div>${buildFilm(id,count)}<div class="scr-sensor-line" aria-hidden="true"></div><div class="scr-sensor" id="scr-sensor-${id}"><span class="scr-sensor-beam" aria-hidden="true"></span><span class="scr-sensor-label">透過センサー</span></div><div class="scr-aperture" aria-hidden="true"></div></div>${roller(id,"right")}</div><div class="scr-direction"><b>START</b><span>← FILM MOVE →</span><b>END</b></div></div>
     </div>`;
   }
 
@@ -104,7 +122,7 @@ const Module_Scroller = (() => {
       <div class="scr-main">${deck('2',2,'2色スクローラー','red')}${deck('24',24,'24色スクローラー','green')}</div>
       <div class="scr-panel scr-bottom"><div class="scr-cal"><h3>キャリブレーション（基準出し）とは？</h3><p>この教材の機構例では、電源投入後にSTART・ENDの基準を検出して移動範囲を覚えます。検出方式・動作順序は機種により異なります。</p><div class="scr-steps">
         <div class="scr-stepcard" data-phase="1"><b>1 電源ON</b>CAL開始</div><div class="scr-stepcard" data-phase="2"><b>2 STARTへ</b>横移動</div><div class="scr-stepcard" data-phase="3"><b>3 START検出</b>両方同じ位置</div><div class="scr-stepcard" data-phase="4"><b>4 ENDへ</b>反対端へ</div><div class="scr-stepcard" data-phase="5"><b>5 END検出</b>2色 / 24色で距離差</div><div class="scr-stepcard" data-phase="6"><b>6 READY</b>DMX制御へ</div>
-      </div></div><div class="scr-sense-note"><h3>START / END シールと透過センサー</h3><div class="scr-legend"><span class="scr-demo-transparent"></span>透明フィルム＝光が通る</div><div class="scr-legend"><span class="scr-demo-seal"></span>シール＝光を遮る</div><div>START位置と色枠幅は共通。色数が増えるほどENDだけ遠くなる。</div><div class="scr-status" id="scr-status">POWER OFF</div></div></div>
+      </div></div><div class="scr-sense-note"><h3>START / END シールと透過センサー</h3><div class="scr-legend"><span class="scr-demo-transparent"></span>透明フィルム＝光が通る</div><div class="scr-legend"><span class="scr-demo-seal"></span>シール＝光を遮る</div><div>両端の#00と下端の透明検出ライン。遮断シールを固定センサーで読む教材例。</div><div class="scr-status" id="scr-status">POWER OFF</div></div></div>
     </div>`;
   }
 
@@ -129,8 +147,8 @@ const Module_Scroller = (() => {
   }
   function togglePower(){
     if(S.calibrating)return;
-    if(S.power){clearTimeout(S.animTimer);S.power=false;S.ready=false;S.phase='POWER OFF';S.calStep=0;S.calPos='normal';S.detectedStart=false;S.detectedEnd=false;render();return}
-    S.power=true;S.ready=false;S.detectedStart=false;S.detectedEnd=false;runCalibration();
+    if(S.power){clearTimeout(S.animTimer);S.power=false;S.ready=false;S.phase='POWER OFF';S.calStep=0;S.calPos='normal';S.detectedStart=false;S.detectedEnd=false;S.sensorHits={};if(S.sensorFrame!==null){cancelAnimationFrame(S.sensorFrame);S.sensorFrame=null}render();return}
+    S.power=true;S.ready=false;S.detectedStart=false;S.detectedEnd=false;S.sensorHits={};runCalibration();
   }
 
   function runCalibration(){
@@ -144,7 +162,7 @@ const Module_Scroller = (() => {
       {p:6,phase:'READY',pos:'normal',ms:500,ready:true}
     ];
     let i=0;
-    const next=()=>{const x=seq[i++];if(!x){S.calibrating=false;S.ready=true;S.phase='READY';S.calPos='normal';render();return}S.phase=x.phase;S.calPos=x.pos;S.calStep=x.p;if(x.start)S.detectedStart=true;if(x.end)S.detectedEnd=true;if(x.ready){S.ready=true;S.calibrating=false}render();if(x.ready){S.animTimer=null;return}S.animTimer=setTimeout(next,x.ms)};next();
+    const next=()=>{const x=seq[i++];if(!x){S.calibrating=false;S.ready=true;S.phase='READY';S.calPos='normal';render();return}S.phase=x.phase;S.calPos=x.pos;S.calStep=x.p;if(x.ready){S.ready=true;S.calibrating=false}render();if(x.ready){S.animTimer=null;return}S.animTimer=setTimeout(next,x.ms)};next();
   }
 
   function segmentWidth(windowW){return windowW*SEGMENT_RATIO}
@@ -153,9 +171,9 @@ const Module_Scroller = (() => {
     const segW=segmentWidth(windowW),sensorX=windowW*.5;
     let idx=1+(S.dmx/255)*(count-1);
     if(pos==='center')idx=1;
-    if(pos==='startApproach')idx=-.15;
+    if(pos==='startApproach')idx=.28;
     if(pos==='start')idx=0;
-    if(pos==='endApproach')idx=count+.35;
+    if(pos==='endApproach')idx=count+.72;
     if(pos==='end')idx=count+1;
     if(pos==='normal')return normalOffset(count,windowW);
     return sensorX-(idx+.5)*segW;
@@ -178,7 +196,44 @@ const Module_Scroller = (() => {
       if(lines)lines.setAttribute('opacity',String(.3+.5*fraction));
     }
     const label=document.getElementById(`scr-axis-label-${id}`);if(label)label.textContent=S.calibrating?S.phase:(S.power?`位置 DMX ${S.filmDmx}`:`電源OFF / 位置保持 ${S.filmDmx}`);
-    const sensor=document.getElementById(`scr-sensor-${id}`);const detectStart=S.phase==='START SEAL DETECTED';const detectEnd=S.phase==='END SEAL DETECTED';sensor?.classList.toggle('detect',detectStart||detectEnd);
+    sampleSensor(id);
+  }
+
+  function sealAtPosition(x,rects){
+    return rects.find(r=>x>=r.left&&x<=r.right)?.kind||null;
+  }
+  function sampleSensor(id){
+    const win=document.getElementById(`scr-window-${id}`),sensor=document.getElementById(`scr-sensor-${id}`);
+    if(!win||!sensor)return;
+    const beam=sensor.querySelector('.scr-sensor-beam'),br=beam?.getBoundingClientRect();
+    const wr=win.getBoundingClientRect();
+    const x=br&&br.width>0?br.left+br.width/2:wr.left+wr.width/2;
+    const rects=Array.from(win.querySelectorAll('.scr-seal')).map(el=>{const r=el.getBoundingClientRect();return {kind:el.closest('.scr-ref').dataset.kind,left:r.left,right:r.right,top:r.top,bottom:r.bottom}});
+    // The sensor is on the transparent edge lane; evaluate the actual animated seal position.
+    const laneY=wr.top+wr.height*.88;
+    const hit=S.power&&wr.width>0?sealAtPosition(x,rects.filter(r=>laneY>=r.top&&laneY<=r.bottom)):null;
+    sensor.classList.toggle('detect',!!hit);
+    const label=sensor.querySelector('.scr-sensor-label');
+    if(label)label.textContent=!S.power?'透過センサー OFF':hit?'遮断 '+hit.toUpperCase():'透過センサー';
+    if(S.calibrating&&hit){
+      S.sensorHits[id+'-'+hit]=true;
+      S.detectedStart=!!(S.sensorHits['2-start']&&S.sensorHits['24-start']);
+      S.detectedEnd=!!(S.sensorHits['2-end']&&S.sensorHits['24-end']);
+    }
+  }
+  function sensorLoop(){
+    S.sensorFrame=null;
+    if(!S.power)return;
+    sampleSensor('2');sampleSensor('24');
+    const st=document.getElementById('scr-status');
+    if(st)st.textContent=`${S.phase}${S.detectedStart?' / START ✓':''}${S.detectedEnd?' / END ✓':''}`;
+    if(S.calibrating)S.sensorFrame=requestAnimationFrame(sensorLoop);
+  }
+  function teacherText(){
+    if(!S.power)return '電源を入れてみよう。最初にフィルムの移動範囲を確認するよ。';
+    if(S.calibrating)return '透明な #00 の検出ラインに注目。黒い遮断シールが固定センサーを通過すると、基準位置を検出するよ。';
+    return 'READYになったね。フェーダーを動かそう。同じDMX値の変化でも、2色と24色ではフィルムの移動距離が違うよ。';
+
   }
 
   function render(){
@@ -188,6 +243,8 @@ const Module_Scroller = (() => {
     const knob=document.getElementById('scr-knob'),fill=document.getElementById('scr-fill'),y=S.dmx/255*100;knob.style.bottom=`calc(${y}% - 25px)`;fill.style.height=`${y}%`;
     if(S.power && S.ready && !S.calibrating) S.filmDmx=S.dmx;
     updateFilm('2',2);updateFilm('24',24);
+    const teacher=document.querySelector('#panel-scroller .common-teacher-speech');if(teacher)teacher.textContent=teacherText();
+    if(S.calibrating&&S.sensorFrame===null)S.sensorFrame=requestAnimationFrame(sensorLoop);
     const pb=document.getElementById('scr-power');pb.classList.toggle('on',S.power);pb.textContent=S.power?(S.calibrating?'POWER ON / CALIBRATING…':'POWER ON / 電源OFF'):'POWER OFF / 電源投入';
     const st=document.getElementById('scr-status');st.textContent=`${S.phase}${S.detectedStart?' / START ✓':''}${S.detectedEnd?' / END ✓':''}`;st.classList.toggle('ready',S.ready);st.classList.toggle('run',S.calibrating);
     document.querySelectorAll('.scr-stepcard').forEach((el,i)=>{const n=i+1;el.classList.toggle('active',S.calibrating&&S.calStep===n);el.classList.toggle('done',S.ready||S.calStep>n)});
