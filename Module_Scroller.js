@@ -229,12 +229,20 @@ const Module_Scroller = (() => {
     if(st)st.textContent=`${S.phase}${S.detectedStart?' / START ✓':''}${S.detectedEnd?' / END ✓':''}`;
     if(S.power&&(S.calibrating||performance.now()<S.sensorUntil))S.sensorFrame=requestAnimationFrame(sensorLoop);
   }
-  function teacherText(){
-    if(!S.power)return '電源を入れてみよう。最初にフィルムの移動範囲を確認するよ。';
-    if(S.calibrating)return '透明な #00 の検出ラインに注目。黒い遮断シールが固定センサーを通過すると、基準位置を検出するよ。';
-    if(!S.ready)return '基準位置を検出できなかったよ。電源を入れ直して確認しよう。';
-    return 'READYになったね。フェーダーを動かそう。同じDMX値の変化でも、2色と24色ではフィルムの移動距離が違うよ。';
+  const teacherStates = Object.freeze({
+    off: { pose: 'T12', text: '電源を入れてみよう。最初にフィルムの移動範囲を確認するよ。' },
+    calibrating: { pose: 'T05', text: '透明な #00 の検出ラインに注目。黒い遮断シールが固定センサーを通過すると、基準位置を検出するよ。' },
+    error: { pose: 'T01', text: '基準位置を検出できなかったよ。電源を入れ直して確認しよう。' },
+    ready: { pose: 'T10', text: 'READYになったね。フェーダーを動かそう。同じDMX値の変化でも、2色と24色ではフィルムの移動距離が違うよ。' }
+  });
 
+  function renderTeacher() {
+    const card = document.querySelector('#panel-scroller .common-teacher-card');
+    const state = !S.power ? 'off' : S.calibrating ? 'calibrating' : S.ready ? 'ready' : 'error';
+    if (state === 'off' && document.getElementById('panel-scroller')?.classList.contains('active')) {
+      TeacherController.preload(Object.values(teacherStates).map(({ pose }) => pose));
+    }
+    TeacherController.show(card, teacherStates[state]);
   }
 
   function render(){
@@ -244,7 +252,7 @@ const Module_Scroller = (() => {
     const knob=document.getElementById('scr-knob'),fill=document.getElementById('scr-fill'),y=S.dmx/255*100;knob.style.bottom=`calc(${y}% - 25px)`;fill.style.height=`${y}%`;
     if(S.power && S.ready && !S.calibrating) S.filmDmx=S.dmx;
     updateFilm('2',2);updateFilm('24',24);
-    const teacher=document.querySelector('#panel-scroller .common-teacher-speech');if(teacher)teacher.textContent=teacherText();
+    renderTeacher();
     if(S.power){S.sensorUntil=performance.now()+750;if(S.sensorFrame===null)S.sensorFrame=requestAnimationFrame(sensorLoop);}
     const pb=document.getElementById('scr-power');pb.classList.toggle('on',S.power);pb.textContent=S.power?(S.calibrating?'POWER ON / CALIBRATING…':'POWER ON / 電源OFF'):'POWER OFF / 電源投入';
     const st=document.getElementById('scr-status');st.textContent=`${S.phase}${S.detectedStart?' / START ✓':''}${S.detectedEnd?' / END ✓':''}`;st.classList.toggle('ready',S.ready);st.classList.toggle('run',S.calibrating);
