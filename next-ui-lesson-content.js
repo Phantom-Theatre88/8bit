@@ -70,6 +70,7 @@
       operationGuide: 'Calibration / Error / 8・16-bit比較'
     },
     netipaddress: {
+      bottomLayout: 'two',
       title: 'IPアドレス',
       sub: '機器ごとの住所、同一ネットワーク、サブネットマスク、重複を確認する。',
       explain: [
@@ -83,6 +84,7 @@
       operationGuide: 'IP変更 / Mask確認 / 重複テスト'
     },
     netartnet: {
+      bottomLayout: 'two',
       title: 'DMX on LAN',
       sub: '複数のDMX Universeを、Ethernet上のパケットとして運ぶ流れを見る。',
       explain: [
@@ -96,6 +98,7 @@
       operationGuide: '教材図切替 / Packet表示 / 速度切替'
     },
     netbroadcast: {
+      bottomLayout: 'two',
       title: 'Broadcast / Art-Net 1',
       sub: '同じネットワーク内の全Nodeへ届く配信と、受信側の仕分けを見る。',
       explain: [
@@ -109,6 +112,7 @@
       operationGuide: '教材図切替 / 全体配信 / 負荷表示'
     },
     netsacn: {
+      bottomLayout: 'two',
       title: 'Multicast / sACN',
       sub: 'UniverseごとのグループとIGMP Snoopingで、必要なNodeへ届ける。',
       explain: [
@@ -122,6 +126,7 @@
       operationGuide: 'Group表示 / IGMP / 速度切替'
     },
     explain: {
+      bottomLayout: 'two',
       title: '結線 / 冗長化',
       sub: 'Star構成とRing構成を比べ、断線時の影響範囲と迂回経路を見る。',
       explain: [
