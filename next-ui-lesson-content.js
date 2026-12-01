@@ -148,8 +148,8 @@
     const networkExplainId = ['netipaddress', 'netartnet', 'netbroadcast', 'netsacn'].includes(key)
       ? ` id="${key}-common-explain"`
       : '';
-    const teacherSpeechId = key === 'netipaddress'
-      ? ' id="netipaddress-teacher-speech"'
+    const teacherSpeechId = ['netipaddress','netartnet','netbroadcast','netsacn'].includes(key)
+      ? ` id="${key}-teacher-speech"`
       : key === 'ledcolormix' ? ' id="ledmix-teacher-speech"' : '';
     let titleExtra = '';
     if (key === 'ledcolormix' && window.Module_LEDColorMixing?.getModeControlsHTML) {
@@ -169,7 +169,7 @@
         <header class="common-page-titlebar"><div class="common-page-heading"><h1 class="common-page-title">${lesson.title}</h1><div class="common-page-sub">${lesson.sub}</div></div>${titleExtra}</header>
         <section class="common-page-main ${key}-main${networkClass}">${moduleHTML}</section>
         <section class="common-page-bottom${two ? ' common-page-bottom-two' : ''}">
-          <section class="common-bottom-card"><h2 class="common-bottom-title">▤ 解説</h2><div class="common-explain-list"${networkExplainId}>${explain}</div><details class="common-lesson-supplement"><summary>操作の確認</summary><p>${lesson.operationGuide}</p></details></section>
+          <section class="common-bottom-card"><h2 class="common-bottom-title">▤ 解説</h2><div class="common-explain-list"${networkExplainId}>${explain}</div><details class="common-lesson-supplement"><summary>操作の確認</summary><p>${lesson.operationGuide}</p>${['netipaddress','netartnet','netbroadcast','netsacn','explain'].includes(key) ? `<p>${lesson.tip}</p>` : ''}</details></section>
           <section class="common-bottom-card common-teacher-card"><img class="common-teacher-img" src="assets/analog_teacher_pointing.webp" alt="照明教材の先生"><div class="common-teacher-copy"><h3>先生のひとこと</h3><div class="common-teacher-speech"${teacherSpeechId}>${lesson.teacher}</div></div></section>
           ${two ? '' : `<section class="common-bottom-card common-remember-card"><h2 class="common-bottom-title">♙ 覚えておこう</h2><div class="common-remember-list">${remember}</div><div class="common-tip">⚡ 操作TIP<br>${lesson.tip}</div></section>`}
         </section>
