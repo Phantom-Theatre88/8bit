@@ -11,7 +11,7 @@ m.axis='pan'; m.panFineValue=0; m.tiltFineValue=0;
 m.getHTML=function(){return old.html.call(this)
 .replace('Moving Head Calibration Test v1.2','Moving Head')
 .replace('Calibration / Error / 16bit精度比較 / PAN540°回転','PAN 540° / TILT 270° / キャリブレーション')
-.replace('<div class="mh-resolution-faders">','<div id="mh-axis-selector" style="display:none;gap:6px"><button class="mh-btn" id="mh-axis-pan">PAN</button><button class="mh-btn" id="mh-axis-tilt">TILT</button></div><div class="mh-resolution-faders">')
+.replace('<div class="mh-resolution-faders">','<div id="mh-axis-selector"><button class="mh-btn" id="mh-axis-pan">PAN</button><button class="mh-btn" id="mh-axis-tilt">TILT</button></div><div class="mh-resolution-faders">')
 
 .replace('下段のエラー側が指令位置からズレる。','実位置が指令位置からズレる。半透明の目標姿勢と比較する。');};
 m.bindEvents=function(){old.bind.call(this);for(const a of ['pan','tilt']){const b=document.getElementById('mh-axis-'+a);if(b)b.onclick=()=>{this.axis=a;this.updateSystem();};}};
