@@ -137,8 +137,8 @@
   box-shadow: none;
 }
 .common-page-main.movinghead-main .mh-topbar { padding: 7px 10px; }
-.common-page-main.movinghead-main .mh-topbar > div:first-child { display: none; }
-.common-page-main.movinghead-main .mh-topbar { justify-content: flex-end; }
+.common-page-main.movinghead-main .mh-topbar > .mh-toolbar-heading { display: block; }
+.common-page-main.movinghead-main .mh-topbar { justify-content: space-between; }
 .common-page-main.movinghead-main .mh-title { font-size: 18px; }
 .common-page-main.movinghead-main .mh-btn { padding: 7px 10px; }
 
