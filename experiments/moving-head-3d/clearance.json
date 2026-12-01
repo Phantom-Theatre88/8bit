@@ -1,0 +1,11 @@
+{
+  "units": "metres",
+  "head_sweep_radius": 0.22784412840665244,
+  "head_half_width": 0.1290000081062317,
+  "head_to_bridge_min": 0.07715587159334755,
+  "head_to_base_min": 0.1421558709973011,
+  "head_to_arm_min": 0.0159999918937683,
+  "yoke_to_base_min": 0.00500000499188899,
+  "method": "Conservative continuous swept envelopes from evaluated mesh vertices. Convex radial bound covers triangle interiors; PAN is Z rotation, preserving height and co-rotating head/yoke separation. Mating pan/tilt axle and bearing overlap intentional, excluded from collision pair. No cables or internal drivetrain modeled.",
+  "pass": true
+}

@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: Both axes: all 65,536 16bit codes monotonic with exact endpoint span
+ok 1 - Both axes: all 65,536 16bit codes monotonic with exact endpoint span
+  ---
+  duration_ms: 24.168666
+  type: 'test'
+  ...
+# Subtest: 8bit all codes and Fine ignored
+ok 2 - 8bit all codes and Fine ignored
+  ---
+  duration_ms: 0.209667
+  type: 'test'
+  ...
+# Subtest: Axis switching preserves both coarse/fine pairs
+ok 3 - Axis switching preserves both coarse/fine pairs
+  ---
+  duration_ms: 0.841083
+  type: 'test'
+  ...
+# Subtest: No wrap at 360 and no motor overshoot
+ok 4 - No wrap at 360 and no motor overshoot
+  ---
+  duration_ms: 0.366291
+  type: 'test'
+  ...
+# Subtest: GLB hierarchy, metric pivots and PBR assets
+ok 5 - GLB hierarchy, metric pivots and PBR assets
+  ---
+  duration_ms: 3.989791
+  type: 'test'
+  ...
+# Subtest: Continuous swept volume clearance report is positive
+ok 6 - Continuous swept volume clearance report is positive
+  ---
+  duration_ms: 0.419334
+  type: 'test'
+  ...
+# {"poses":5995,"minBridgeConservativeBox_mm":64.51298062150005,"exportedHeadVertices":51673}
+# Subtest: Exported GLB: 5° grid, 5,995 simultaneous poses, rigid transforms and envelope separation
+ok 7 - Exported GLB: 5° grid, 5,995 simultaneous poses, rigid transforms and envelope separation
+  ---
+  duration_ms: 256.093125
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 429.65025
