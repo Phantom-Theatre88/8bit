@@ -73,14 +73,7 @@ const Module_MovingHead = {
                             <div class="mh-led" id="mh-led-tilt-start">TILT START</div>
                             <div class="mh-led" id="mh-led-tilt-end">TILT END</div>
                         </div>
-                        <div class="mh-note">
-                            <strong>狙い：</strong><br>
-                            この教材では端の検出で基準を確認する機構例を示す。実機の原点検出・可動域・初期化方式は機種による。PAN 540°の理論刻みは8bit約2.118°、16bit約0.00824°。位置決め精度とは異なる。
-                        </div>
-                        <div class="mh-note mh-error-note">
-                            <strong>エラー：</strong><br>
-                            CAL ERROR ONでは、下段のエラー側が指令位置からズレる。Endを検出できない状態も表示する。
-                        </div>
+
                     </div>
                 </div>
             </div>
