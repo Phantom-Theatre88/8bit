@@ -165,3 +165,21 @@ body.dmx-speed-next-ui .dmx-live-track{min-height:160px}
  #panel-simdmx .sd-faders{min-height:230px}
  #panel-simdmx .sd-bulb{min-height:210px}
 }
+
+/* Moving Head: compact readouts preserve fader travel and common page dimensions. */
+#panel-movinghead .mh-control-panel{gap:6px}
+#panel-movinghead .mh-control-panel .mh-panel-title{margin-bottom:0}
+#panel-movinghead :is(.mh-normal-faders,.mh-resolution-faders){flex:1 1 auto;min-height:0}
+#panel-movinghead .mh-fader-block{display:flex;flex-direction:column;min-height:0;padding:6px 4px}
+#panel-movinghead .mh-fader-head{flex-wrap:nowrap;white-space:nowrap;margin-bottom:5px}
+#panel-movinghead :is(.mh-fader-wrap,.mh-res-fader-wrap){flex:1;min-height:0;align-items:stretch}
+#panel-movinghead :is(.mh-fader-track-wrap,.mh-res-track,.mh-res-scale,.mh-cal-indicator){height:auto;min-height:145px;align-self:stretch}
+#panel-movinghead .mh-step-stack{height:auto;min-height:145px}
+#panel-movinghead .mh-compact-readouts{display:flex;flex-direction:column;gap:3px;flex-shrink:0}
+#panel-movinghead .mh-readout-row{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:4px;padding:5px 4px;background:#050505;border:1px solid #333;border-radius:5px;font-size:14px;line-height:1.2}
+#panel-movinghead .mh-readout-row strong{font-family:"Roboto Mono",monospace;font-size:14px;color:#00e5ff;text-align:right;white-space:nowrap}
+#panel-movinghead .mh-readout-row .mh-readout-caption{display:none}
+#panel-movinghead .mh-calibrating .mh-readout-row .mh-readout-caption{display:block;grid-column:2/4;font-size:12px;text-align:right;color:#aaa}
+#panel-movinghead #mh-axis-selector .mh-btn{min-height:30px;padding:3px 12px}
+#panel-movinghead #mh-axis-selector .mh-btn.active{color:#000;background:#00e5ff}
+#panel-movinghead #movinghead-canvas{display:none!important}
