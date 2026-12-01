@@ -84,13 +84,16 @@ const Module_NetArtNet = {
             });
         };
 
-        speedSwitch.addEventListener('click', (e) => {
+        if (this._speedSwitch && this._speedClickHandler) this._speedSwitch.removeEventListener('click', this._speedClickHandler);
+        this._speedSwitch = speedSwitch;
+        this._speedClickHandler = (e) => {
             const rect = speedSwitch.getBoundingClientRect();
             const clickX = e.clientX - rect.left;
             if (clickX < 60) updateSwitchUI(0);
             else if (clickX < 120) updateSwitchUI(1);
             else updateSwitchUI(2);
-        });
+        };
+        speedSwitch.addEventListener('click', this._speedClickHandler);
         updateSwitchUI(this.currentMode);
 
         this.resizeCanvas();
@@ -105,6 +108,10 @@ const Module_NetArtNet = {
 
     destroy() {
         if (this.animationFrameId) cancelAnimationFrame(this.animationFrameId);
+        this.animationFrameId = null;
+        if (this._speedSwitch && this._speedClickHandler) this._speedSwitch.removeEventListener('click', this._speedClickHandler);
+        this._speedSwitch = null;
+        this._speedClickHandler = null;
     },
 
     resizeCanvas() {
