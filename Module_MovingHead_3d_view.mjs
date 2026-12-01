@@ -15,16 +15,46 @@ const pmrem=new THREE.PMREMGenerator(renderer),room=new RoomEnvironment(),env=pm
 let model,ghost;try{model=(await new GLTFLoader().loadAsync(new URL('./experiments/moving-head-3d/model/aster-p400.glb',import.meta.url).href)).scene;if(!model.getObjectByName('YOKE')||!model.getObjectByName('HEAD'))throw Error('Missing GLB joints');}catch(e){orbit.dispose();env.dispose();renderer.dispose();canvas.remove();throw e;}
 scene.add(model);ghost=model.clone(true);ghost.traverse(o=>{if(o.isMesh)o.material=new THREE.MeshBasicMaterial({color:0x91d2de,transparent:true,opacity:.18,depthWrite:false,wireframe:true});});scene.add(ghost);
 function pose(obj,p,t){obj.getObjectByName('YOKE').rotation.y=THREE.MathUtils.degToRad((p-.5)*540);obj.getObjectByName('HEAD').rotation.x=THREE.MathUtils.degToRad((t-.5)*270);}
-function arc(radius,y,color){const pts=[];for(let i=0;i<=48;i++){const a=(-.8+i/48*1.6)*Math.PI;pts.push(new THREE.Vector3(radius*Math.cos(a),y,radius*Math.sin(a)));}const g=new THREE.Group();g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color})));const end=pts[48],dir=end.clone().sub(pts[47]).normalize();g.add(new THREE.ArrowHelper(dir,end,.07,color,.04,.025));return g;}
-const panArc=arc(.28,.16,0x00e5ff);scene.add(panArc);
-const tiltArc=arc(.29,0,0xffca28);tiltArc.rotation.z=Math.PI/2;tiltArc.position.set(.25,.51,0);model.getObjectByName('YOKE').add(tiltArc); // YOKE origin is not necessarily world origin; correct below
-tiltArc.position.set(.25,.365,0);
+// Two PAN rings distinguish the first full turn and the remaining half turn.
+// Guides use the actual joint position, not the DMX command during calibration.
+function guide(parent,center,radius,range,color,plane){
+  const group=new THREE.Group();group.position.copy(center);parent.add(group);
+  const material=new THREE.MeshBasicMaterial({color,transparent:true,opacity:.95,depthTest:false});
+  const faint=new THREE.MeshBasicMaterial({color,transparent:true,opacity:.16,depthTest:false});
+  const green=new THREE.MeshBasicMaterial({color:0x36ef84,depthTest:false});
+  const red=new THREE.MeshBasicMaterial({color:0xff6347,depthTest:false});
+  const point=(deg,ring=0)=>{const a=THREE.MathUtils.degToRad(deg),r=radius+ring*.035;return plane==='pan'?new THREE.Vector3(r*Math.sin(a),0,r*Math.cos(a)):new THREE.Vector3(0,-r*Math.sin(a),r*Math.cos(a));};
+  const paths=[];
+  function tube(from,to,ring,mat,width){if(Math.abs(to-from)<.001)return null;const pts=[];for(let i=0;i<=64;i++)pts.push(point(from+(to-from)*i/64,ring));const mesh=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),64,width,6,false),mat);mesh.renderOrder=5;group.add(mesh);return mesh;}
+  const split=range===540?360:range;
+  tube(-range/2,-range/2+split,0,faint,.003);
+  if(range>split)tube(-range/2+split,range/2,1,faint,.003);
+  const markers=[-range/2,range/2].map((d,i)=>{const mesh=new THREE.Mesh(new THREE.SphereGeometry(.013,12,8),faint);mesh.position.copy(point(d,i&&range>split?1:0));mesh.renderOrder=6;group.add(mesh);return mesh;});
+  const arrow=new THREE.Mesh(new THREE.ConeGeometry(.013,.045,12),material);arrow.renderOrder=7;group.add(arrow);
+  let last=-1,wasActive=null,lastDirection=1;
+  return {update(value,active,marks,err){
+    const v=THREE.MathUtils.clamp(value,0,1);material.opacity=active?1:.55;faint.opacity=active?.28:.13;
+    markers[0].material=marks[0]?green:faint;markers[1].material=err?red:marks[1]?green:faint;
+    if(v===last&&active===wasActive)return;
+    if(last>=0&&Math.abs(v-last)>1e-7)lastDirection=Math.sign(v-last);
+    last=v;wasActive=active;
+    for(const mesh of paths){group.remove(mesh);mesh.geometry.dispose();}paths.length=0;
+    const deg=-range/2+v*range,first=Math.min(deg,-range/2+split);
+    const p1=tube(-range/2,first,0,material,active?.006:.0035);if(p1)paths.push(p1);
+    if(deg>-range/2+split){const p2=tube(-range/2+split,deg,1,material,active?.006:.0035);if(p2)paths.push(p2);}
+    const ring=deg>-range/2+split?1:0,dir=point(deg+.3*lastDirection,ring).sub(point(deg,ring)).normalize();arrow.position.copy(point(deg,ring));arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);arrow.visible=true;
+  }};
+}
+const yoke=model.getObjectByName('YOKE'),head=model.getObjectByName('HEAD');
+const panGuide=guide(scene,new THREE.Vector3(0,.16,0),.30,540,0x00e5ff,'pan');
+const tiltGuide=guide(yoke,new THREE.Vector3(.25,head.position.y,head.position.z),.29,270,0xffca28,'tilt');
 const overlay=stage.querySelector('#mh-3d-overlay');
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(w>0&&h>0){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}}
 const observer=new ResizeObserver(resize);observer.observe(stage);
 function update(){const p=ratio('pan'),t=ratio('tilt'),active=m.powerOn&&!['ready','error','off'].includes(m.phase);
-let ap=active?m.calPosition.pan:p,at=active?m.calPosition.tilt:t;
-if(m.errorMode&&!active){ap=Math.max(0,ap-.16);at=Math.max(0,at-.22);}
+const ap=m.actualRatio('pan'),at=m.actualRatio('tilt');
+panGuide.update(ap,active&&(m.phase.startsWith('pan_')||m.phase==='home'),[m.cal.panStart,m.cal.panEnd],m.cal.panEndError);
+tiltGuide.update(at,active&&(m.phase.startsWith('tilt_')||m.phase==='home'),[m.cal.tiltStart,m.cal.tiltEnd],m.cal.tiltEndError);
 pose(model,ap,at);ghost.visible=m.errorMode||m.resolutionMode;
 if(m.resolutionMode){pose(ghost,m.axis==='pan'?ratio('pan','8bit'):p,m.axis==='tilt'?ratio('tilt','8bit'):t);}else pose(ghost,p,t);
 const a=m.axis,range=m[a+'Range'],d=(ratio(a,'16bit')-ratio(a,'8bit'))*range;
