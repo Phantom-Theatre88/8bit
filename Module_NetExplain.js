@@ -28,8 +28,8 @@ const Module_NetExplain = {
 
     getHTML() {
         return `
-            <div class="canvas-wrapper" style="background: #000000; border: 3px solid #444444; border-radius: 12px; position: relative; width: 100%; height: 100%; box-shadow: inset 0 0 30px rgba(0,0,0,0.9); overflow: hidden;">
-                <canvas id="net-explain-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; cursor: pointer;"></canvas>
+            <div class="canvas-wrapper network-topology-canvas">
+                <canvas id="net-explain-canvas"></canvas>
             </div>
         `;
     },
