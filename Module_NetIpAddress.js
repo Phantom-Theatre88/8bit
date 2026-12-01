@@ -651,8 +651,8 @@ window.Module_NetIpAddress = {
       same: {
         title: "CHALLENGE 2",
         action: "Node B の3番目の数字を変えてみる",
-        goal: "別ネットワークになると NG になることを確認する",
-        hint: "プリセット：別ネットワーク"
+        goal: "同じ町内に変更すると判定が変わることを確認する",
+        hint: "Node Bの3番目：1→0"
       },
       subnet: {
         title: "CHALLENGE 3",
@@ -664,7 +664,7 @@ window.Module_NetIpAddress = {
         title: "CHALLENGE 4",
         action: "Node B の最後の数字を22に戻してみる",
         goal: "IP重複を解消できることを確認する",
-        hint: "プリセット：IP重複"
+        hint: "Node Bの最後：21→22"
       }
     };
 
@@ -696,9 +696,9 @@ window.Module_NetIpAddress = {
   getInputPanelHTML(mode) {
     const modeHelp = {
       address: "各機器のIPを触って、住所が変わることを確認する。",
-      same: "NodeのIPを変えると、同じ範囲かどうかが変わる。",
+      same: "Node Bの3番目を1から0へ変えてみよう。",
       subnet: "Maskを変えると、見る範囲が変わる。",
-      duplicate: "Node A と Node B を同じIPにすると ERROR になる。"
+      duplicate: "Node Bの最後の数字を22に戻してみよう。"
     };
     const challenge = this.getChallengeData(mode);
 
@@ -744,8 +744,8 @@ window.Module_NetIpAddress = {
       same: {
         title: "CHALLENGE 2",
         action: "Node B を 192.168.1.22 にしてみる",
-        goal: "別ネットワークになると NG になることを確認する",
-        hint: "プリセット：別ネットワーク"
+        goal: "同じ町内に変更すると判定が変わることを確認する",
+        hint: "Node Bの3番目：1→0"
       },
       subnet: {
         title: "CHALLENGE 3",
@@ -757,7 +757,7 @@ window.Module_NetIpAddress = {
         title: "CHALLENGE 4",
         action: "Node A と Node B を同じIPにしてみる",
         goal: "ERROR：IP重複になることを確認する",
-        hint: "プリセット：IP重複"
+        hint: "Node Bの最後：21→22"
       }
     };
 
