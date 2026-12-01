@@ -147,24 +147,22 @@ const Module_NetSacn = {
     // --- HTMLテンプレート（スライドスイッチUIおよび固有スタイルを完全復元） ---
     getHTML() {
         return `
-            <div style="display: flex; flex-direction: column; width: 100%; height: 100%; gap: 10px;">
-                <div class="sacn-control-panel" style="display: flex; justify-content: center; align-items: center; gap: 15px; background: #161616; padding: 8px 20px; border-radius: 30px; border: 1px solid #444444; width: fit-content; margin: 0 auto; z-index: 10;">
-                    <span style="font-size: 12px; font-weight: bold; color: #aaa;">SPEED CONTROL :</span>
-                    <div id="sacn-speedSwitch" style="position: relative; width: 180px; height: 32px; background: #000; border-radius: 16px; border: 2px solid #444; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; cursor: pointer;">
-                        <div id="sacn-switchKnob" style="position: absolute; top: 2px; left: 2px; width: 54px; height: 24px; background: #00e676; border-radius: 12px; z-index: 1; transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); box-shadow: 0 2px 6px rgba(0,0,0,0.4);"></div>
-                        <span id="sacn-btn-stop" style="font-size: 11px; font-weight: 700; color: #666; width: 50px; text-align: center; z-index: 2; transition: color 0.2s ease;">Stop</span>
-                        <span id="sacn-btn-slow" style="font-size: 11px; font-weight: 700; color: #666; width: 50px; text-align: center; z-index: 2; transition: color 0.2s ease;">スロー</span>
-                        <span id="sacn-btn-real" style="font-size: 11px; font-weight: 700; color: #666; width: 50px; text-align: center; z-index: 2; transition: color 0.2s ease;">実速度</span>
+            <div class="network-simulation-layout">
+                <div class="sacn-control-panel network-speed-control">
+                    <span>表示速度</span>
+                    <div id="sacn-speedSwitch" class="network-speed-switch">
+                        <div id="sacn-switchKnob" class="network-speed-knob"></div>
+                        <span id="sacn-btn-stop">Stop</span>
+                        <span id="sacn-btn-slow">スロー</span>
+                        <span id="sacn-btn-real">実速度</span>
                     </div>
                 </div>
 
-                <div class="canvas-wrapper" style="background: #030607; border: 3px solid #1f5f66; border-radius: 12px; position: relative; width: 100%; flex-grow: 1; box-shadow: inset 0 0 34px rgba(0,0,0,0.95), 0 0 18px rgba(0,230,118,0.10); overflow: hidden;">
-                    <canvas id="net-sacn-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block;"></canvas>
+                <div class="canvas-wrapper">
+                    <canvas id="net-sacn-canvas"></canvas>
                 </div>
             </div>
-            <style>
-                .sacn-switch-text-active { color: #fff !important; }
-            </style>
+            
         `;
     },
 
