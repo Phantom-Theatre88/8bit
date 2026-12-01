@@ -183,3 +183,9 @@ body.dmx-speed-next-ui .dmx-live-track{min-height:160px}
 #panel-movinghead #mh-axis-selector .mh-btn{min-height:30px;padding:3px 12px}
 #panel-movinghead #mh-axis-selector .mh-btn.active{color:#000;background:#00e5ff}
 #panel-movinghead #movinghead-canvas{display:none!important}
+
+/* Moving Head: reclaim panel heading height for the controls and fixture. */
+#panel-movinghead .mh-toolbar-heading{font-size:18px;font-weight:900;color:#fff;line-height:1.25;flex:0 1 auto;min-width:0}
+#panel-movinghead .mh-topbar{padding:8px 12px;gap:8px}
+#panel-movinghead .mh-top-controls{margin-left:auto}
+#panel-movinghead .mh-panel-title{display:none}
