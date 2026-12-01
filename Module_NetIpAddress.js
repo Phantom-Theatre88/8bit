@@ -23,63 +23,51 @@ window.Module_NetIpAddress = {
 
   slides: [
     {
-      title: "1. IPアドレスとは",
-      imageTitle: "卓・Node・PCに、それぞれ住所を持たせる",
-      pointTitle: "NETWORK / IP ADDRESS POINT 1",
-      pointHead: "IPアドレスは、ネットワーク上の機器を見分ける住所",
-      pointText:
-        "照明卓、Node、PCなどは、IPアドレスを使って相手を見つけます。" +
-        "同じIPアドレスを2台に設定すると、住所が重なり通信が不安定になります。",
-      bottomNote:
-        "たとえ：劇場内の部屋番号。番号が重なると、荷物が正しく届かない。",
-      simMode: "address"
+        "title": "1. IPアドレスは住所",
+        "imageTitle": "国・都道府県・市区町村・番地",
+        "pointTitle": "NETWORK / IP ADDRESS POINT 1",
+        "pointHead": "IPアドレスは機器の住所",
+        "pointText": "IPv4の4組の数字を、国・都道府県・市区町村・番地にたとえてみよう。照明卓やNodeには、それぞれ異なる住所を設定します。",
+        "bottomNote": "住所の区切りはたとえです。どこまでを同じ町として見るかはMaskで決まります。",
+        "simMode": "address"
     },
     {
-      title: "2. 同じネットワークとは",
-      imageTitle: "Subnet Mask込みで、同じ範囲か確認する",
-      pointTitle: "NETWORK / IP ADDRESS POINT 2",
-      pointHead: "同じネットワークにいないと、通信できないことがある",
-      pointText:
-        "IPアドレスだけでなく、サブネットマスクと合わせて見ます。" +
-        "255.255.255.0 の場合は、前3つの数字が同じかを見る入口になります。",
-      bottomNote:
-        "192.168.0.21 はOK。192.168.1.21 は別ネットワークとして扱われる。",
-      simMode: "same"
+        "title": "2. 同じ町内？ 別の町内？",
+        "imageTitle": "住所とSubnet Mask",
+        "pointTitle": "NETWORK / IP ADDRESS POINT 2",
+        "pointHead": "Subnet Maskは住所のどこまでを見るかを決める",
+        "pointText": "255.255.255.0なら市区町村まで、255.255.0.0なら都道府県までを見るイメージ。この例では255の部分が同じか確認します。",
+        "bottomNote": "全機器共通Mask・同一LAN・ルーターなしの例。",
+        "simMode": "same"
     },
     {
-      title: "3. サブネットマスクとは",
-      imageTitle: "どこまでを同じグループとして見るか",
-      pointTitle: "NETWORK / IP ADDRESS POINT 3",
-      pointHead: "サブネットマスクは、見る範囲を決める設定",
-      pointText:
-        "MaskはIPのどのビットまでをネットワーク側として見るかを決めます。" +
-        "255.255.255.0 なら、192.168.0 までを同じグループとして見ます。",
-      bottomNote:
-        "この教材は全機器が同じMask、同一LAN、ルーターなしの例です。",
-      simMode: "subnet"
+        "title": "3. あれ？ 灯具が点かない！",
+        "imageTitle": "Maskを変えたときの比較",
+        "pointTitle": "NETWORK / IP ADDRESS POINT 3",
+        "pointHead": "IPとSubnet Maskを両方確認しよう",
+        "pointText": "Node Bだけ別の町内にいる状態で、全機器のMaskを変更するとどうなるかな？ IPアドレスはそのままで比較してみよう。",
+        "bottomNote": "Unicastの模式実験。現場では指定されたネットワーク設定に合わせよう。",
+        "simMode": "subnet"
     },
     {
-      title: "4. IP重複とは",
-      imageTitle: "同じIPが2台あると、通信が乱れる",
-      pointTitle: "NETWORK / IP ADDRESS POINT 4",
-      pointHead: "IPアドレスの重複は現場トラブルの原因になる",
-      pointText:
-        "Node A と Node B に同じIPを入れると、卓から見た相手が曖昧になります。" +
-        "通信できたり、できなかったりする不安定な状態になります。",
-      bottomNote:
-        "確認順：ケーブル → リンクランプ → IP → 重複 → Art-Net/sACN設定。",
-      simMode: "duplicate"
+        "title": "4. 同じ住所が2つある！",
+        "imageTitle": "同じ町内に同じ番地",
+        "pointTitle": "NETWORK / IP ADDRESS POINT 4",
+        "pointHead": "同じIPアドレスは使わない",
+        "pointText": "Node AとNode Bの住所が同じだと、送り先が混乱して通信が不安定になることがあります。",
+        "bottomNote": "重複した機器に別々のIPを割り当てよう。",
+        "simMode": "duplicate"
     },
     {
-      title: "5. IPv4 と IPv6",
-      imageTitle: "IPの世代と機器の対応を比べる",
-      pointTitle: "NETWORK / IP VERSION",
-      pointHead: "同じLANでも、対応するIPの世代を確認しよう",
-      pointText: "IPv4は32bit、IPv6は128bitのアドレスを使います。両方に対応する機器もありますが、IPv6だけの機器とIPv4だけの機器は、そのままではIP通信できません。",
-      bottomNote: "照明卓・Node・制御プロトコルの対応を仕様書で確認しよう。IPv6だから照明が速くなるわけではありません。",
-      simMode: "version"
+        "title": "5. IPv4 と IPv6",
+        "imageTitle": "2つの住所方式",
+        "pointTitle": "NETWORK / IP ADDRESS POINT 5",
+        "pointHead": "照明機器の対応を確認しよう",
+        "pointText": "IPv4は32bit、IPv6は128bit。両方に対応する機器もあります。卓とNodeで共通のIP方式を使えるか確認しよう。",
+        "bottomNote": "IP方式だけの比較です。照明プロトコルとIP設定も確認しよう。",
+        "simMode": "version"
     }
-  ],
+],
 
   getHTML() {
     return `
@@ -383,6 +371,8 @@ window.Module_NetIpAddress = {
 
   bindInteractive(host) {
     host.querySelectorAll("[data-ip-version]").forEach(select => {
+      if (select.dataset.networkVersionBound) return;
+      select.dataset.networkVersionBound = "true";
       select.addEventListener("change", () => {
         this.versionState[select.dataset.ipVersion] = select.value;
         this.updateVersionResult(host);
@@ -427,6 +417,10 @@ window.Module_NetIpAddress = {
 
   renderSlide(host, index) {
     const slide = this.slides[index];
+    // Each challenge starts in the state shown in its illustration.
+    const preset = {address:"normal",same:"differentNetwork",subnet:"differentNetwork",duplicate:"duplicate"}[slide.simMode];
+    if (preset) this.applyPreset(preset);
+    if (slide.simMode === "version") this.versionState = {console:"v4",node:"v4"};
 
     host.querySelector('[data-role="slide-title"]').textContent =
       slide.title;
@@ -466,6 +460,7 @@ window.Module_NetIpAddress = {
     this.updateResult(host, status);
     this.updateLines(host, status);
     this.updateTargetButtons(host);
+    this.updateFixtureStatus(host, status);
   },
 
   updateIpText(host) {
@@ -492,10 +487,11 @@ window.Module_NetIpAddress = {
       return;
     }
 
+    const mode = this.slides[Number(host.querySelector(".slide-btn.active")?.dataset.slide || 0)]?.simMode;
     teacher.dataset.status = status.kind;
     teacher.innerHTML = `
       <strong class="ip-teacher-status ${status.kind}">${status.title}</strong>
-      <span>${status.message}</span>
+      <span>${mode === "subnet" && status.kind === "ok" ? "Maskだけ変えて、通信範囲が変わったね。現場では指定のIP・Maskに合わせよう。" : status.message}</span>
     `;
   },
 
@@ -654,7 +650,7 @@ window.Module_NetIpAddress = {
       },
       same: {
         title: "CHALLENGE 2",
-        action: "Node B を 192.168.1.22 にしてみる",
+        action: "Node B の3番目の数字を変えてみる",
         goal: "別ネットワークになると NG になることを確認する",
         hint: "プリセット：別ネットワーク"
       },
@@ -662,12 +658,12 @@ window.Module_NetIpAddress = {
         title: "CHALLENGE 3",
         action: "Mask を 255.255.255.0 から 255.255.0.0 に変える",
         goal: "見える範囲が広がることを確認する",
-        hint: "プリセット：Mask /16"
+        hint: "IPはそのまま、Maskだけ変更"
       },
       duplicate: {
         title: "CHALLENGE 4",
-        action: "Node A と Node B を同じIPにしてみる",
-        goal: "ERROR：IP重複になることを確認する",
+        action: "Node B の最後の数字を22に戻してみる",
+        goal: "IP重複を解消できることを確認する",
         hint: "プリセット：IP重複"
       }
     };
@@ -731,7 +727,7 @@ window.Module_NetIpAddress = {
           <button data-preset="differentNetwork">別ネットワーク</button>
           <button data-preset="duplicate">IP重複</button>
           <button data-preset="mask16">Mask /16</button>
-          <button data-preset="reset">初期化</button>
+          <button data-preset="${mode === "subnet" ? "mask24" : "reset"}">${mode === "subnet" ? "Mask /24" : "初期化"}</button>
         </div>
       </div>
     `;
@@ -753,7 +749,7 @@ window.Module_NetIpAddress = {
       },
       subnet: {
         title: "CHALLENGE 3",
-        action: "Mask を 255.255.0.0 に変えてみる",
+        action: "Mask /16 と /24 を切り替えてみる",
         goal: "見える範囲が広がることを確認する",
         hint: "プリセット：Mask /16"
       },
@@ -824,13 +820,13 @@ window.Module_NetIpAddress = {
         <div class="interactive-node node-a" data-role="node-a-box">
           <b>NODE A</b>
           <span data-role="nodeAIpText">${this.ipToString(this.state.nodeAIp)}</span>
-          <button data-target="nodeA">Aを判定</button>
+          <button data-target="nodeA">Aを判定</button>${mode === "subnet" ? '<span data-fixture="a" aria-live="polite">灯具 A</span>' : ""}
         </div>
 
         <div class="interactive-node node-b" data-role="node-b-box">
           <b>NODE B</b>
           <span data-role="nodeBIpText">${this.ipToString(this.state.nodeBIp)}</span>
-          <button data-target="nodeB">Bを判定</button>
+          <button data-target="nodeB">Bを判定</button>${mode === "subnet" ? '<span data-fixture="b" aria-live="polite">灯具 B</span>' : ""}
         </div>
 
         <div class="interactive-line line-console"></div>
@@ -842,6 +838,16 @@ window.Module_NetIpAddress = {
         <div class="packet-dot packet-to-b" data-role="packet-b">B</div>
       </div>
     `;
+  },
+
+  updateFixtureStatus(host,status) {
+    for (const [key,cls] of [["a",status.nodeAClass],["b",status.nodeBClass]]) {
+      const el=host.querySelector(`[data-fixture="${key}"]`);
+      if(el) {
+        el.textContent = cls === "ok" ? "● 点灯（模式）" : cls === "error" ? "？ 不安定" : "○ 不点灯（模式）";
+        el.dataset.status=cls;
+      }
+    }
   },
 
   getResultHTML() {
@@ -921,13 +927,6 @@ window.Module_NetIpAddress = {
         mask: [255, 255, 255, 0],
         activeTarget: "nodeB"
       },
-      mask16: {
-        consoleIp: [192, 168, 0, 10],
-        nodeAIp: [192, 168, 1, 21],
-        nodeBIp: [192, 168, 2, 22],
-        mask: [255, 255, 0, 0],
-        activeTarget: "nodeA"
-      },
       reset: {
         consoleIp: [192, 168, 0, 10],
         nodeAIp: [192, 168, 0, 21],
@@ -937,7 +936,12 @@ window.Module_NetIpAddress = {
       }
     };
 
-    Object.assign(this.state, presets[name]);
+    // Mask comparison changes ONLY the shared mask, never a device address.
+    if (name === "mask16" || name === "mask24") {
+      this.state.mask = name === "mask16" ? [255,255,0,0] : [255,255,255,0];
+      return;
+    }
+    if (presets[name]) Object.assign(this.state, presets[name]);
   },
 
   sameIp(a, b) {
