@@ -69,6 +69,15 @@ window.Module_NetIpAddress = {
       bottomNote:
         "確認順：ケーブル → リンクランプ → IP → 重複 → Art-Net/sACN設定。",
       simMode: "duplicate"
+    },
+    {
+      title: "5. IPv4 と IPv6",
+      imageTitle: "IPの世代と機器の対応を比べる",
+      pointTitle: "NETWORK / IP VERSION",
+      pointHead: "同じLANでも、対応するIPの世代を確認しよう",
+      pointText: "IPv4は32bit、IPv6は128bitのアドレスを使います。両方に対応する機器もありますが、IPv6だけの機器とIPv4だけの機器は、そのままではIP通信できません。",
+      bottomNote: "照明卓・Node・制御プロトコルの対応を仕様書で確認しよう。IPv6だから照明が速くなるわけではありません。",
+      simMode: "version"
     }
   ],
 
@@ -177,6 +186,7 @@ window.Module_NetIpAddress = {
   },
 
   getComicHTML(mode) {
+    if (mode === "version") return this.getVersionVisualHTML();
     const imageMap = {
       address: "assets/net/net_ip_01_address.webp",
       same: "assets/net/net_ip_02_same_network.webp",
@@ -372,6 +382,12 @@ window.Module_NetIpAddress = {
   },
 
   bindInteractive(host) {
+    host.querySelectorAll("[data-ip-version]").forEach(select => {
+      select.addEventListener("change", () => {
+        this.versionState[select.dataset.ipVersion] = select.value;
+        this.updateVersionResult(host);
+      });
+    });
     const inputs = host.querySelectorAll("[data-ip-field]");
     const presetButtons = host.querySelectorAll("[data-preset]");
     const targetButtons = host.querySelectorAll("[data-target]");
@@ -443,6 +459,7 @@ window.Module_NetIpAddress = {
   },
 
   updateInteractive(host) {
+    if (host.querySelector("[data-version-result]")) { this.updateVersionResult(host); return; }
     const status = this.getNetworkStatus();
 
     this.updateIpText(host);
@@ -539,7 +556,41 @@ window.Module_NetIpAddress = {
     });
   },
 
+
+  versionState: {console:"v4",node:"dual"},
+
+  getVersionVisualHTML() {
+    return `<div class="ip-version-visual">
+      <section><h3>IPv4 <span>32bit</span></h3><div class="ip-version-groups">${[192,168,0,10].map(x=>`<b>${x}</b>`).join("")}</div><p>8bit × 4組・10進数</p></section>
+      <section><h3>IPv6 <span>128bit</span></h3><div class="ip-version-groups v6">${["2001","0db8","0000","0000","0000","0000","0000","0010"].map(x=>`<b>${x}</b>`).join("")}</div><p>16bit × 8組・16進数</p><p>省略表記：2001:db8::10（説明用アドレス）</p></section>
+    </div>`;
+  },
+
+  getVersionControlsHTML() {
+    const selector = (key,label) => `<label>${label}<select data-ip-version="${key}">${[["v4","IPv4のみ"],["v6","IPv6のみ"],["dual","両方に対応"]].map(([v,t])=>`<option value="${v}" ${this.versionState[key]===v?"selected":""}>${t}</option>`).join("")}</select></label>`;
+    return `<div class="ip-version-lab"><h3>CHALLENGE 5｜機器の対応を変えてみよう</h3><div class="ip-version-devices">${selector("console","照明卓")}<span aria-hidden="true">↔</span>${selector("node","Node")}</div><div class="ip-version-path" data-version-path></div><div class="ip-version-result" data-version-result role="status"></div><p>同じLANに接続し、変換機器なしとした模式モデル。IPの対応だけを比較します。</p></div>`;
+  },
+
+  getVersionCompatibility(a,b) {
+    const supported = {v4:["IPv4"],v6:["IPv6"],dual:["IPv4","IPv6"]};
+    return (supported[a]||[]).filter(v=>(supported[b]||[]).includes(v));
+  },
+
+  updateVersionResult(host) {
+    const result = host.querySelector("[data-version-result]");
+    if (!result) return;
+    const common = this.getVersionCompatibility(this.versionState.console,this.versionState.node);
+    const path = host.querySelector("[data-version-path]");
+    const ok = common.length>0;
+    result.textContent = ok ? "共通のIP方式："+common.join("・") : "共通のIP方式なし";
+    result.dataset.status = ok?"ok":"ng";
+    if(path) path.textContent = ok ? "Console ━ "+common.join(" / ")+" ━ Node" : "Console ━ × ━ Node";
+    const teacher = (host.closest(".common-lesson-page")||host).querySelector("#netipaddress-teacher-speech");
+    if(teacher) teacher.textContent = ok ? "共通のIP方式が見つかったね。次は照明プロトコルとIP設定が対応しているか確認しよう。" : "LANケーブルがつながっていても、共通のIP方式がなければ直接IP通信できないよ。";
+  },
+
   getInteractiveHTML(mode) {
+    if (mode === "version") return this.getVersionControlsHTML();
     return `
       <div class="interactive-root mode-${mode}">
         <div class="interactive-main">
@@ -557,7 +608,8 @@ window.Module_NetIpAddress = {
       address: ["IP ADDRESS CHECKER", "IPはネットワーク上の住所"],
       same: ["SAME NETWORK CHECK", "同じネットワークにいるか判定する"],
       subnet: ["SUBNET MASK CHECK", "Maskが見る範囲を決める"],
-      duplicate: ["IP DUPLICATE CHECK", "同じIPが2台ないか確認する"]
+      duplicate: ["IP DUPLICATE CHECK", "同じIPが2台ないか確認する"],
+      version: ["IPv4 / IPv6", "機器が共通のIP方式に対応しているか"]
     };
 
     return titles[mode] || titles.address;
