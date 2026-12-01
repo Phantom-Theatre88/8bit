@@ -1,7 +1,7 @@
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import * as THREE from './experiments/moving-head-3d/vendor/three.module.js';
+import {OrbitControls} from './experiments/moving-head-3d/vendor/addons/controls/OrbitControls.js';
+import {GLTFLoader} from './experiments/moving-head-3d/vendor/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from './experiments/moving-head-3d/vendor/addons/environments/RoomEnvironment.js';
 export async function mountMovingHead(stage,m,ratio){
 const scene=new THREE.Scene();scene.background=new THREE.Color('#151c26');
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.4;
