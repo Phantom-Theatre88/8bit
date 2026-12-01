@@ -309,23 +309,43 @@
   line-height: 1.5;
 }
 
-.common-page-main.network-main {
-  padding: 0;
-}
-.common-page-main.network-main .network-lesson-root {
-  padding: 8px;
-  grid-template-rows: minmax(0, 1fr);
-}
-.common-page-main.network-main .network-lesson-header { display: none; }
-.common-page-main.network-main .network-lesson-left {
-  grid-template-rows: minmax(0, 1fr);
-  gap: 0;
-}
-.common-page-main.network-main .network-lesson-visual {
-  height: 100%;
-}
-.common-page-main.network-main .network-lesson-sim .canvas-wrapper {
-  min-height: 0 !important;
+/* Network lesson geometry: one source, shared sizing tokens. */
+.common-page-main.network-main{padding:0}
+.common-page-main.network-main .network-lesson-root{width:100%;height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);padding:var(--eightbit-lesson-inset);gap:var(--eightbit-lesson-gap);overflow:hidden;background:#070909;--network-accent:#ff6f00;--network-border:rgba(255,111,0,.26)}
+.network-lesson-root.broadcast{--network-accent:#ff4081;--network-border:rgba(255,64,129,.24)}
+.network-lesson-root.sacn{--network-accent:#00e676;--network-border:rgba(0,230,118,.26)}
+.network-lesson-header{display:none}
+.network-lesson-main{min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--eightbit-lesson-gap)}
+.network-lesson-left{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr)}
+.network-lesson-visual,.network-lesson-sim{min-width:0;min-height:0;border:1px solid var(--network-border,#2f555e);border-radius:12px;background:#090d0f;padding:var(--eightbit-lesson-gap);overflow:hidden}
+.network-lesson-visual{display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--eightbit-lesson-gap)}
+.network-lesson-visual-head{display:flex;align-items:center;justify-content:space-between;gap:var(--eightbit-lesson-gap);flex-wrap:wrap}
+.network-lesson-visual-title{font-size:var(--eightbit-type-panel-heading);font-weight:700;color:#fff;line-height:1.3;min-width:0}
+.network-lesson-buttons{display:flex;gap:var(--eightbit-lesson-gap);flex-shrink:0}
+.network-lesson-btn{min-width:36px;min-height:34px;border:1px solid #53626a;border-radius:7px;background:#101516;color:#d0d9df;font-size:var(--eightbit-type-support);font-weight:700;cursor:pointer;touch-action:manipulation}
+.network-lesson-btn.active{background:var(--network-accent);color:#101010;border-color:var(--network-accent)}
+.network-lesson-image-box{min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:8px;background:#101010}
+.network-lesson-image-box img{width:100%;height:100%;object-fit:contain;display:block}
+.network-lesson-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:#aebfc4;font-size:var(--eightbit-type-body)}
+.network-safe-module,.network-simulation-layout{width:100%;height:100%;min-height:0}
+.network-simulation-layout{display:flex;flex-direction:column;gap:var(--eightbit-lesson-gap)}
+.network-simulation-layout .canvas-wrapper,.explain-main .network-topology-canvas{position:relative;flex:1 1 auto;min-height:0;width:100%;height:100%;overflow:hidden;background:#050808;border:1px solid #2f555e;border-radius:12px}
+.network-simulation-layout canvas,.network-topology-canvas canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.network-topology-canvas canvas{cursor:pointer}
+.network-speed-control{display:flex;align-items:center;justify-content:center;gap:var(--eightbit-lesson-gap);width:fit-content}
+.network-speed-control>span{font-size:var(--eightbit-type-support);font-weight:700;color:#c1cbd0}
+.network-speed-switch{position:relative;width:180px;height:32px;background:#000;border-radius:16px;border:2px solid #444;display:flex;justify-content:space-between;align-items:center;padding:0 10px;cursor:pointer;touch-action:manipulation}
+.network-speed-knob{position:absolute;top:2px;left:2px;width:54px;height:24px;background:var(--network-speed-accent,#ff6f00);border-radius:12px;z-index:1;transition:transform .2s}
+.broadcast-control-panel{--network-speed-accent:#d32f2f}
+.sacn-control-panel{--network-speed-accent:#00e676}
+.network-speed-switch>span{font-size:var(--eightbit-type-support);font-weight:700;color:#aaa;width:50px;text-align:center;z-index:2}
+.network-speed-switch>span:is(.artnet-switch-text-active,.broadcast-switch-text-active,.sacn-switch-text-active){color:#fff}
+@media(orientation:portrait),(max-width:959px){
+  .common-page-main.network-main .network-lesson-root{height:auto;overflow:visible}
+  .common-page-main.network-main .network-lesson-main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+  .network-lesson-image-box{min-height:280px;aspect-ratio:4/3}
+  .network-lesson-sim{min-height:360px}
+  .common-page-main.explain-main .module-page-root{min-height:360px}
 }
 
 .common-page-titlebar .network-title-tools {
@@ -357,7 +377,7 @@
   border-radius: 7px;
   background: linear-gradient(180deg, rgba(255,122,0,.18), rgba(0,0,0,.18));
   color: #ffad55;
-  font-size: 11px;
+  font-size: var(--eightbit-type-support);
   font-weight: 900;
   cursor: pointer;
 }
@@ -390,7 +410,7 @@ body.network-sim-overlay-open { overflow: hidden; }
 }
 .network-sim-overlay-title {
   margin-right: auto;
-  font-size: 18px;
+  font-size: var(--eightbit-type-panel-heading);
   font-weight: 900;
   letter-spacing: .03em;
 }
@@ -428,13 +448,13 @@ body.network-sim-overlay-open { overflow: hidden; }
 }
 .network-panel-kicker {
   color: #ff9b36;
-  font-size: 10.5px;
+  font-size: var(--eightbit-type-support);
   font-weight: 900;
   letter-spacing: .05em;
 }
 .network-panel-title {
   color: #f2f5f7;
-  font-size: 13px;
+  font-size: var(--eightbit-type-panel-heading);
   font-weight: 900;
 }
 .network-panel-body {
@@ -443,7 +463,7 @@ body.network-sim-overlay-open { overflow: hidden; }
 .network-panel-map {
   margin-top: 2px;
   color: #aeb7bf;
-  font-size: 11px;
+  font-size: var(--eightbit-type-support);
 }
 .network-panel-map code {
   color: #f2f5f7;
@@ -588,12 +608,7 @@ body.network-sim-overlay-open { overflow: hidden; }
   .common-page-main.simdmx-main .fader-track-container { height: 68px !important; }
 }
 
-@media (max-width: 1050px) {
-  .common-page-main.network-main .network-lesson-main {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: minmax(0, 1fr);
-  }
-}
+
 
 /* Opt-in common two-card footer: explanation and teacher, not a new page-specific skin. */
 
