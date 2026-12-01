@@ -35,49 +35,6 @@
 
   const VALUE_LABELS = ["0%", "25%", "50%", "75%", "FF", "50%", "75%", "25%", "0%", "FF"];
 
-  function injectStyle() {
-    if (document.getElementById("network-visual-safe-shim-style")) return;
-
-    const style = document.createElement("style");
-    style.id = "network-visual-safe-shim-style";
-    style.textContent = `
-      .network-safe-module {
-        width: 100%;
-        height: 100%;
-      }
-
-      .network-safe-module .canvas-wrapper {
-        border-color: rgba(0,229,255,.28) !important;
-        border-radius: 16px !important;
-        background: #050808 !important;
-        box-shadow:
-          inset 0 0 30px rgba(0,0,0,.92),
-          0 0 22px rgba(0,229,255,.10) !important;
-      }
-
-      .network-safe-artnet .canvas-wrapper {
-        border-color: rgba(255,138,0,.42) !important;
-      }
-
-      .network-safe-broadcast .canvas-wrapper {
-        border-color: rgba(255,64,129,.42) !important;
-      }
-
-      .network-safe-sacn .canvas-wrapper {
-        border-color: rgba(0,230,118,.42) !important;
-      }
-
-      .artnet-control-panel,
-      .broadcast-control-panel,
-      .sacn-control-panel {
-        background: #0b1011 !important;
-        border: 1px solid rgba(0,229,255,.22) !important;
-        box-shadow: 0 0 16px rgba(0,229,255,.08) !important;
-      }
-    `;
-    document.head.appendChild(style);
-  }
-
   function normalizeDisplayText(text, key) {
     const s = String(text);
 
@@ -233,7 +190,6 @@
 
   window.NetworkVisualSafeShim = {
     install(modules) {
-      injectStyle();
 
       // Top.html uses netartnet / netbroadcast / netsacn.
       wrapModule(modules.netartnet, "netartnet");
