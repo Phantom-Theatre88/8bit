@@ -28,10 +28,7 @@ const Module_MovingHead = {
         return `
             <div class="movinghead-root">
                 <div class="mh-topbar">
-                    <div>
-                        <div class="mh-title">Moving Head Calibration Test v1.2</div>
-                        <div class="mh-subtitle">Calibration / Error / 16bit精度比較 / PAN540°回転</div>
-                    </div>
+                    <div class="mh-toolbar-heading">Moving Head｜操作・精度比較</div>
                     <div class="mh-top-controls">
                         <button class="mh-btn power" id="mh-power-btn">POWER OFF</button>
                         <button class="mh-btn error" id="mh-error-btn">CAL ERROR OFF</button>
@@ -44,8 +41,7 @@ const Module_MovingHead = {
                 </div>
 
                 <div class="mh-layout">
-                    <div class="mh-panel mh-control-panel">
-                        <div class="mh-panel-title">1. DMX FADER + CAL INDICATOR</div>
+                    <div class="mh-panel mh-control-panel" role="region" aria-label="DMX Fader / Calibration Indicator">
                         <div class="mh-fader-bank mh-normal-faders">
                             ${this.createFaderHTML('pan', 'PAN', '#00e5ff')}
                             ${this.createFaderHTML('tilt', 'TILT', '#ffca28')}
@@ -60,13 +56,11 @@ const Module_MovingHead = {
                         </div>
                     </div>
 
-                    <div class="mh-panel mh-canvas-panel">
-                        <div class="mh-panel-title">2. NORMAL / ERROR / 精度比較 VIEW</div>
+                    <div class="mh-panel mh-canvas-panel" role="region" aria-label="Normal / Error / 精度比較">
                         <div id="mh-3d-stage" style="display:block;position:relative;flex:1;min-height:0;width:100%;overflow:hidden;background:#151c26"><div id="mh-3d-loading" role="status" aria-live="polite" style="position:absolute;inset:0;z-index:3;display:grid;place-content:center;text-align:center;padding:20px;background:#151c26;color:#e5edf4;font-size:17px;overflow-wrap:anywhere">3Dモデル読み込み中…</div><div id="mh-3d-viewbar" style="position:absolute;z-index:1;top:6px;left:6px;right:6px;display:none;gap:4px;flex-wrap:wrap"><button class="mh-btn" data-mh-view="catalog">斜め</button><button class="mh-btn" data-mh-view="front">正面</button><button class="mh-btn" data-mh-view="side">側面</button><button class="mh-btn" data-mh-view="rear">背面</button><button class="mh-btn" data-mh-view="top">上</button></div><div id="mh-3d-overlay" style="position:absolute;z-index:1;bottom:6px;left:8px;right:8px;pointer-events:none;color:white;font-size:16px"></div></div><div id="mh-3d-status" role="status">3Dモデル読み込み中…</div>
                     </div>
 
-                    <div class="mh-panel mh-info-panel">
-                        <div class="mh-panel-title">3. CALIBRATION STATE</div>
+                    <div class="mh-panel mh-info-panel" role="region" aria-label="Calibration State">
                         <div class="mh-status-box">
                             <div class="mh-status-line"><b>POWER</b><span class="mh-status-value" id="mh-power-state">OFF</span></div>
                             <div class="mh-status-line"><b>STATUS</b><span class="mh-status-value" id="mh-status-state">POWER OFF</span></div>
