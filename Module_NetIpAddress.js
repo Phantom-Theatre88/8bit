@@ -52,10 +52,10 @@ window.Module_NetIpAddress = {
       pointTitle: "NETWORK / IP ADDRESS POINT 3",
       pointHead: "サブネットマスクは、見る範囲を決める設定",
       pointText:
-        "255の場所をネットワーク側として見る、という入口で考えます。" +
+        "MaskはIPのどのビットまでをネットワーク側として見るかを決めます。" +
         "255.255.255.0 なら、192.168.0 までを同じグループとして見ます。",
       bottomNote:
-        "新人向け入口：255.255.255.0 は「前3つを見る」で覚える。",
+        "この教材は全機器が同じMask、同一LAN、ルーターなしの例です。",
       simMode: "subnet"
     },
     {
@@ -648,7 +648,7 @@ window.Module_NetIpAddress = {
   getInputPanelHTML(mode) {
     const modeHelp = {
       address: "各機器のIPを触って、住所が変わることを確認する。",
-      same: "NodeのIPを変えると、OK / NG が変わる。",
+      same: "NodeのIPを変えると、同じ範囲かどうかが変わる。",
       subnet: "Maskを変えると、見る範囲が変わる。",
       duplicate: "Node A と Node B を同じIPにすると ERROR になる。"
     };
@@ -671,7 +671,7 @@ window.Module_NetIpAddress = {
         <div class="subnet-readout role-subnet">
           <span>Subnet Mask</span>
           <b data-role="maskText">${this.ipToString(this.state.mask)}</b>
-          <em>見る範囲：<i data-role="networkText">${this.getNetworkPartText(this.state.consoleIp, this.state.mask)}</i></em>
+          <em>ネットワーク：<i data-role="networkText">${this.getNetworkPartText(this.state.consoleIp, this.state.mask)}</i></em>
         </div>
 
         <div class="preset-row">
@@ -729,6 +729,7 @@ window.Module_NetIpAddress = {
                   type="number"
                   min="0"
                   max="255"
+                  step="1"
                   value="${value}"
                   data-ip-field
                   data-group="${group}"
@@ -801,48 +802,32 @@ window.Module_NetIpAddress = {
   },
 
   getNetworkStatus() {
-    const consoleIp = this.state.consoleIp;
-    const nodeA = this.state.nodeAIp;
-    const nodeB = this.state.nodeBIp;
-    const mask = this.state.mask;
-    const target = this.state.activeTarget === "nodeA" ? nodeA : nodeB;
-
-    const duplicateAB = this.sameIp(nodeA, nodeB);
-    const duplicateConsoleA = this.sameIp(consoleIp, nodeA);
-    const duplicateConsoleB = this.sameIp(consoleIp, nodeB);
-
-    const aSameNetwork = this.sameNetwork(consoleIp, nodeA, mask);
-    const bSameNetwork = this.sameNetwork(consoleIp, nodeB, mask);
-
-    if (duplicateConsoleA || duplicateConsoleB || duplicateAB) {
-      return {
-        kind: "error",
-        title: "ERROR：IPが重複しています",
-        message: this.getDuplicateMessage(duplicateConsoleA, duplicateConsoleB, duplicateAB),
-        nodeAClass: duplicateConsoleA || duplicateAB ? "error" : aSameNetwork ? "ok" : "ng",
-        nodeBClass: duplicateConsoleB || duplicateAB ? "error" : bSameNetwork ? "ok" : "ng"
-      };
+    const {consoleIp, nodeAIp: nodeA, nodeBIp: nodeB, mask, activeTarget} = this.state;
+    const result = (kind, title, message, nodeAClass, nodeBClass) =>
+      ({kind, title, message, nodeAClass, nodeBClass});
+    const prefix = this.maskPrefix(mask);
+    if (prefix === null) return result("error", "ERROR：Maskの設定を確認",
+      "Maskは左から1が連続する形にします。例：255.255.255.0。", "ng", "ng");
+    if (prefix === 0 || prefix > 30) return result("ng", "この教材の対象外のMask",
+      "この教材は3台の機器を同一LANで使う例です。/0・/31・/32は対象外です。", "ng", "ng");
+    const ca = this.sameIp(consoleIp,nodeA), cb = this.sameIp(consoleIp,nodeB), ab = this.sameIp(nodeA,nodeB);
+    const valid = ip => this.isHostAddress(ip,mask);
+    const consoleValid = valid(consoleIp);
+    const cls = (ip, conflict) => conflict ? "error" : !consoleValid || !valid(ip) ? "error" :
+      this.sameNetwork(consoleIp,ip,mask) ? "ok" : "ng";
+    const ac = cls(nodeA,ca||cb||ab), bc = cls(nodeB,ca||cb||ab);
+    if (ca || cb || ab) return result("error","ERROR：IPが重複しています",
+      this.getDuplicateMessage(ca,cb,ab)+" 重複を解消してから再判定しよう。",ac,bc);
+    if (!consoleValid || !valid(nodeA) || !valid(nodeB)) {
+      const invalid = [[consoleIp,"Console"],[nodeA,"Node A"],[nodeB,"Node B"]].filter(([ip])=>!valid(ip)).map(([,name])=>name);
+      return result("error","ERROR：機器のIPを確認",
+        invalid.join("・")+" に通常の機器用として使えないアドレスがあります。ネットワーク番号やBroadcastアドレスなどは避けよう。",ac,bc);
     }
-
-    if (!this.sameNetwork(consoleIp, target, mask)) {
-      return {
-        kind: "ng",
-        title: "NG：別ネットワークです",
-        message:
-          `${this.state.activeTarget === "nodeA" ? "Node A" : "Node B"} は、Consoleと同じネットワークではありません。`,
-        nodeAClass: aSameNetwork ? "ok" : "ng",
-        nodeBClass: bSameNetwork ? "ok" : "ng"
-      };
-    }
-
-    return {
-      kind: "ok",
-      title: "OK：通信できる設定です",
-      message:
-        `${this.state.activeTarget === "nodeA" ? "Node A" : "Node B"} は、Consoleと同じネットワークです。`,
-      nodeAClass: aSameNetwork ? "ok" : "ng",
-      nodeBClass: bSameNetwork ? "ok" : "ng"
-    };
+    const name = activeTarget === "nodeA" ? "Node A" : "Node B";
+    const selected = activeTarget === "nodeA" ? ac : bc;
+    return selected === "ok" ?
+      result("ok","OK：同一ネットワーク",name+" はConsoleと同じ範囲です。次はリンク・Universe・送受信設定を確認しよう。",ac,bc) :
+      result("ng","NG：別ネットワーク",name+" はConsoleと別の範囲です。この教材のルーターなしの接続では直接通信できません。",ac,bc);
   },
 
   getDuplicateMessage(duplicateConsoleA, duplicateConsoleB, duplicateAB) {
@@ -907,29 +892,27 @@ window.Module_NetIpAddress = {
     return a.every((value, index) => value === b[index]);
   },
 
+  maskPrefix(mask) {
+    if (!Array.isArray(mask) || mask.length !== 4 || mask.some(n=>!Number.isInteger(n)||n<0||n>255)) return null;
+    const bits = mask.map(n=>n.toString(2).padStart(8,"0")).join("");
+    return /^1*0*$/.test(bits) ? bits.indexOf("0") === -1 ? 32 : bits.indexOf("0") : null;
+  },
+
   sameNetwork(a, b, mask) {
-    return a.every((value, index) => {
-      if (mask[index] === 255) {
-        return value === b[index];
-      }
-
-      if (mask[index] === 0) {
-        return true;
-      }
-
-      return Math.floor(value / (256 - mask[index])) ===
-        Math.floor(b[index] / (256 - mask[index]));
-    });
+    return this.maskPrefix(mask) !== null && a.every((value,index)=>
+      (value & mask[index]) === (b[index] & mask[index]));
   },
 
   getNetworkPartText(ip, mask) {
-    const parts = ip.filter((_, index) => mask[index] === 255);
+    const prefix = this.maskPrefix(mask);
+    return prefix === null ? "Mask不正" : ip.map((n,i)=>n & mask[i]).join(".") + "/" + prefix;
+  },
 
-    if (parts.length === 0) {
-      return "全体";
-    }
-
-    return parts.join(".");
+  isHostAddress(ip, mask) {
+    if (ip.length !== 4 || ip.some(n=>!Number.isInteger(n)||n<0||n>255)) return false;
+    if (ip[0] === 0 || ip[0] === 127 || ip[0] >= 224) return false;
+    const host = ip.map((n,i)=>n & (255-mask[i]));
+    return !host.every(n=>n===0) && !host.every((n,i)=>n===255-mask[i]);
   },
 
   ipToString(ip) {
@@ -937,10 +920,10 @@ window.Module_NetIpAddress = {
   },
 
   clampOctet(value) {
-    if (Number.isNaN(value)) {
+    if (!Number.isFinite(value)) {
       return 0;
     }
 
-    return Math.max(0, Math.min(255, value));
+    return Math.max(0, Math.min(255, Math.trunc(value)));
   }
 };
