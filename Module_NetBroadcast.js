@@ -206,24 +206,22 @@ const Module_NetBroadcast = {
     // --- HTMLテンプレート ---
     getHTML() {
         return `
-            <div style="display: flex; flex-direction: column; width: 100%; height: 100%; gap: 10px;">
-                <div class="broadcast-control-panel" style="display: flex; justify-content: center; align-items: center; gap: 15px; background: #161616; padding: 8px 20px; border-radius: 30px; border: 1px solid #444444; width: fit-content; margin: 0 auto; z-index: 10;">
-                    <span style="font-size: 12px; font-weight: bold; color: #aaa;">SPEED CONTROL :</span>
-                    <div id="broadcast-speedSwitch" style="position: relative; width: 180px; height: 32px; background: #000; border-radius: 16px; border: 2px solid #444; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; cursor: pointer;">
-                        <div id="broadcast-switchKnob" style="position: absolute; top: 2px; left: 2px; width: 54px; height: 24px; background: #d32f2f; border-radius: 12px; z-index: 1; transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); box-shadow: 0 2px 6px rgba(0,0,0,0.4);"></div>
-                        <span id="broadcast-btn-stop" style="font-size: 11px; font-weight: 700; color: #666; width: 50px; text-align: center; z-index: 2; transition: color 0.2s ease;">Stop</span>
-                        <span id="broadcast-btn-slow" style="font-size: 11px; font-weight: 700; color: #666; width: 50px; text-align: center; z-index: 2; transition: color 0.2s ease;">スロー</span>
-                        <span id="broadcast-btn-real" style="font-size: 11px; font-weight: 700; color: #666; width: 50px; text-align: center; z-index: 2; transition: color 0.2s ease;">実速度</span>
+            <div class="network-simulation-layout">
+                <div class="broadcast-control-panel network-speed-control">
+                    <span>表示速度</span>
+                    <div id="broadcast-speedSwitch" class="network-speed-switch">
+                        <div id="broadcast-switchKnob" class="network-speed-knob"></div>
+                        <span id="broadcast-btn-stop">Stop</span>
+                        <span id="broadcast-btn-slow">スロー</span>
+                        <span id="broadcast-btn-real">実速度</span>
                     </div>
                 </div>
 
-                <div class="canvas-wrapper" style="background: #030607; border: 3px solid #1f5f66; border-radius: 12px; position: relative; width: 100%; flex-grow: 1; box-shadow: inset 0 0 34px rgba(0,0,0,0.95), 0 0 18px rgba(0,229,255,0.10); overflow: hidden;">
-                    <canvas id="net-broadcast-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block;"></canvas>
+                <div class="canvas-wrapper">
+                    <canvas id="net-broadcast-canvas"></canvas>
                 </div>
             </div>
-            <style>
-                .broadcast-switch-text-active { color: #fff !important; }
-            </style>
+            
         `;
     },
 
