@@ -340,7 +340,7 @@ const Module_MovingHead = {
         const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
         if (this.phase === 'pan_start') {
-            this.calPosition.pan = 0.5 + (0 - 0.5) * ease;
+            this.calPosition.pan = (this.calStartPosition?.pan ?? 0.5) * (1 - ease);
             if (t >= 1) { this.cal.panStart = true; this.nextPhase('pan_end', now); }
         } else if (this.phase === 'pan_end') {
             const target = this.errorMode ? 0.84 : 1;
@@ -350,7 +350,7 @@ const Module_MovingHead = {
                 else { this.cal.panEnd = true; this.nextPhase('tilt_start', now); }
             }
         } else if (this.phase === 'tilt_start') {
-            this.calPosition.tilt = 0.5 + (0 - 0.5) * ease;
+            this.calPosition.tilt = (this.calStartPosition?.tilt ?? 0.5) * (1 - ease);
             if (t >= 1) { this.cal.tiltStart = true; this.nextPhase('tilt_end', now); }
         } else if (this.phase === 'tilt_end') {
             const target = this.errorMode ? 0.78 : 1;
