@@ -129,19 +129,6 @@
   height: 31px;
 }
 
-.common-page-main.movinghead-main .movinghead-root {
-  padding: 10px;
-  border: 0;
-  border-radius: 8px;
-  background: #0c0f12;
-  box-shadow: none;
-}
-.common-page-main.movinghead-main .mh-topbar { padding: 7px 10px; }
-.common-page-main.movinghead-main .mh-topbar > .mh-toolbar-heading { display: block; }
-.common-page-main.movinghead-main .mh-topbar { justify-content: space-between; }
-.common-page-main.movinghead-main .mh-title { font-size: 18px; }
-.common-page-main.movinghead-main .mh-btn { padding: 7px 10px; }
-
 .common-page-main.scroller-main {
   padding: 0;
 }
@@ -602,9 +589,6 @@ body.network-sim-overlay-open { overflow: hidden; }
 }
 
 @media (max-width: 1050px) {
-  .common-page-main.movinghead-main .mh-layout {
-    grid-template-columns: 240px minmax(420px, 1fr) 250px;
-  }
   .common-page-main.network-main .network-lesson-main {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: minmax(0, 1fr);
