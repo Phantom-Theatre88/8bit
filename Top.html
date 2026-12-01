@@ -990,7 +990,7 @@
             .mh-panel-title { font-size:12px; font-weight:900; color:#fff; letter-spacing:.9px; margin-bottom:10px; }
             .mh-control-panel,.mh-info-panel { display:flex; flex-direction:column; gap:8px; overflow:hidden; }
             .mh-canvas-panel { display:flex; flex-direction:column; }
-            #movinghead-canvas { width:100%; height:100%; display:block; background:#061013; border:2px solid #1d4f5c; border-radius:10px; pointer-events:none; }
+            #movinghead-canvas { width:100%; height:100%; display:none!important; background:#061013; border:2px solid #1d4f5c; border-radius:10px; pointer-events:none; }
             .mh-fader-bank { display:flex; gap:8px; justify-content:center; flex-shrink:0; }
             .mh-resolution-faders { display:none; grid-template-columns:1fr 1fr; gap:10px; }
             .mh-resolution-mode .mh-normal-faders { display:none; }
@@ -5075,7 +5075,7 @@
     <script src="Network_Visual_SAFE_ShIM_v0_1.js?v=network-layout-v0-3-1"></script>
     <script src="Module_NetExplain.js"></script>
     <script type="importmap">{"imports":{"three":"./experiments/moving-head-3d/vendor/three.module.js","three/addons/":"./experiments/moving-head-3d/vendor/addons/"}}</script>
-    <script src="Module_MovingHead.js?v=20261201-load4"></script>
+    <script src="Module_MovingHead.js?v=20261201-ui5"></script>
     <script src="teacher-controller.js?v=20261130"></script>
     <script src="Module_Scroller.js?v=20261201-teacher"></script>
 
@@ -5111,7 +5111,7 @@ html, body { box-sizing: border-box; }
 @media(min-width:900px){#panel-sim16bit .s16-title{min-height:56px;}}
 .bit-lesson-switch a:focus-visible { outline:2px solid white; outline-offset:-3px; }
 </style>
-<link rel="stylesheet" href="next-ui-signal-shared.css?v=footerless-20261201">
+<link rel="stylesheet" href="next-ui-signal-shared.css?v=20261201-ui5">
 <script src="teacher-presentation.js?v=20261201" defer></script>
 </head>
 <body class="eightbit-unified-width eightbit-console">
