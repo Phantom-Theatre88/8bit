@@ -38,9 +38,7 @@ m.axis='pan'; m.panFineValue=0; m.tiltFineValue=0;
 m.getHTML=function(){return old.html.call(this)
 .replace('Moving Head Calibration Test v1.2','Moving Head')
 .replace('Calibration / Error / 16bit精度比較 / PAN540°回転','PAN 540° / TILT 270° / キャリブレーション')
-.replace('<div class="mh-resolution-faders">','<div id="mh-axis-selector"><button class="mh-btn" id="mh-axis-pan">PAN</button><button class="mh-btn" id="mh-axis-tilt">TILT</button></div><div class="mh-resolution-faders">')
-
-.replace('下段のエラー側が指令位置からズレる。','実位置が指令位置からズレる。半透明の目標姿勢と比較する。');};
+.replace('<div class="mh-resolution-faders">','<div id="mh-axis-selector"><button class="mh-btn" id="mh-axis-pan">PAN</button><button class="mh-btn" id="mh-axis-tilt">TILT</button></div><div class="mh-resolution-faders">');};
 m.bindEvents=function(){old.bind.call(this);for(const a of ['pan','tilt']){const b=document.getElementById('mh-axis-'+a);if(b)b.onclick=()=>{this.axis=a;this.updateSystem();};}};
 m.setMode=function(mode){if(calibrating()||this.resolutionMode)return;this.mode=mode;this.updateSystem();};
 m.toggleResolution=function(){if(calibrating())return;this.resolutionMode=!this.resolutionMode;if(this.resolutionMode){this.powerOn=false;this.errorMode=false;this.mode='16bit';this.phase='resolution';this.status='16bit 精度比較中';this.resetCalibrationMarks();}else{this.phase='off';this.status='POWER OFF';}this.updateSystem();};
