@@ -55,22 +55,6 @@
 #panel-scroller .scr-power{font-size:14px;min-height:36px;height:auto;padding:4px;white-space:normal}
 #panel-scroller .scr-step{min-height:32px;font-size:16px}
 #panel-scroller .scr-knob:after{height:2px}
-#panel-movinghead .movinghead-root{min-height:540px;overflow:auto;padding:8px;gap:8px}
-#panel-movinghead .mh-layout{grid-template-columns:minmax(230px,25%) minmax(300px,1fr) minmax(220px,25%);overflow:visible;gap:8px}
-#panel-movinghead .mh-info-panel{display:flex!important;overflow:auto}
-#panel-movinghead .mh-control-panel{overflow:auto}
-#panel-movinghead .mh-panel{padding:8px;min-width:0}
-#panel-movinghead .mh-panel-title{font-size:18px!important;line-height:1.2;letter-spacing:0}
-#panel-movinghead :is(.mh-subtitle,.mh-fader-head,.mh-readout span,.mh-status-line,.mh-note,.mh-led,.mh-res-scale,.mh-cal-mark,.mh-cal-error-stop){font-size:14px!important;line-height:1.35}
-#panel-movinghead .mh-note{font-size:16px!important;overflow-wrap:anywhere}
-#panel-movinghead .mh-readout strong{font-size:18px!important;overflow-wrap:anywhere}
-#panel-movinghead :is(.mh-btn,.mh-mode-btn){font-size:14px!important;min-height:36px}
-#panel-movinghead .mh-topbar{flex-wrap:wrap}
-#panel-movinghead .mh-status-line{flex-wrap:wrap;gap:3px}
-#panel-movinghead .mh-fader-head{flex-wrap:wrap;gap:2px}
-#panel-movinghead .mh-fader-wrap{grid-template-columns:30px 42px 32px;gap:3px}
-#panel-movinghead .mh-res-fader-wrap{grid-template-columns:27px 42px 28px;gap:3px}
-#panel-movinghead .mh-step-btn{min-height:30px;font-size:14px!important}
 /* Standalone communication-speed page */
 body.dmx-speed-next-ui .dmx-live-shell .panel{background:#131a21;border:1px solid #52616e;border-radius:8px;box-shadow:none}
 body.dmx-speed-next-ui .dmx-live-intro h1{font-size:clamp(22px,2.05vw,27px)}
@@ -82,9 +66,9 @@ body.dmx-speed-next-ui .dmx-live-controls .btn{font-size:16px;min-height:36px}
 body.dmx-speed-next-ui .dmx-live-main{min-height:380px;overflow:auto}
 body.dmx-speed-next-ui .dmx-live-track{min-height:160px}
 @media(max-width:1050px){
- #panel-movinghead .mh-layout{grid-template-columns:minmax(220px,26%) minmax(300px,1fr)}
- #panel-movinghead .mh-info-panel{grid-column:1/-1}
- #panel-movinghead .mh-canvas-panel{min-height:340px}
+
+
+
  #panel-ledcolormix .ledmix-stage{overflow:auto!important}
  #panel-scroller .scr-root{grid-template-columns:165px minmax(0,1fr)}
 }
@@ -102,9 +86,9 @@ body.dmx-speed-next-ui .dmx-live-track{min-height:160px}
  #panel-scroller .scr-main{min-height:360px}
  #panel-scroller .scr-bottom{grid-template-columns:minmax(0,1fr)}
  #panel-scroller .scr-sense-note{border-left:0;padding-left:0}
- #panel-movinghead .mh-layout{grid-template-columns:minmax(0,1fr)}
- #panel-movinghead .mh-info-panel{grid-column:1}
- #panel-movinghead .movinghead-root{height:auto}
+
+
+
  body.dmx-speed-next-ui .dmx-live-recognizer{max-width:95%;white-space:normal;text-align:center}
 }
 
@@ -166,31 +150,84 @@ body.dmx-speed-next-ui .dmx-live-track{min-height:160px}
  #panel-simdmx .sd-bulb{min-height:210px}
 }
 
-/* Moving Head: compact readouts preserve fader travel and common page dimensions. */
-#panel-movinghead .mh-control-panel{gap:6px}
-#panel-movinghead .mh-control-panel .mh-panel-title{margin-bottom:0}
-#panel-movinghead :is(.mh-normal-faders,.mh-resolution-faders){flex:1 1 auto;min-height:0}
-#panel-movinghead .mh-fader-block{display:flex;flex-direction:column;min-height:0;padding:6px 4px}
-#panel-movinghead .mh-fader-head{flex-wrap:nowrap;white-space:nowrap;margin-bottom:5px}
-#panel-movinghead :is(.mh-fader-wrap,.mh-res-fader-wrap){flex:1;min-height:0;align-items:stretch}
-#panel-movinghead :is(.mh-fader-track-wrap,.mh-res-track,.mh-res-scale,.mh-cal-indicator){height:auto;min-height:145px;align-self:stretch}
-#panel-movinghead .mh-step-stack{height:auto;min-height:145px}
-#panel-movinghead .mh-compact-readouts{display:flex;flex-direction:column;gap:3px;flex-shrink:0}
-#panel-movinghead .mh-readout-row{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:4px;padding:5px 4px;background:#050505;border:1px solid #333;border-radius:5px;font-size:14px;line-height:1.2}
-#panel-movinghead .mh-readout-row strong{font-family:"Roboto Mono",monospace;font-size:14px;color:#00e5ff;text-align:right;white-space:nowrap}
-#panel-movinghead .mh-readout-row .mh-readout-caption{display:none}
-#panel-movinghead .mh-calibrating .mh-readout-row .mh-readout-caption{display:block;grid-column:2/4;font-size:12px;text-align:right;color:#aaa}
-#panel-movinghead #mh-axis-selector .mh-btn{min-height:30px;padding:3px 12px}
-#panel-movinghead #mh-axis-selector .mh-btn.active{color:#000;background:#00e5ff}
-#panel-movinghead #movinghead-canvas{display:none!important}
 
-/* Moving Head: reclaim panel heading height for the controls and fixture. */
-#panel-movinghead .mh-toolbar-heading{font-size:18px;font-weight:900;color:#fff;line-height:1.25;flex:0 1 auto;min-width:0}
-#panel-movinghead .mh-topbar{padding:8px 12px;gap:8px}
-#panel-movinghead .mh-top-controls{margin-left:auto}
-#panel-movinghead .mh-panel-title{display:none}
-
-/* Moving Head: the first action is visible even before calibration starts. */
+/* Moving Head mechanism only. Shared shell, typography and teacher layout remain common. */
+#panel-movinghead .movinghead-root{width:100%;height:100%;min-height:540px;display:flex;flex-direction:column;gap:var(--eightbit-lesson-gap);padding:var(--eightbit-lesson-gap);background:#0c0f12;border:0;border-radius:8px;position:relative;isolation:isolate;overflow:auto}
+#panel-movinghead .mh-topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--eightbit-lesson-gap);flex-shrink:0;background:#0d0d0d;border:2px solid #333;border-radius:8px;padding:var(--eightbit-lesson-gap) var(--eightbit-lesson-inset)}
+#panel-movinghead .mh-toolbar-heading{font-size:var(--eightbit-type-panel-heading);font-weight:900;color:#fff;line-height:1.25;min-width:0}
+#panel-movinghead .mh-top-controls{display:flex;align-items:center;gap:var(--eightbit-lesson-gap);flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+#panel-movinghead :is(.mh-btn,.mh-mode-btn){font-size:var(--eightbit-type-support);font-weight:900;cursor:pointer;min-height:36px;padding:5px 10px;border-radius:7px;touch-action:manipulation}
+#panel-movinghead .mh-btn{border:2px solid #444;background:#1f1f1f;color:#aaa}
+#panel-movinghead .mh-btn.active.error{background:#ff3d00;border-color:#ff3d00;color:#fff}
+#panel-movinghead .mh-btn.active.compare{background:#b388ff;border-color:#b388ff;color:#110026}
 #panel-movinghead #mh-power-btn{background:#0074d9;border-color:#43a9ff;color:#fff;box-shadow:0 0 10px rgba(0,116,217,.28)}
 #panel-movinghead #mh-power-btn.active{background:#c62828;border-color:#ff6868;color:#fff;box-shadow:0 0 10px rgba(255,60,60,.32)}
 #panel-movinghead #mh-power-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#panel-movinghead .mh-mode-switch{display:flex;background:#050505;border:2px solid #333;border-radius:8px;padding:4px;gap:4px}
+#panel-movinghead .mh-mode-btn{border:0;background:transparent;color:#aaa}
+#panel-movinghead .mh-mode-btn.active,#panel-movinghead #mh-axis-selector .mh-btn.active{background:#00e5ff;color:#001014}
+#panel-movinghead .mh-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(230px,25%) minmax(300px,1fr) minmax(220px,25%);gap:var(--eightbit-lesson-gap)}
+#panel-movinghead .mh-panel{border:1px solid var(--signal-border);padding:var(--eightbit-lesson-gap);min-width:0;min-height:0}
+#panel-movinghead :is(.mh-control-panel,.mh-info-panel,.mh-canvas-panel){display:flex;flex-direction:column;gap:var(--eightbit-lesson-gap)}
+#panel-movinghead :is(.mh-control-panel,.mh-info-panel){overflow:auto}
+#panel-movinghead #mh-axis-selector{display:none;gap:6px}
+#panel-movinghead #mh-axis-selector .mh-btn{min-height:30px;padding:3px 12px}
+#panel-movinghead .mh-fader-bank{display:flex;justify-content:center;gap:var(--eightbit-lesson-gap)}
+#panel-movinghead .mh-resolution-faders{display:none;grid-template-columns:1fr 1fr;gap:var(--eightbit-lesson-gap)}
+#panel-movinghead .mh-resolution-mode .mh-normal-faders{display:none}
+#panel-movinghead .mh-resolution-mode .mh-resolution-faders{display:grid}
+#panel-movinghead :is(.mh-normal-faders,.mh-resolution-faders){flex:1 1 auto;min-height:0}
+#panel-movinghead .mh-fader-block{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0;background:#111;border:1px solid #2b2b2b;border-radius:8px;padding:6px 4px}
+#panel-movinghead .mh-fader-head{display:flex;justify-content:space-between;gap:2px;font-size:14px;font-weight:900;white-space:nowrap;margin-bottom:5px}
+#panel-movinghead :is(.mh-fader-wrap,.mh-res-fader-wrap){display:grid;flex:1;min-height:0;gap:3px;align-items:stretch;justify-content:center}
+#panel-movinghead .mh-fader-wrap{grid-template-columns:30px 42px 32px}
+#panel-movinghead .mh-res-fader-wrap{grid-template-columns:27px 42px 28px}
+#panel-movinghead :is(.mh-fader-track-wrap,.mh-res-scale,.mh-cal-indicator,.mh-step-stack){min-height:145px;align-self:stretch}
+#panel-movinghead .mh-res-scale{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font:900 14px "Roboto Mono",monospace;color:#888}
+#panel-movinghead .mh-cal-indicator{position:relative;border-left:2px solid #333}
+#panel-movinghead :is(.mh-cal-mark,.mh-cal-error-stop){position:absolute;left:-2px;align-items:center;gap:3px;font-size:14px;font-weight:900;transform:translateY(-50%);white-space:nowrap;z-index:2}
+#panel-movinghead .mh-cal-mark{display:flex;color:#888}
+#panel-movinghead :is(.mh-cal-mark,.mh-cal-error-stop)::before{content:"";width:14px;height:3px;background:currentColor;display:block}
+#panel-movinghead .mh-cal-mark.end{top:8px}
+#panel-movinghead .mh-cal-mark.start{top:calc(100% - 8px)}
+#panel-movinghead .mh-cal-mark.active{color:#00e676}
+#panel-movinghead .mh-cal-mark.current{color:#ffca28}
+#panel-movinghead .mh-cal-mark.current::before{animation:mhPulse .55s ease-in-out infinite alternate}
+@keyframes mhPulse{from{opacity:.45;transform:scaleX(.7)}to{opacity:1;transform:scaleX(1.15)}}
+#panel-movinghead :is(.mh-cal-mark.error,.mh-cal-error-stop){color:#ff3d00}
+#panel-movinghead .mh-cal-error-stop{display:none;z-index:3;pointer-events:none}
+#panel-movinghead .mh-cal-error-stop.visible{display:flex}
+#panel-movinghead .mh-fader-track-wrap{width:42px;position:relative;touch-action:none;cursor:pointer}
+#panel-movinghead :is(.mh-fader-track,.mh-fader-fill){position:absolute;left:19px;width:5px;border-radius:4px}
+#panel-movinghead .mh-fader-track{top:0;height:100%;background:#050505;border:1px solid #333}
+#panel-movinghead .mh-fader-fill{bottom:0;height:50%;opacity:.85;background:var(--mh-axis-color)}
+#panel-movinghead .mh-fader-knob{position:absolute;left:1px;width:40px;height:46px;bottom:calc(50% - 23px);border:3px solid #555;display:flex;align-items:center;justify-content:center;z-index:3}
+#panel-movinghead .mh-fader-knob>div{width:100%;height:3px;background:var(--mh-axis-color)}
+#panel-movinghead [data-fader="pan"],#panel-movinghead [data-fader="rpan"]{--mh-axis-color:#00e5ff}
+#panel-movinghead [data-fader="tilt"]{--mh-axis-color:#ffca28}
+#panel-movinghead [data-fader="rpanfine"]{--mh-axis-color:#fff176}
+#panel-movinghead .mh-step-stack{display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+#panel-movinghead .mh-step-btn{width:32px;min-height:30px;border:2px solid #444;border-radius:7px;background:#222;color:#ddd;font-size:14px;font-weight:900;cursor:pointer}
+#panel-movinghead .mh-res-step .mh-step-btn{width:28px}
+#panel-movinghead .mh-compact-readouts{display:flex;flex-direction:column;gap:3px;flex-shrink:0}
+#panel-movinghead .mh-readout-row{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:4px;padding:5px 4px;background:#050505;border:1px solid #333;border-radius:5px;font-size:14px;line-height:1.2}
+#panel-movinghead .mh-readout-row strong{font:700 14px "Roboto Mono",monospace;color:#00e5ff;text-align:right;white-space:nowrap}
+#panel-movinghead .mh-readout-caption{display:none}
+#panel-movinghead .mh-calibrating .mh-readout-caption{display:block;grid-column:2/4;font-size:var(--eightbit-type-support);text-align:right;color:#aaa}
+#panel-movinghead .mh-status-box{background:#050505;border:2px solid #333;border-radius:8px;padding:var(--eightbit-lesson-gap)}
+#panel-movinghead .mh-status-line{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px;margin:6px 0;font-size:14px}
+#panel-movinghead .mh-status-value{font-family:"Roboto Mono",monospace;color:#00e676;font-weight:900;text-align:right}
+#panel-movinghead .mh-note{background:#111;border-left:5px solid #00e5ff;border-radius:8px;padding:var(--eightbit-lesson-gap);font-size:var(--eightbit-type-body);line-height:1.47;color:#bbb;overflow-wrap:anywhere}
+#panel-movinghead .mh-error-note{border-left-color:#ff3d00}
+#panel-movinghead .mh-mini-leds{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#panel-movinghead .mh-led{background:#050505;border:1px solid #333;border-radius:7px;padding:7px 8px;font-size:14px;font-weight:900;color:#888}
+#panel-movinghead .mh-led.ok{color:#00e676;border-color:#00e676}
+#panel-movinghead .mh-led.err{color:#ff3d00;border-color:#ff3d00}
+#panel-movinghead #mh-3d-stage{display:block;position:relative;flex:1;min-height:0;width:100%;overflow:hidden;background:#151c26}
+#panel-movinghead #mh-3d-loading{position:absolute;inset:0;z-index:3;display:grid;place-content:center;text-align:center;padding:var(--eightbit-lesson-inset);background:#151c26;color:var(--signal-ink);font-size:var(--eightbit-type-body);overflow-wrap:anywhere}
+#panel-movinghead #mh-3d-viewbar{position:absolute;z-index:1;top:6px;left:6px;right:6px;display:none;gap:4px;flex-wrap:wrap}
+#panel-movinghead #mh-3d-overlay{position:absolute;z-index:1;bottom:6px;left:8px;right:8px;pointer-events:none;color:white;font-size:var(--eightbit-type-support)}
+#panel-movinghead #mh-3d-status{font-size:var(--eightbit-type-support)}
+#panel-movinghead #movinghead-canvas{display:none!important}
+@media(max-width:1050px){#panel-movinghead .mh-layout{grid-template-columns:minmax(220px,26%) minmax(300px,1fr)}#panel-movinghead .mh-info-panel{grid-column:1/-1}#panel-movinghead .mh-canvas-panel{min-height:340px}}
+@media(max-width:899px){#panel-movinghead .mh-layout{grid-template-columns:minmax(0,1fr)}#panel-movinghead .mh-info-panel{grid-column:1}#panel-movinghead .movinghead-root{height:auto}}
