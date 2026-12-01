@@ -574,7 +574,6 @@ window.Module_NetIpAddress = {
     if (checkerSub) checkerSub.textContent = sub;
     if (explain) {
       explain.innerHTML = `
-        <div class="network-panel-kicker">${slide.pointTitle}</div>
         <div class="network-panel-title">${slide.pointHead}</div>
         <div class="network-panel-body">${slide.pointText}</div>
         <div class="network-panel-map">${slide.bottomNote}</div>
