@@ -274,8 +274,8 @@
   .common-page-main.network-main .network-lesson-root{height:auto;overflow:visible}
   .common-page-main.network-main .network-lesson-main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
   .network-lesson-image-box{min-height:280px;aspect-ratio:4/3}
-  .network-lesson-sim{min-height:360px}
-  .common-page-main.explain-main .module-page-root{min-height:360px}
+  .network-lesson-sim{height:360px;min-height:360px}
+  .common-page-main.explain-main .module-page-root{height:360px;min-height:360px}
 }
 
 .common-page-titlebar .network-title-tools {
@@ -373,7 +373,7 @@ body.network-sim-overlay-open { overflow: hidden; }
 }
 
 .network-main + .common-page-bottom .common-explain-list, .netipaddress-main + .common-page-bottom .common-explain-list{
-  gap: 4px;
+  gap: var(--eightbit-lesson-gap);
   
 }
 .network-panel-kicker {
@@ -548,3 +548,12 @@ body.network-sim-overlay-open { overflow: hidden; }
 
 .common-page-bottom-two .common-teacher-copy{justify-content:center}
 @media(orientation:portrait),(max-width:959px){.common-page-bottom-two .common-bottom-card{overflow:visible}}
+
+/* Network title tools reflow with the shared portrait shell. */
+@media(orientation:portrait),(max-width:959px){
+ :is(.netipaddress-page,.netartnet-page,.netbroadcast-page,.netsacn-page,.explain-page) .common-page-titlebar{flex-wrap:wrap;gap:var(--eightbit-lesson-gap)}
+ :is(.netartnet-page,.netbroadcast-page,.netsacn-page) .network-title-tools{margin-left:0;flex-wrap:wrap}
+ .netipaddress-page .net-ip-checker-title{margin-left:0;text-align:left}
+ .network-sim-overlay{grid-template-rows:auto minmax(0,1fr)}
+ .network-sim-overlay-bar{flex-wrap:wrap;gap:var(--eightbit-lesson-gap)}
+}
