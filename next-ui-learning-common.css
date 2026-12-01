@@ -225,3 +225,13 @@ body.eightbit-unified-width :is(button,input,select,textarea){font-family:inheri
 .eightbit-unified-width .common-lesson-supplement p{margin:4px 0 0;font-size:var(--eightbit-type-support);line-height:1.5;overflow-wrap:anywhere}
 .eightbit-unified-width .common-bottom-card:has(>.common-lesson-supplement){overflow-y:auto;overscroll-behavior-y:contain}
 .eightbit-unified-width .common-lesson-safety{font-size:var(--eightbit-type-support);color:#ffd18d;line-height:1.5}
+
+/* Teacher copy always starts at the top; the illustration stays on its baseline. */
+body.eightbit-unified-width :is(.teacher-copy,.teacher-intro-wrap,.sim8-teacher-copy,.common-teacher-copy,.di-teacher-copy,.dimming-unified-teacher-copy,.sd-teacher-copy,.s16-teacher > div,.teacher > div) {
+  align-self:start!important;
+  justify-content:flex-start!important;
+  align-content:start!important;
+  margin-top:0!important;
+}
+body.eightbit-unified-width :is(.teacher-copy,.teacher-intro-wrap,.sim8-teacher-copy,.common-teacher-copy,.di-teacher-copy,.dimming-unified-teacher-copy,.sd-teacher-copy,.s16-teacher > div,.teacher > div) > :is(h2,h3,strong) { margin-top:0!important; }
+body.eightbit-unified-width .teacher-keyword { color:#ffcf83; font-weight:800; }
