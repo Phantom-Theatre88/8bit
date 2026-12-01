@@ -189,3 +189,8 @@ body.dmx-speed-next-ui .dmx-live-track{min-height:160px}
 #panel-movinghead .mh-topbar{padding:8px 12px;gap:8px}
 #panel-movinghead .mh-top-controls{margin-left:auto}
 #panel-movinghead .mh-panel-title{display:none}
+
+/* Moving Head: the first action is visible even before calibration starts. */
+#panel-movinghead #mh-power-btn{background:#0074d9;border-color:#43a9ff;color:#fff;box-shadow:0 0 10px rgba(0,116,217,.28)}
+#panel-movinghead #mh-power-btn.active{background:#c62828;border-color:#ff6868;color:#fff;box-shadow:0 0 10px rgba(255,60,60,.32)}
+#panel-movinghead #mh-power-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
