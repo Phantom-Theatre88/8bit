@@ -56,11 +56,13 @@
     },
     movinghead: {
       title: 'Moving Head',
+      bottomLayout: 'two',
       sub: 'PAN / TILT、キャリブレーション、8-bitと16-bitの位置精度を比べる。',
       explain: [
-        '電源投入時にPAN / TILTの<span class="green">START / END</span>を探します。',
+        'この教材では起動時に<span class="green">START / END</span>を検出します。実機の基準出し方法は機種によります。',
         '<b>8-bit</b>は大きな段、<b>16-bit</b>はFineで細かく位置を決めます。',
-        '検出できない場合はキャリブレーションエラーになります。'
+        'PAN 540°・TILT 270°の可動範囲を確認します。端を検出できないとエラーになります。',
+        'キャリブレーション中のフェーダーは機械位置を表示し、DMX指令値は変更しません。'
       ],
       teacher: 'まずPOWERを入れ、PANとTILTが端を探して基準位置へ戻る流れを確認しよう。次に精度比較をONにし、8-bitでは止めにくい位置へ16-bitのFineで近づける違いを見ます。',
       remember: ['□ 起動時に基準位置を検出', '□ PAN / TILTに可動限界', '□ Fineで位置を追い込む'],
