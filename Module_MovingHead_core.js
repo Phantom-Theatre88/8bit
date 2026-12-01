@@ -57,7 +57,7 @@ const Module_MovingHead = {
                     </div>
 
                     <div class="mh-panel mh-canvas-panel" role="region" aria-label="Normal / Error / 精度比較">
-                        <div id="mh-3d-stage" style="display:block;position:relative;flex:1;min-height:0;width:100%;overflow:hidden;background:#151c26"><div id="mh-3d-loading" role="status" aria-live="polite" style="position:absolute;inset:0;z-index:3;display:grid;place-content:center;text-align:center;padding:20px;background:#151c26;color:#e5edf4;font-size:17px;overflow-wrap:anywhere">3Dモデル読み込み中…</div><div id="mh-3d-viewbar" style="position:absolute;z-index:1;top:6px;left:6px;right:6px;display:none;gap:4px;flex-wrap:wrap"><button class="mh-btn" data-mh-view="catalog">斜め</button><button class="mh-btn" data-mh-view="front">正面</button><button class="mh-btn" data-mh-view="side">側面</button><button class="mh-btn" data-mh-view="rear">背面</button><button class="mh-btn" data-mh-view="top">上</button></div><div id="mh-3d-overlay" style="position:absolute;z-index:1;bottom:6px;left:8px;right:8px;pointer-events:none;color:white;font-size:16px"></div></div><div id="mh-3d-status" role="status">3Dモデル読み込み中…</div>
+                        <div id="mh-3d-stage"><div id="mh-3d-loading" role="status" aria-live="polite">3Dモデル読み込み中…</div><div id="mh-3d-viewbar"><button class="mh-btn" data-mh-view="catalog">斜め</button><button class="mh-btn" data-mh-view="front">正面</button><button class="mh-btn" data-mh-view="side">側面</button><button class="mh-btn" data-mh-view="rear">背面</button><button class="mh-btn" data-mh-view="top">上</button></div><div id="mh-3d-overlay"></div></div><div id="mh-3d-status" role="status">3Dモデル読み込み中…</div>
                     </div>
 
                     <div class="mh-panel mh-info-panel" role="region" aria-label="Calibration State">
@@ -99,8 +99,8 @@ const Module_MovingHead = {
                     </div>
                     <div class="mh-fader-track-wrap" id="mh-${id}-track" data-fader="${id}">
                         <div class="mh-fader-track"></div>
-                        <div class="mh-fader-fill" id="mh-${id}-fill" style="background:${color};"></div>
-                        <div class="mh-fader-knob" id="mh-${id}-knob"><div style="background:${color};"></div></div>
+                        <div class="mh-fader-fill" id="mh-${id}-fill"></div>
+                        <div class="mh-fader-knob" id="mh-${id}-knob"><div></div></div>
                     </div>
                     <div class="mh-step-stack">
                         <button class="mh-step-btn" id="mh-${id}-up">▲</button>
@@ -120,8 +120,8 @@ const Module_MovingHead = {
                     <div class="mh-res-scale"><span>255</span><span>128</span><span>0</span></div>
                     <div class="mh-fader-track-wrap mh-res-track" id="mh-${id}-track" data-fader="${id}">
                         <div class="mh-fader-track"></div>
-                        <div class="mh-fader-fill" id="mh-${id}-fill" style="background:${color};"></div>
-                        <div class="mh-fader-knob" id="mh-${id}-knob"><div style="background:${color};"></div></div>
+                        <div class="mh-fader-fill" id="mh-${id}-fill"></div>
+                        <div class="mh-fader-knob" id="mh-${id}-knob"><div></div></div>
                     </div>
                     <div class="mh-step-stack mh-res-step">
                         <button class="mh-step-btn" id="mh-${id}-up">▲</button>
