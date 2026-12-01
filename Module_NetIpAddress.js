@@ -342,7 +342,9 @@ window.Module_NetIpAddress = {
       return;
     }
 
-    this.updateLessonChrome(host, this.slides[0]);
+    const activeButton = host.querySelector('.slide-btn.active');
+    const index = activeButton ? Number(activeButton.dataset.slide) : 0;
+    this.updateLessonChrome(host, this.slides[index] || this.slides[0]);
     this.bindSlideButtons(host);
     this.bindInteractive(host);
     this.updateInteractive(host);
@@ -352,6 +354,8 @@ window.Module_NetIpAddress = {
     const buttons = host.querySelectorAll(".slide-btn");
 
     buttons.forEach((button) => {
+      if (button.dataset.networkSlideBound) return;
+      button.dataset.networkSlideBound = "true";
       button.addEventListener("click", () => {
         const index = Number(button.dataset.slide);
 
@@ -373,6 +377,8 @@ window.Module_NetIpAddress = {
     const targetButtons = host.querySelectorAll("[data-target]");
 
     inputs.forEach((input) => {
+      if (input.dataset.networkInputBound) return;
+      input.dataset.networkInputBound = "true";
       input.addEventListener("input", () => {
         const group = input.dataset.group;
         const index = Number(input.dataset.index);
@@ -385,6 +391,8 @@ window.Module_NetIpAddress = {
     });
 
     presetButtons.forEach((button) => {
+      if (button.dataset.networkPresetBound) return;
+      button.dataset.networkPresetBound = "true";
       button.addEventListener("click", () => {
         this.applyPreset(button.dataset.preset);
         this.renderInteractiveOnly(host);
@@ -392,6 +400,8 @@ window.Module_NetIpAddress = {
     });
 
     targetButtons.forEach((button) => {
+      if (button.dataset.networkTargetBound) return;
+      button.dataset.networkTargetBound = "true";
       button.addEventListener("click", () => {
         this.state.activeTarget = button.dataset.target;
         this.updateInteractive(host);
