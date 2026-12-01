@@ -557,3 +557,21 @@ body.network-sim-overlay-open { overflow: hidden; }
  .network-sim-overlay{grid-template-rows:auto minmax(0,1fr)}
  .network-sim-overlay-bar{flex-wrap:wrap;gap:var(--eightbit-lesson-gap)}
 }
+
+/* IP version comparison: fifth challenge uses the approved IP lesson shell. */
+.netipaddress-main .ip-version-visual,.netipaddress-main .ip-version-lab{display:grid;align-content:center;gap:var(--eightbit-lesson-gap);width:100%;height:100%;min-height:0;padding:var(--eightbit-lesson-inset);overflow:auto;color:#e6eef3;background:#090d0f;font-size:var(--eightbit-type-body)}
+.netipaddress-main .ip-version-visual section{border:1px solid #394c54;border-radius:8px;padding:var(--eightbit-lesson-inset)}
+.netipaddress-main :is(.ip-version-visual,.ip-version-lab) h3{margin:0 0 8px;font-size:var(--eightbit-type-panel-heading)}
+.netipaddress-main .ip-version-visual h3 span{color:#8bdbea;margin-left:8px}
+.netipaddress-main .ip-version-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.netipaddress-main .ip-version-groups b{font:700 16px monospace;text-align:center;padding:8px 2px;background:#17323d;border-radius:5px}
+.netipaddress-main .ip-version-groups.v6 b{background:#30254b}
+.netipaddress-main :is(.ip-version-visual,.ip-version-lab) p{margin:8px 0 0;font-size:var(--eightbit-type-support);line-height:1.4}
+.netipaddress-main .ip-version-devices{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.netipaddress-main .ip-version-devices label{display:grid;gap:8px;font-weight:700}
+.netipaddress-main .ip-version-devices select{width:100%;min-width:0;padding:8px;background:#13222c;color:#fff;border:1px solid #456575;border-radius:6px;font-size:var(--eightbit-type-support)}
+.netipaddress-main .ip-version-path{padding:12px 4px;text-align:center;color:#b2e8f4;overflow-wrap:anywhere}
+.netipaddress-main .ip-version-result{padding:12px;border:1px solid #53626a;border-radius:8px;text-align:center;font-weight:700}
+.netipaddress-main .ip-version-result[data-status="ok"]{border-color:#00ff8a;color:#baffdc}
+.netipaddress-main .ip-version-result[data-status="ng"]{border-color:#ffd43b;color:#ffe58c}
+@media(orientation:portrait),(max-width:959px){.netipaddress-main .ip-version-lab{min-height:300px}}
