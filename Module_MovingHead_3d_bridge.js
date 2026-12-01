@@ -1,6 +1,6 @@
 /* Review integration: existing Top module owns DMX and calibration; GLB owns geometry. */
 (() => {
-const m=Module_MovingHead, old={html:m.getHTML,init:m.init,destroy:m.destroy,draw:m.drawCanvas,bind:m.bindEvents};
+const m=Module_MovingHead, old={html:m.getHTML,init:m.init,destroy:m.destroy,bind:m.bindEvents};
 const clamp=(n,max=255)=>Math.max(0,Math.min(max,Math.round(n)));
 const axisValue=(a)=>m[a+'Value'];
 const axisFine=(a)=>m[a+'FineValue'];
@@ -12,7 +12,7 @@ m.getHTML=function(){return old.html.call(this)
 .replace('Moving Head Calibration Test v1.2','Moving Head')
 .replace('Calibration / Error / 16bit精度比較 / PAN540°回転','PAN 540° / TILT 270° / キャリブレーション')
 .replace('<div class="mh-resolution-faders">','<div id="mh-axis-selector" style="display:none;gap:6px"><button class="mh-btn" id="mh-axis-pan">PAN</button><button class="mh-btn" id="mh-axis-tilt">TILT</button></div><div class="mh-resolution-faders">')
-.replace('<canvas id="movinghead-canvas"></canvas>','<canvas id="movinghead-canvas"></canvas><div id="mh-3d-stage" style="display:none;position:relative;flex:1;min-height:0;width:100%;overflow:hidden;background:#151c26"><div id="mh-3d-viewbar" style="position:absolute;z-index:1;top:6px;left:6px;right:6px;display:flex;gap:4px;flex-wrap:wrap"><button class="mh-btn" data-mh-view="catalog">斜め</button><button class="mh-btn" data-mh-view="front">正面</button><button class="mh-btn" data-mh-view="side">側面</button><button class="mh-btn" data-mh-view="rear">背面</button><button class="mh-btn" data-mh-view="top">上</button></div><div id="mh-3d-overlay" style="position:absolute;z-index:1;bottom:6px;left:8px;right:8px;pointer-events:none;color:white;font-size:16px"></div></div><div id="mh-3d-status" role="status">3D読込待機</div>')
+.replace('<canvas id="movinghead-canvas"></canvas>','<div id="mh-3d-stage" style="display:block;position:relative;flex:1;min-height:0;width:100%;overflow:hidden;background:#151c26"><div id="mh-3d-loading" role="status" aria-live="polite" style="position:absolute;inset:0;z-index:3;display:grid;place-content:center;text-align:center;padding:20px;background:#151c26;color:#e5edf4;font-size:17px;overflow-wrap:anywhere">3Dモデル読み込み中…</div><div id="mh-3d-viewbar" style="position:absolute;z-index:1;top:6px;left:6px;right:6px;display:none;gap:4px;flex-wrap:wrap"><button class="mh-btn" data-mh-view="catalog">斜め</button><button class="mh-btn" data-mh-view="front">正面</button><button class="mh-btn" data-mh-view="side">側面</button><button class="mh-btn" data-mh-view="rear">背面</button><button class="mh-btn" data-mh-view="top">上</button></div><div id="mh-3d-overlay" style="position:absolute;z-index:1;bottom:6px;left:8px;right:8px;pointer-events:none;color:white;font-size:16px"></div></div><div id="mh-3d-status" role="status">3Dモデル読み込み中…</div>')
 .replace('下段のエラー側が指令位置からズレる。','実位置が指令位置からズレる。半透明の目標姿勢と比較する。');};
 m.bindEvents=function(){old.bind.call(this);for(const a of ['pan','tilt']){const b=document.getElementById('mh-axis-'+a);if(b)b.onclick=()=>{this.axis=a;this.updateSystem();};}};
 m.setMode=function(mode){if(calibrating()||this.resolutionMode)return;this.mode=mode;this.updateSystem();};
@@ -36,9 +36,38 @@ const card=document.querySelector('#panel-movinghead .common-teacher-card');
 const phaseText={pan_start:'PANのSTARTを探しているよ。水色の矢印とフェーダーを見よう。',pan_end:'PANが反対端へ回るよ。全範囲は540°、一周半だね。',tilt_start:'今度はTILTのSTART。黄色の矢印とヘッドの回転を見よう。',tilt_end:'TILTの反対端を探すよ。全範囲は270°。',home:'両軸を中央へ戻してから、指令位置へ移るよ。'};
 const lesson=demo?{pose:'T05',text:phaseText[this.phase]+' フェーダーは機械位置の表示で、DMX値は変えていないよ。'}:this.resolutionMode?{pose:'T03',text:'Coarseは大きな段、Fineは段の間。PANとTILTを切り替えても両方の値は残るよ。'}:this.phase==='error'?{pose:'T01',text:'端を検出できなかったね。半透明の指令位置と実際の位置を比べよう。'}:this.phase==='ready'?{pose:'T10',text:'READYになったね。PANとTILTを動かしてみよう。'}:this.powerOn?{pose:'T05',text:'起動時の基準位置検出に注目しよう。検出方法は機種によって異なるよ。'}:{pose:'T12',text:'POWERを入れて、キャリブレーションから始めよう。'};
 if(typeof TeacherController!=='undefined')TeacherController.show(card,lesson);
-if(this._threeView){this._threeView.update();}else{this.updateCanvasMode();old.draw.call(this,p,t,pa,ta);}
+if(this._threeView)this._threeView.update();
 };
 let generation=0;
-m.init=function(){if(this._threeView){this._threeView.dispose();this._threeView=null;}old.init.call(this);const ticket=++generation;const stage=document.getElementById('mh-3d-stage');if(!stage)return;import('./Module_MovingHead_3d_view.mjs?v=20261201-cal3').then(async mod=>{if(ticket!==generation||!stage.isConnected)return;const v=await mod.mountMovingHead(stage,this,ratio);if(ticket!==generation||!stage.isConnected){v.dispose();return;}this._threeView=v;this.canvas.style.display='none';stage.style.display='block';v.resize();this.text('mh-3d-status','3Dモデル読込完了');this.updateSystem();}).catch(e=>{if(ticket===generation){this.text('mh-3d-status','3D読込失敗：'+(e?.message||String(e)));console.error(e);}});};
-m.destroy=function(){generation++;if(this._threeView){this._threeView.dispose();this._threeView=null;}if(this.canvas)this.canvas.style.display='';old.destroy.call(this);};
+m.resizeCanvas=function(){this._threeView?.resize();};
+m.init=function(){
+  this.destroy();
+  const ticket=++generation,stage=document.getElementById('mh-3d-stage');
+  if(!stage)return;
+  const loading=stage.querySelector('#mh-3d-loading'),bar=stage.querySelector('#mh-3d-viewbar');
+  loading.style.display='grid';loading.textContent='3Dモデル読み込み中…';bar.style.display='none';
+  stage.setAttribute('aria-busy','true');
+  this.text('mh-3d-status','3Dモデル読み込み中…');
+  this.bindEvents();this.updateSystem();this.loop(performance.now());
+  import('./Module_MovingHead_3d_view.mjs?v=20261201-cal3').then(async mod=>{
+    if(ticket!==generation||!stage.isConnected)return;
+    const v=await mod.mountMovingHead(stage,this,ratio);
+    if(ticket!==generation||!stage.isConnected){v.dispose();return;}
+    this._threeView=v;
+    v.resize();v.update();
+    loading.style.display='none';bar.style.display='flex';stage.setAttribute('aria-busy','false');
+    this.text('mh-3d-status','3Dモデル読込完了');
+  }).catch(e=>{
+    if(ticket!==generation||!stage.isConnected)return;
+    if(this._threeView){this._threeView.dispose();this._threeView=null;}
+    loading.style.display='grid';loading.textContent='3Dモデル読み込み失敗：'+(e?.message||String(e));
+    bar.style.display='none';stage.setAttribute('aria-busy','false');
+    this.text('mh-3d-status','3D読込失敗');console.error(e);
+  });
+};
+m.destroy=function(){
+  generation++;
+  if(this._threeView){this._threeView.dispose();this._threeView=null;}
+  this.dragging=null;old.destroy.call(this);
+};
 })();
