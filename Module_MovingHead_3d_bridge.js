@@ -6,7 +6,34 @@ const axisValue=(a)=>m[a+'Value'];
 const axisFine=(a)=>m[a+'FineValue'];
 const ratio=(a,bits=m.mode)=>bits==='16bit'?(axisValue(a)*256+axisFine(a))/65535:axisValue(a)/255;
 const calibrating=()=>m.powerOn&&['pan_start','pan_end','tilt_start','tilt_end','home'].includes(m.phase);
-m.actualRatio=function(a){const p=calibrating()?this.calPosition[a]:ratio(a);return this.errorMode&&this.phase==='error'?Math.max(0,p-(a==='pan'?.16:.22)):p;};
+// Command bytes and physical motor position are independent.
+m.motorPosition={pan:.5,tilt:.5};
+m.actualRatio=function(a){return this.resolutionMode?ratio(a):this.motorPosition[a];};
+m.syncMotorPosition=function(){
+  if(!this.powerOn||this.resolutionMode)return;
+  for(const a of ['pan','tilt']){
+    if(calibrating())this.motorPosition[a]=this.calPosition[a];
+    else if(this.phase==='ready'||this.phase==='error'){
+      const offset=this.phase==='error'&&this.errorMode?(a==='pan'?.16:.22):0;
+      this.motorPosition[a]=Math.max(0,Math.min(1,ratio(a)-offset));
+    }
+  }
+};
+const originalStart=m.startCalibration;
+m.startCalibration=function(){const from={...this.motorPosition};originalStart.call(this);this.calPosition={...from};this.calStartPosition=from;};
+m.togglePower=function(){
+  if(this.resolutionMode){this.resolutionMode=false;this.powerOn=false;}
+  this.powerOn=!this.powerOn;
+  if(this.powerOn)this.startCalibration();
+  else{this.phase='off';this.status='POWER OFF';this.resetCalibrationMarks();}
+  this.updateSystem();
+};
+m.toggleError=function(){
+  if(this.resolutionMode){this.resolutionMode=false;this.phase='off';this.status='POWER OFF';}
+  this.errorMode=!this.errorMode;
+  if(this.powerOn)this.startCalibration();
+  this.updateSystem();
+};
 m.axis='pan'; m.panFineValue=0; m.tiltFineValue=0;
 m.getHTML=function(){return old.html.call(this)
 .replace('Moving Head Calibration Test v1.2','Moving Head')
@@ -22,6 +49,7 @@ m.setValueFromPointer=function(e,id){const touch=e.touches?e.touches[0]:e,rect=d
 m.setByteForFader=function(id,v){if(calibrating())return;const a=id==='pan'||id==='tilt'?id:this.axis;this[a+(id==='rpanfine'?'FineValue':'Value')]=clamp(v);this.updateSystem();};
 m.stepValue=function(id,d){const a=id==='pan'||id==='tilt'?id:this.axis,k=a+(id==='rpanfine'?'FineValue':'Value');this.setByteForFader(id,this[k]+d);};
 m.updateSystem=function(){
+this.syncMotorPosition();
 const p=ratio('pan'),t=ratio('tilt'),pa=(p-.5)*540,ta=(t-.5)*270, demo=calibrating(), is16=this.mode==='16bit'&&!demo, a=this.axis;
 this.syncTopButtons();
 for(const id of ['mh-mode-8','mh-mode-16','mh-resolution-btn']){const el=document.getElementById(id);if(el)el.disabled=demo;}
@@ -31,10 +59,10 @@ for(const ax of ['pan','tilt']){const b=document.getElementById('mh-axis-'+ax);i
 const heads=document.querySelectorAll('.mh-resolution-faders .mh-fader-head span:first-child');if(heads[0])heads[0].textContent='Coarse';if(heads[1])heads[1].textContent='Fine';
 for(const ax of ['pan','tilt']){this.text('mh-'+ax+'-dmx-label',demo?'機械位置':'DMX');this.text('mh-'+ax+'-angle-label',ax.toUpperCase());this.text('mh-'+ax+'-dmx',demo?Math.round(this.actualRatio(ax)*100)+'%':is16?axisValue(ax)+' / '+axisFine(ax):axisValue(ax));this.text('mh-'+ax+'-angle',((this.actualRatio(ax)-.5)*this[ax+'Range']).toFixed(is16?4:2)+'°');this.updateFader(ax,demo?this.actualRatio(ax):axisValue(ax)/255);this.text('mh-'+ax+'-percent',Math.round((demo?this.actualRatio(ax):axisValue(ax)/255)*100)+'%');for(const side of ['start','end']){const k=ax+side[0].toUpperCase()+side.slice(1);this.updateIndicator(ax,side,this.cal[k],side==='end'&&this.cal[ax+'EndError']);this.updateLED(ax+'-'+side,this.cal[k],side==='end'&&this.cal[ax+'EndError']);}}
 this.updateFader('rpan',axisValue(a)/255);this.updateFader('rpanfine',axisFine(a)/255);this.text('mh-rpan-percent',axisValue(a));this.text('mh-rpanfine-percent',axisFine(a));
-this.text('mh-power-state',this.powerOn?'ON':'OFF');this.text('mh-status-state',this.status);this.text('mh-phase-state',this.phase.toUpperCase());this.updateErrorStopLines();
+this.text('mh-power-state',this.resolutionMode?'DEMO':this.powerOn?'ON':'OFF');this.text('mh-status-state',this.status);this.text('mh-phase-state',this.phase.toUpperCase());this.updateErrorStopLines();
 const card=document.querySelector('#panel-movinghead .common-teacher-card');
 const phaseText={pan_start:'PANのSTARTを探しているよ。水色の矢印とフェーダーを見よう。',pan_end:'PANが反対端へ回るよ。全範囲は540°、一周半だね。',tilt_start:'今度はTILTのSTART。黄色の矢印とヘッドの回転を見よう。',tilt_end:'TILTの反対端を探すよ。全範囲は270°。',home:'両軸を中央へ戻してから、指令位置へ移るよ。'};
-const lesson=demo?{pose:'T05',text:phaseText[this.phase]+' フェーダーは機械位置の表示で、DMX値は変えていないよ。'}:this.resolutionMode?{pose:'T03',text:'Coarseは大きな段、Fineは段の間。PANとTILTを切り替えても両方の値は残るよ。'}:this.phase==='error'?{pose:'T01',text:'端を検出できなかったね。半透明の指令位置と実際の位置を比べよう。'}:this.phase==='ready'?{pose:'T10',text:'READYになったね。PANとTILTを動かしてみよう。'}:this.powerOn?{pose:'T05',text:'起動時の基準位置検出に注目しよう。検出方法は機種によって異なるよ。'}:{pose:'T12',text:'POWERを入れて、キャリブレーションから始めよう。'};
+const lesson=demo?{pose:'T05',text:phaseText[this.phase]+' フェーダーは機械位置の表示で、DMX値は変えていないよ。'}:this.resolutionMode?{pose:'T03',text:'これは精度比較専用の仮想動作だよ。Coarseは大きな段、Fineは段の間。PANとTILTを切り替えても両方の値は残るよ。'}:this.phase==='error'?{pose:'T01',text:'端を検出できなかったね。半透明の指令位置と実際の位置を比べよう。'}:this.phase==='ready'?{pose:'T10',text:'READYになったね。PANとTILTを動かしてみよう。'}:this.powerOn?{pose:'T05',text:'起動時の基準位置検出に注目しよう。検出方法は機種によって異なるよ。'}:{pose:'T12',text:'電源OFFでも卓のDMX値は変えられるけれど、灯具は動かないよ。POWERを入れてキャリブレーションを見よう。'};
 if(typeof TeacherController!=='undefined')TeacherController.show(card,lesson);
 if(this._threeView)this._threeView.update();
 };
@@ -49,7 +77,7 @@ m.init=function(){
   stage.setAttribute('aria-busy','true');
   this.text('mh-3d-status','3Dモデル読み込み中…');
   this.bindEvents();this.updateSystem();this.loop(performance.now());
-  import('./Module_MovingHead_3d_view.mjs?v=20261201-cal3').then(async mod=>{
+  import('./Module_MovingHead_3d_view.mjs?v=20261201-motor10').then(async mod=>{
     if(ticket!==generation||!stage.isConnected)return;
     const v=await mod.mountMovingHead(stage,this,ratio);
     if(ticket!==generation||!stage.isConnected){v.dispose();return;}
