@@ -55,10 +55,10 @@ function update(){const p=ratio('pan'),t=ratio('tilt'),active=m.powerOn&&!['read
 const ap=m.actualRatio('pan'),at=m.actualRatio('tilt');
 panGuide.update(ap,active&&(m.phase.startsWith('pan_')||m.phase==='home'),[m.cal.panStart,m.cal.panEnd],m.cal.panEndError);
 tiltGuide.update(at,active&&(m.phase.startsWith('tilt_')||m.phase==='home'),[m.cal.tiltStart,m.cal.tiltEnd],m.cal.tiltEndError);
-pose(model,ap,at);ghost.visible=m.errorMode||m.resolutionMode;
+pose(model,ap,at);ghost.visible=(m.powerOn&&m.errorMode)||m.resolutionMode;
 if(m.resolutionMode){pose(ghost,m.axis==='pan'?ratio('pan','8bit'):p,m.axis==='tilt'?ratio('tilt','8bit'):t);}else pose(ghost,p,t);
 const a=m.axis,range=m[a+'Range'],d=(ratio(a,'16bit')-ratio(a,'8bit'))*range;
-overlay.textContent='PAN '+((ap-.5)*540).toFixed(3)+'° ／ TILT '+((at-.5)*270).toFixed(3)+'°'+(m.resolutionMode?' ｜ '+a.toUpperCase()+' 8/16bit理論差 '+Math.abs(d).toFixed(5)+'°（半透明：8bit）':m.errorMode?' ｜ 半透明：指令位置':'');
+overlay.textContent='PAN '+((ap-.5)*540).toFixed(3)+'° ／ TILT '+((at-.5)*270).toFixed(3)+'°'+(m.resolutionMode?' ｜ '+a.toUpperCase()+' 8/16bit理論差 '+Math.abs(d).toFixed(5)+'°（半透明：8bit）':m.powerOn&&m.errorMode?' ｜ 半透明：指令位置':!m.powerOn?' ｜ POWER OFF・機械位置保持':'');
 orbit.update();renderer.render(scene,camera);}
 function dispose(){observer.disconnect();orbit.dispose();scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){for(const mat of (Array.isArray(o.material)?o.material:[o.material]))mat.dispose();}});env.dispose();renderer.dispose();canvas.remove();}
 return {update,resize,dispose};
