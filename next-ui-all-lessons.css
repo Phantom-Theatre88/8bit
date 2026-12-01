@@ -154,160 +154,90 @@
 .common-page-main.scroller-main .scr-cal p { margin-bottom: 4px; }
 .common-page-main.scroller-main .scr-stepcard { padding: 3px; }
 
-.common-page-main.netipaddress-main .net-ip-root {
-  padding: 8px;
-  border: 0;
-  border-radius: 8px;
+/* IP Address: scoped layout and interaction presentation; calculation lives in Module_NetIpAddress.js. */
+.netipaddress-main .net-ip-root{height:100%;min-height:0;padding:var(--eightbit-lesson-inset);background:#070909}
+.netipaddress-main .net-ip-titlebar{display:none}
+.netipaddress-main .net-ip-stage{height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--eightbit-lesson-gap)}
+.netipaddress-main :is(.net-ip-left,.net-ip-right){min-width:0;min-height:0;border:1px solid #394c54;border-radius:12px;padding:var(--eightbit-lesson-gap);background:#090d0f;overflow:hidden}
+.netipaddress-main .net-ip-left{display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--eightbit-lesson-gap)}
+.netipaddress-main .slide-head{display:flex;justify-content:space-between;align-items:center;gap:var(--eightbit-lesson-gap);flex-wrap:wrap}
+.netipaddress-main .slide-head h2{margin:0;color:#fff;font-size:var(--eightbit-type-panel-heading);line-height:1.3}
+.netipaddress-main .slide-pager{display:flex;gap:var(--eightbit-lesson-gap)}
+.netipaddress-main .slide-btn{min-width:36px;min-height:34px;border:1px solid #53626a;border-radius:7px;background:#101516;color:#d0d9df;font-size:var(--eightbit-type-support);font-weight:700;cursor:pointer}
+.netipaddress-main .slide-btn.active{background:#ff4081;color:#101010;border-color:#ff4081}
+.netipaddress-main .image-asset-card,.netipaddress-main .image-comic-board{min-width:0;min-height:0;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:8px;background:#101010}
+.netipaddress-main .image-asset-card :is(.visual-number,.visual-caption){display:none}
+.netipaddress-main .lesson-comic-image{display:block;width:100%;height:100%;object-fit:contain}
+.netipaddress-main .sim-frame,.netipaddress-main .interactive-layer,.netipaddress-main .interactive-root{height:100%;min-height:0;position:relative}
+.netipaddress-main .grid-bg{display:none}
+.netipaddress-main .interactive-main{display:grid;grid-template-rows:auto minmax(190px,1fr);gap:var(--eightbit-lesson-gap);height:100%;min-height:0}
+.netipaddress-main .ip-control-panel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"title title" "rows subnet" "presets presets";gap:var(--eightbit-lesson-gap);padding:var(--eightbit-lesson-gap);border:1px solid #375866;border-radius:8px;background:#0b141b;min-width:0}
+.netipaddress-main .control-title{grid-area:title;min-width:0}
+.netipaddress-main .control-title b{display:flex;align-items:center;gap:8px;font-size:var(--eightbit-type-panel-heading);color:#b2e8f4}
+.netipaddress-main .control-title em{font-style:normal;font-size:var(--eightbit-type-support);color:#ffe58c}
+.netipaddress-main .control-title span{display:block;font-size:var(--eightbit-type-support);line-height:1.3;color:#d2dae0}
+.netipaddress-main .input-rows{grid-area:rows;display:grid;gap:4px;min-width:0}
+.netipaddress-main .ip-row-control{display:grid;grid-template-columns:74px minmax(0,1fr);gap:4px;align-items:center;min-width:0;border-left:3px solid #00e5ff;padding:2px 3px}
+.netipaddress-main .row-node{border-color:#00ff8a}
+.netipaddress-main .row-subnet{border-color:#a66bff}
+.netipaddress-main .ip-row-control label{font-size:14px;font-weight:700;color:#f2f5f7}
+.netipaddress-main .octet-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;min-width:0}
+.netipaddress-main .octet-inputs span{display:none}
+.netipaddress-main .octet-inputs input{width:100%;min-width:0;height:28px;border:1px solid #3c7587;border-radius:5px;background:#06121b;color:#d8f2ff;font:700 15px ui-monospace,monospace;text-align:center;padding:0;appearance:textfield}
+.netipaddress-main .octet-inputs input::-webkit-inner-spin-button,.netipaddress-main .octet-inputs input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.netipaddress-main .subnet-readout{grid-area:subnet;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:6px;border:1px solid #8560ba;border-radius:7px;background:#191329;overflow-wrap:anywhere}
+.netipaddress-main .subnet-readout :is(span,em){color:#d7ccff;font-size:14px;font-style:normal}
+.netipaddress-main .subnet-readout b{font:700 15px ui-monospace,monospace;color:#fff}
+.netipaddress-main .preset-row{grid-area:presets;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.netipaddress-main :is(.preset-row,.interactive-node) button{min-width:0;min-height:30px;border:1px solid #456575;border-radius:6px;background:#13222c;color:#f1f6f8;font-size:14px;font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.netipaddress-main .interactive-node button.active{border-color:#00e5ff;background:#16414b}
+.netipaddress-main .interactive-diagram-wrap{min-width:0;min-height:0;height:100%;position:relative}
+.netipaddress-main .interactive-diagram{position:relative;height:100%;min-height:190px;border:1px solid #394c54;border-radius:8px;background:#071119;overflow:hidden}
+.netipaddress-main :is(.diagram-console,.judge-block,.interactive-node){position:absolute;z-index:4;border:1px solid #00e5ff;border-radius:8px;background:#0b1a24;color:#fff;padding:6px;display:grid;gap:4px;overflow-wrap:anywhere}
+.netipaddress-main .diagram-console{left:2%;top:50%;transform:translateY(-50%);width:29%}
+.netipaddress-main .judge-block{left:50%;top:50%;transform:translate(-50%,-50%);width:30%;border-color:#ff8a22;text-align:center}
+.netipaddress-main .interactive-node{right:2%;width:29%}
+.netipaddress-main .node-a{top:4%}
+.netipaddress-main .node-b{bottom:4%}
+.netipaddress-main :is(.diagram-console,.judge-block,.interactive-node) b{font-size:14px}
+.netipaddress-main :is(.diagram-console,.judge-block,.interactive-node) :is(span,em){font:13px ui-monospace,monospace;color:#d8f2ff;font-style:normal}
+.netipaddress-main .interactive-node.ok{border-color:#00ff8a;background:#0b2a23}
+.netipaddress-main .interactive-node.ng{border-color:#ffd43b;background:#302919}
+.netipaddress-main .interactive-node.error{border-color:#ff3d55;background:#351b24}
+.netipaddress-main .interactive-line{position:absolute;height:3px;z-index:2;background:#00e5ff;transform-origin:left center}
+.netipaddress-main .line-console{left:30%;top:50%;width:6%}
+.netipaddress-main .line-a{left:64%;top:45%;width:13%;transform:rotate(-30deg)}
+.netipaddress-main .line-b{left:64%;top:55%;width:13%;transform:rotate(30deg)}
+.netipaddress-main .interactive-line.ok{background:#00ff8a}
+.netipaddress-main .interactive-line.ng{background:repeating-linear-gradient(90deg,#ffd43b 0 5px,transparent 5px 9px)}
+.netipaddress-main .interactive-line.error{background:#ff3d55;animation:conflictLine .45s ease-in-out infinite}
+.netipaddress-main .packet-dot{position:absolute;z-index:5;display:grid;place-items:center;width:22px;height:16px;border-radius:5px;background:#00e5ff;color:#001018;font:700 10px monospace;pointer-events:none}
+.netipaddress-main .packet-to-check{left:30%;top:calc(50% - 7px);animation:networkIpPacketCheck 1.8s linear infinite}
+.netipaddress-main .packet-to-a{left:64%;top:calc(45% - 7px);animation:networkIpPacketA 2.1s linear infinite}
+.netipaddress-main .packet-to-b{left:64%;top:calc(55% - 7px);animation:networkIpPacketB 2.1s linear infinite}
+.netipaddress-main .packet-dot.ok-packet{background:#00ff8a}
+.netipaddress-main .packet-dot.error-packet{background:#ff3d55;color:white}
+.netipaddress-main .packet-dot.blocked{display:none}
+@keyframes networkIpPacketCheck{from{transform:translateX(0);opacity:1}to{transform:translateX(20px);opacity:.2}}
+@keyframes networkIpPacketA{from{transform:translate(0,0);opacity:1}to{transform:translate(30px,-18px);opacity:.2}}
+@keyframes networkIpPacketB{from{transform:translate(0,0);opacity:1}to{transform:translate(30px,18px);opacity:.2}}
+@keyframes conflictLine{0%,100%{opacity:.55}50%{opacity:1}}
+.netipaddress-page .net-ip-checker-title{margin-left:auto;min-width:0;text-align:right;color:#d6e7ef}
+.netipaddress-page .net-ip-checker-title b{display:block;font-size:var(--eightbit-type-panel-heading)}
+.netipaddress-page .net-ip-checker-title span{display:block;font-size:var(--eightbit-type-page-subtitle)}
+.netipaddress-page #netipaddress-teacher-speech{display:flex;flex-direction:column;justify-content:center;gap:var(--eightbit-lesson-gap)}
+.netipaddress-page .ip-teacher-status{font-size:var(--eightbit-type-panel-heading);line-height:1.25}
+.netipaddress-page .ip-teacher-status.ok{color:#128a45}
+.netipaddress-page .ip-teacher-status.ng{color:#9a6a00}
+.netipaddress-page .ip-teacher-status.error{color:#c62535}
+.netipaddress-page .ip-teacher-status+span{font-size:var(--eightbit-type-body);line-height:1.5}
+@media(orientation:portrait),(max-width:959px){
+ .netipaddress-main .net-ip-root,.netipaddress-main .net-ip-stage{height:auto}
+ .netipaddress-main .net-ip-stage{grid-template-columns:minmax(0,1fr)}
+ .netipaddress-main .image-asset-card{min-height:280px;aspect-ratio:4/3}
+ .netipaddress-main .interactive-main{height:auto;grid-template-rows:auto 240px}
 }
-.common-page-main.netipaddress-main .net-ip-titlebar { display: none; }
-.common-page-main.netipaddress-main .net-ip-stage { height: 100%; min-height: 0; }
-.common-page-main.netipaddress-main .net-ip-left {
-  gap: 0;
-}
-.common-page-main.netipaddress-main .lesson-visual-card.image-asset-card {
-  flex: 1 1 auto;
-  height: auto;
-  min-height: 0;
-  display: flex;
-}
-.common-page-main.netipaddress-main .image-comic-board {
-  flex: 1 1 auto;
-  width: 100%;
-  height: 100%;
-}
-.common-page-main.netipaddress-main .lesson-comic-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.common-page-main.netipaddress-main .interactive-root {
-  display: block !important;
-  padding: 10px !important;
-}
-.common-page-main.netipaddress-main .interactive-main {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  display: grid !important;
-  grid-template-columns: 1fr !important;
-  grid-template-rows: 188px minmax(0, 1fr) !important;
-  gap: 9px !important;
-}
-.common-page-main.netipaddress-main .ip-control-panel.role-input {
-  width: 100% !important;
-  height: 188px !important;
-  max-height: 188px !important;
-  grid-template-rows: 42px minmax(0, 1fr) !important;
-}
-.common-page-main.netipaddress-main .control-title b {
-  display: flex !important;
-  align-items: center;
-  gap: 8px;
-}
-.common-page-main.netipaddress-main .control-title b em {
-  padding: 3px 8px;
-  border: 1px solid rgba(255, 212, 59, .68);
-  border-radius: 999px;
-  color: #ffe58c;
-  font-size: 9px;
-  font-style: normal;
-  letter-spacing: .02em;
-}
-.common-page-main.netipaddress-main .control-title span {
-  margin-top: 4px;
-  font-size: 10px !important;
-}
-.common-page-main.netipaddress-main .interactive-diagram-wrap {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
-}
-.common-page-main.netipaddress-main .interactive-diagram {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100% !important;
-  min-height: 0 !important;
-}
-.common-page-main.netipaddress-main .diagram-console {
-  top: 84px !important;
-}
-.common-page-main.netipaddress-main .judge-block {
-  top: 72px !important;
-  min-height: 82px !important;
-}
-.common-page-main.netipaddress-main .interactive-node {
-  min-height: 68px !important;
-  padding: 7px 9px !important;
-}
-.common-page-main.netipaddress-main .node-a {
-  top: 18px !important;
-}
-.common-page-main.netipaddress-main .node-b {
-  top: 112px !important;
-}
-.common-page-main.netipaddress-main .line-console {
-  top: 124px !important;
-}
-.common-page-main.netipaddress-main .line-a {
-  top: 104px !important;
-}
-.common-page-main.netipaddress-main .line-b {
-  top: 138px !important;
-}
-.common-page-main.netipaddress-main .packet-to-check {
-  top: 113px !important;
-}
-.common-page-main.netipaddress-main .packet-to-a {
-  top: 84px !important;
-}
-.common-page-main.netipaddress-main .packet-to-b {
-  top: 145px !important;
-}
-
-.netipaddress-page .common-page-titlebar .net-ip-checker-title {
-  min-width: 270px;
-  margin-left: auto;
-  padding: 6px 20px;
-  border: 1px solid #36d9f2;
-  border-radius: 999px;
-  background: rgba(5, 17, 24, .86);
-  box-shadow: 0 0 12px rgba(0, 229, 255, .28);
-  text-align: center;
-}
-.netipaddress-page .net-ip-checker-title b,
-.netipaddress-page .net-ip-checker-title span {
-  display: block;
-}
-.netipaddress-page .net-ip-checker-title b {
-  color: #f2f5f7;
-  font-size: 12px;
-  letter-spacing: .06em;
-}
-.netipaddress-page .net-ip-checker-title span {
-  margin-top: 2px;
-  color: #aeb9c1;
-  font-size: 9px;
-}
-.netipaddress-page #netipaddress-teacher-speech {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-}
-.netipaddress-page .ip-teacher-status {
-  font-size: 15px;
-  line-height: 1.25;
-}
-.netipaddress-page .ip-teacher-status.ok { color: #128a45; }
-.netipaddress-page .ip-teacher-status.ng { color: #9a6a00; }
-.netipaddress-page .ip-teacher-status.error { color: #c62535; }
-.netipaddress-page .ip-teacher-status + span {
-  font-size: var(--lesson-teacher-font-size, 12.5px);
-  line-height: 1.5;
-}
+@media(max-width:550px){.netipaddress-main .ip-control-panel{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "rows" "subnet" "presets"}.netipaddress-main .preset-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* Network lesson geometry: one source, shared sizing tokens. */
 .common-page-main.network-main{padding:0}
