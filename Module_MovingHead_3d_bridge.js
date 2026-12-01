@@ -29,6 +29,9 @@ const heads=document.querySelectorAll('.mh-resolution-faders .mh-fader-head span
 for(const ax of ['pan','tilt']){this.text('mh-'+ax+'-dmx-label',ax.toUpperCase()+' DMX');this.text('mh-'+ax+'-angle-label',ax.toUpperCase());this.text('mh-'+ax+'-dmx',is16?axisValue(ax)+' / '+axisFine(ax):axisValue(ax));this.text('mh-'+ax+'-angle',((ratio(ax)-.5)*this[ax+'Range']).toFixed(is16?4:2)+'°');this.updateFader(ax,axisValue(ax)/255);this.text('mh-'+ax+'-percent',Math.round(axisValue(ax)/255*100)+'%');for(const side of ['start','end']){const k=ax+side[0].toUpperCase()+side.slice(1);this.updateIndicator(ax,side,this.cal[k],side==='end'&&this.cal[ax+'EndError']);this.updateLED(ax+'-'+side,this.cal[k],side==='end'&&this.cal[ax+'EndError']);}}
 this.updateFader('rpan',axisValue(a)/255);this.updateFader('rpanfine',axisFine(a)/255);this.text('mh-rpan-percent',axisValue(a));this.text('mh-rpanfine-percent',axisFine(a));
 this.text('mh-power-state',this.powerOn?'ON':'OFF');this.text('mh-status-state',this.status);this.text('mh-phase-state',this.phase.toUpperCase());this.updateErrorStopLines();
+const card=document.querySelector('#panel-movinghead .common-teacher-card');
+const lesson=this.resolutionMode?{pose:'T03',text:'Coarseは大きな段、Fineは段の間。PANとTILTを切り替えても両方の値は残るよ。'}:this.phase==='error'?{pose:'T01',text:'端を検出できなかったね。半透明の指令位置と実際の位置を比べよう。'}:this.phase==='ready'?{pose:'T10',text:'READYになったね。PANとTILTを動かしてみよう。'}:this.powerOn?{pose:'T05',text:'起動時の基準位置検出に注目しよう。検出方法は機種によって異なるよ。'}:{pose:'T12',text:'POWERを入れて、キャリブレーションから始めよう。'};
+if(typeof TeacherController!=='undefined')TeacherController.show(card,lesson);
 if(this._threeView){this._threeView.update();}else{this.updateCanvasMode();old.draw.call(this,p,t,pa,ta);}
 };
 let generation=0;
