@@ -179,10 +179,9 @@
   gap: var(--eightbit-lesson-gap);
 }
 .netipaddress-main .slide-head {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
   align-items: center;
-  justify-content: space-between;
   gap: 4px var(--eightbit-lesson-gap);
 }
 .netipaddress-main :is(.slide-head h2, h3) {
@@ -191,7 +190,7 @@
   font-size: var(--eightbit-type-panel-heading);
   line-height: 1.25;
 }
-.netipaddress-main .slide-pager { display: flex; align-items: center; flex-wrap: wrap; gap: var(--eightbit-lesson-gap); }
+.netipaddress-main .slide-pager { display: flex; align-self: start; align-items: center; gap: var(--eightbit-lesson-gap); }
 .netipaddress-main .ip-swipe-hint { color: #b9d5df; font-size: 13px; }
 .netipaddress-main button {
   min-width: 0;
@@ -655,6 +654,8 @@
 }
 
 @media (max-width: 510px) {
+  .netipaddress-main .slide-head { grid-template-columns: minmax(0, 1fr); }
+  .netipaddress-main .slide-pager { flex-wrap: wrap; }
   .netipaddress-main .preset-row { grid-template-columns: repeat(3, auto); }
   .netipaddress-main .interactive-diagram {
     grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr);
