@@ -475,17 +475,119 @@
 }
 .netipaddress-main .ip-version-device {
   margin: 0;
-  padding: var(--eightbit-lesson-gap);
+  padding: 0;
   min-width: 0;
-  border: 1px solid #456575;
-  border-radius: 8px;
+  border: 0;
 }
-.netipaddress-main .ip-version-device legend { font-size: var(--eightbit-type-body); font-weight: 700; }
+.netipaddress-main .ip-version-device legend { padding: 0 0 4px; font-size: var(--eightbit-type-body); font-weight: 700; }
 .netipaddress-main .ip-version-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .netipaddress-main .ip-version-options button { min-height: 44px; }
-.netipaddress-main .ip-version-comparison { align-content: center; }
-.netipaddress-main .ip-version-comparison p { margin: 0; font-size: var(--eightbit-type-support); }
-.netipaddress-main .ip-version-path { font-size: var(--eightbit-type-body); color: #b2e8f4; }
+.netipaddress-main .ip-version-comparison {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.netipaddress-main .ip-version-comparison p {
+  margin: 0;
+  font-size: var(--eightbit-type-support);
+  line-height: 1.35;
+}
+.netipaddress-main .ip-version-diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(50px, .55fr) minmax(0, 1fr);
+  grid-template-rows: minmax(60px, 1fr) auto auto;
+  min-height: 0;
+  gap: var(--eightbit-lesson-gap) 4px;
+  align-items: stretch;
+}
+.netipaddress-main .ip-version-gear {
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  text-align: center;
+  font-size: var(--eightbit-type-support);
+  font-weight: 700;
+}
+.netipaddress-main .ip-version-gear img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.netipaddress-main .ip-version-medium {
+  align-self: end;
+  text-align: center;
+  color: #afd1df;
+  font-size: var(--eightbit-type-support);
+  line-height: 1.2;
+}
+.netipaddress-main .ip-version-lane {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  --ip-version-color: #9bd9ff;
+  --ip-version-fill: #12304a;
+}
+.netipaddress-main .ip-version-lane[data-version-lane="IPv6"] {
+  --ip-version-color: #ddbdff;
+  --ip-version-fill: #37234f;
+}
+.netipaddress-main .ip-version-badge {
+  border: 1px solid #596775;
+  border-radius: 6px;
+  padding-block: 3px;
+  color: #bdc9d1;
+  font-size: var(--eightbit-type-support);
+  font-weight: 700;
+  text-align: center;
+}
+.netipaddress-main .ip-version-badge[data-supported="true"] {
+  border-color: var(--ip-version-color);
+  background: var(--ip-version-fill);
+  color: var(--ip-version-color);
+}
+.netipaddress-main .ip-version-route {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 28px;
+  color: #ff9fae;
+}
+.netipaddress-main .ip-version-route::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  border-top: 2px dashed #657781;
+  z-index: -1;
+}
+.netipaddress-main .ip-version-lane[data-available="true"] .ip-version-route { color: #9affbf; }
+.netipaddress-main .ip-version-lane[data-available="true"] .ip-version-route::before {
+  border-top: 2px solid #53da99;
+}
+.netipaddress-main .ip-version-mark {
+  position: relative;
+  background: #0b141b;
+  padding-inline: 3px;
+  font-size: var(--eightbit-type-support);
+}
+.netipaddress-main .ip-version-packet {
+  position: absolute;
+  top: calc(50% - 2px);
+  left: 0;
+  width: 8px;
+  height: 4px;
+  border-radius: 2px;
+  background: #9affbf;
+  animation: ip-version-packet 2s linear infinite;
+}
+@keyframes ip-version-packet { to { left: calc(100% - 8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .netipaddress-main .ip-version-packet { animation: none; left: 4px; }
+}
 
 @media (orientation: portrait), (max-width: 959px) {
   .eightbit-unified-width .common-lesson-split { grid-template-rows: auto auto; }
@@ -493,7 +595,7 @@
   .netipaddress-main .lesson-comic-image { max-height: none; }
   .netipaddress-main .ip-guide-scroll { max-height: 18rem; }
   .netipaddress-main .ip-node-branches { min-height: 200px; }
-  .netipaddress-main .ip-version-comparison { min-height: 180px; }
+  .netipaddress-main .ip-version-diagram { grid-template-rows: clamp(90px, 22vw, 220px) auto auto; }
 }
 
 @media (max-width: 510px) {

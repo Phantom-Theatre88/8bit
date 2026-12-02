@@ -445,17 +445,40 @@ window.Module_NetIpAddress = {
           `).join("")}
         </div>
       </fieldset>`;
+    const lane = (version) => `
+      <div class="ip-version-lane" data-version-lane="${version}">
+        <span class="ip-version-badge" data-device="console"></span>
+        <div class="ip-version-route">
+          <span class="ip-version-packet" aria-hidden="true" hidden></span>
+          <strong class="ip-version-mark"></strong>
+        </div>
+        <span class="ip-version-badge" data-device="node"></span>
+      </div>`;
     return `<div class="ip-version-lab">
       <section class="ip-version-settings" aria-labelledby="ip-version-heading">
         <h3 id="ip-version-heading">対応するIP方式</h3>
         ${device("console","照明卓")}
-        ${device("node","Node")}
+        ${device("node","DMX Node")}
       </section>
       <section class="ip-version-comparison" aria-labelledby="ip-version-result-heading">
-        <h3 id="ip-version-result-heading">通信判定</h3>
-        <div class="ip-version-path" data-version-path></div>
-        <div class="ip-network-result" data-version-result role="status"></div>
-        <p>同じLAN・変換機器なしで、IP方式の対応を比較します。</p>
+        <div class="ip-result-head">
+          <h3 id="ip-version-result-heading">通信判定</h3>
+          <div class="ip-network-result" data-version-result role="status"></div>
+        </div>
+        <div class="ip-version-diagram" aria-label="同じEthernet上で使えるIP方式の比較">
+          <figure class="ip-version-gear">
+            <img src="assets/net/network_console.webp" alt="" width="1524" height="995">
+            <figcaption>照明卓</figcaption>
+          </figure>
+          <span class="ip-version-medium">同じ<br>Ethernet</span>
+          <figure class="ip-version-gear">
+            <img src="assets/net/network_dmx_node.webp" alt="" width="1460" height="952">
+            <figcaption>DMX Node</figcaption>
+          </figure>
+          ${lane("IPv4")}
+          ${lane("IPv6")}
+        </div>
+        <p>2本の線は同じLAN上の方式を表します。実際に使う方式と照明制御の可否は、プロトコル・IP設定・接続状態によります。</p>
       </section>
     </div>`;
   },
@@ -472,13 +495,31 @@ window.Module_NetIpAddress = {
     host.querySelectorAll("[data-ip-version]").forEach(button => {
       button.setAttribute("aria-pressed", String(button.value === this.versionState[button.dataset.ipVersion]));
     });
-    const path = host.querySelector("[data-version-path]");
-    const ok = common.length>0;
-    result.textContent = ok ? "共通のIP方式："+common.join("・") : "共通のIP方式なし";
-    result.dataset.status = ok?"ok":"ng";
-    if(path) path.textContent = ok ? "Console ━ "+common.join(" / ")+" ━ Node" : "Console ━ × ━ Node";
+    result.textContent = common.length ? "共通のIP方式あり" : "共通のIP方式なし";
+    result.dataset.status = common.length ? "ok" : "ng";
+
+    host.querySelectorAll("[data-version-lane]").forEach(lane => {
+      const version = lane.dataset.versionLane;
+      const available = common.includes(version);
+      lane.dataset.available = String(available);
+      lane.querySelectorAll("[data-device]").forEach(badge => {
+        const supports = this.getVersionCompatibility(this.versionState[badge.dataset.device], "dual").includes(version);
+        badge.dataset.supported = String(supports);
+        badge.textContent = version + (supports ? " 対応" : " 非対応");
+      });
+      lane.querySelector(".ip-version-mark").textContent = available ? "OK" : "×";
+      // Animate one example path so dual support does not imply simultaneous traffic.
+      lane.querySelector(".ip-version-packet").hidden = common[0] !== version;
+    });
+
     const teacher = host.querySelector("#netipaddress-teacher-speech");
-    teacher.textContent = ok ? "共通の方式があるね。照明プロトコルとIP設定も確認しよう。" : "共通の方式がないと、同じLANでも直接IP通信できないよ。";
+    if (common.length === 2) {
+      teacher.textContent = "両方に対応している機器もあるよ。実際に使う方式を確認しよう！";
+    } else if (common.length === 1) {
+      teacher.textContent = "共通のIP方式があるね。次は照明プロトコルとIP設定も確認しよう！";
+    } else {
+      teacher.textContent = "LANケーブルがつながっていても、共通のIP方式がないと直接通信できないよ。";
+    }
     host.querySelector("[data-ip-diagnosis]").textContent = teacher.textContent;
   },
 
