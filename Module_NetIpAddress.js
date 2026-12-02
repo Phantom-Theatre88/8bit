@@ -37,7 +37,7 @@ window.Module_NetIpAddress = {
         "pointTitle": "NETWORK / IP ADDRESS POINT 2",
         "pointHead": "Subnet Maskは住所のどこまでを見るかを決める",
         "pointText": "255.255.255.0なら市区町村まで、255.255.0.0なら都道府県までを見るイメージ。この例では255の部分が同じか確認します。",
-        "bottomNote": "全機器共通Mask・同一LAN・ルーターなしの例。",
+        "bottomNote": "全機器共通のMaskで、同じLAN内を比較します。絵のNodeは模式図です。",
         "simMode": "same"
     },
     {
@@ -46,7 +46,7 @@ window.Module_NetIpAddress = {
         "pointTitle": "NETWORK / IP ADDRESS POINT 3",
         "pointHead": "IPとSubnet Maskを両方確認しよう",
         "pointText": "Node Bだけ別の町内にいる状態で、全機器のMaskを変更するとどうなるかな？ IPアドレスはそのままで比較してみよう。",
-        "bottomNote": "Unicastの模式実験。現場では指定されたネットワーク設定に合わせよう。",
+        "bottomNote": "同じLAN・ルーターなしのUnicastを比較します。絵ではNode本体を省略しています。現場では指定のIP・Maskに合わせよう。",
         "simMode": "subnet"
     },
     {
@@ -55,7 +55,7 @@ window.Module_NetIpAddress = {
         "pointTitle": "NETWORK / IP ADDRESS POINT 4",
         "pointHead": "同じIPアドレスは使わない",
         "pointText": "Node AとNode Bの住所が同じだと、送り先が混乱して通信が不安定になることがあります。",
-        "bottomNote": "重複した機器に別々のIPを割り当てよう。",
+        "bottomNote": "Node AとBに別々のIPを設定しよう。絵のNodeは模式図です。",
         "simMode": "duplicate"
     },
     {
@@ -64,7 +64,7 @@ window.Module_NetIpAddress = {
         "pointTitle": "NETWORK / IP ADDRESS POINT 5",
         "pointHead": "照明機器の対応を確認しよう",
         "pointText": "IPv4は32bit、IPv6は128bit。両方に対応する機器もあります。卓とNodeで共通のIP方式を使えるか確認しよう。",
-        "bottomNote": "IP方式だけの比較です。照明プロトコルとIP設定も確認しよう。",
+        "bottomNote": "絵のNodeは模式図です。卓とNodeに共通のIP方式があっても、照明プロトコルとIP設定の確認が必要です。",
         "simMode": "version"
     }
 ],
@@ -174,19 +174,20 @@ window.Module_NetIpAddress = {
   },
 
   getComicHTML(mode) {
-    if (mode === "version") return this.getVersionVisualHTML();
     const imageMap = {
-      address: "assets/net/net_ip_01_address.webp",
-      same: "assets/net/net_ip_02_same_network.webp",
-      subnet: "assets/net/net_ip_03_subnet_mask.webp",
-      duplicate: "assets/net/net_ip_04_duplicate.webp"
+      address: "assets/net/net_ip_01_address_v2.webp",
+      same: "assets/net/net_ip_02_same_network_v2.webp",
+      subnet: "assets/net/net_ip_03_subnet_mask_v2.webp",
+      duplicate: "assets/net/net_ip_04_duplicate_v2.webp",
+      version: "assets/net/net_ip_05_version_v2.webp"
     };
 
     const altMap = {
       address: "IPアドレスの住所札を配るイラスト",
       same: "Node Bだけ別の町内にいるイラスト",
       subnet: "Maskを変えると見える範囲が変わるイラスト",
-      duplicate: "同じ住所札が2枚あって混乱するイラスト"
+      duplicate: "同じ住所札が2枚あって混乱するイラスト",
+      version: "IPv4とIPv6の住所表記と、照明卓とNodeの対応方式を比べるイラスト"
     };
 
     const src = imageMap[mode] || imageMap.address;
@@ -554,13 +555,6 @@ window.Module_NetIpAddress = {
 
 
   versionState: {console:"v4",node:"dual"},
-
-  getVersionVisualHTML() {
-    return `<div class="ip-version-visual">
-      <section><h3>IPv4 <span>32bit</span></h3><div class="ip-version-groups">${[192,168,0,10].map(x=>`<b>${x}</b>`).join("")}</div><p>8bit × 4組・10進数</p></section>
-      <section><h3>IPv6 <span>128bit</span></h3><div class="ip-version-groups v6">${["2001","0db8","0000","0000","0000","0000","0000","0010"].map(x=>`<b>${x}</b>`).join("")}</div><p>16bit × 8組・16進数</p><p>省略表記：2001:db8::10（説明用アドレス）</p></section>
-    </div>`;
-  },
 
   getVersionControlsHTML() {
     const selector = (key,label) => `<label>${label}<select data-ip-version="${key}">${[["v4","IPv4のみ"],["v6","IPv6のみ"],["dual","両方に対応"]].map(([v,t])=>`<option value="${v}" ${this.versionState[key]===v?"selected":""}>${t}</option>`).join("")}</select></label>`;
