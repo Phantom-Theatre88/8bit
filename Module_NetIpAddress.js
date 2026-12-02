@@ -155,38 +155,14 @@ window.Module_NetIpAddress = {
     const src = imageMap[mode] || imageMap.address;
     const alt = altMap[mode] || "IPアドレス教材イラスト";
 
-    // Positions are measured on a 480 × 320 view of each original illustration.
-    // The actual Network Switch in questions 3 and 4 stays visible.
-    const equipment = {
-      address: [
-        ["console",143,191,113,71,"desk"], ["node",264,203,90,60,"desk"], ["node",367,202,91,61,"desk"]
-      ],
-      same: [
-        ["console",144,79,60,31,"blue"], ["node",254,91,54,20,"blue"], ["node",390,92,52,19,"rose"]
-      ],
-      subnet: [
-        ["console",46,115,63,34,"scene"], ["console",347,115,64,34,"scene"],
-        ["node",39,171,25,13,"inline"], ["node",123,171,25,13,"inline"],
-        ["node",334,171,25,13,"inline"], ["node",419,171,25,13,"inline"]
-      ],
-      duplicate: [
-        ["console",237,43,107,66,"behind-card"], ["node",190,198,66,22,"cream"], ["node",316,198,80,22,"cream"]
-      ],
-      version: [
-        ["console",15,218,56,29,"blue"], ["node",105,227,50,19,"blue"],
-        ["console",165,218,56,29,"rose"], ["node",260,227,51,19,"rose"],
-        ["console",320,218,55,29,"green"], ["node",413,227,52,19,"green"]
-      ]
-    };
     return `
-      <div class="ip-comic-art">
-        <img class="lesson-comic-image" draggable="false" src="${src}" alt="${alt}" loading="eager">
-        ${equipment[mode].map(([device,x,y,w,h,backdrop]) => `
-          <span class="ip-comic-equipment ip-comic-${backdrop}" aria-hidden="true"
-                style="left:${x/4.8}%;top:${y/3.2}%;width:${w/4.8}%;height:${h/3.2}%">
-            ${this.getEquipmentImage(device)}
-          </span>`).join("")}
-      </div>`;
+      <img
+        class="lesson-comic-image" draggable="false"
+        src="${src}"
+        alt="${alt}"
+        loading="eager"
+      />
+    `;
   },
 
   getRightPaneHTML(mode) {
