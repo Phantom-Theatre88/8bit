@@ -688,19 +688,13 @@ window.Module_NetIpAddress = {
   },
 
   getInputPanelHTML(mode) {
-    const modeHelp = {
-      address: "各機器のIPを触って、住所が変わることを確認する。",
-      same: "Node Bの3番目を1から0へ変えてみよう。",
-      subnet: "Maskを変えると、見る範囲が変わる。",
-      duplicate: "Node Bの最後の数字を22に戻してみよう。"
-    };
     const challenge = this.getChallengeData(mode);
 
     return `
       <div class="ip-control-panel role-input">
         <div class="control-title">
           <b>IP INPUT <em>${challenge.title}</em></b>
-          <span>${challenge.action}｜${modeHelp[mode]}</span>
+          <span>${challenge.action}</span>
         </div>
 
         <div class="input-rows">
@@ -737,20 +731,20 @@ window.Module_NetIpAddress = {
       },
       same: {
         title: "CHALLENGE 2",
-        action: "Node B を 192.168.1.22 にしてみる",
+        action: "Node Bの3番目の数字を1から0へ変えてみよう。",
         goal: "同じ町内に変更すると判定が変わることを確認する",
         hint: "Node Bの3番目：1→0"
       },
       subnet: {
         title: "CHALLENGE 3",
-        action: "Mask /16 と /24 を切り替えてみる",
+        action: "IPはそのまま、Mask /16 と /24 を切り替えてみよう。",
         goal: "見える範囲が広がることを確認する",
         hint: "プリセット：Mask /16"
       },
       duplicate: {
         title: "CHALLENGE 4",
-        action: "Node A と Node B を同じIPにしてみる",
-        goal: "ERROR：IP重複になることを確認する",
+        action: "Node Bの最後の数字を21から22へ変えてみよう。",
+        goal: "IP重複が解消することを確認する",
         hint: "Node Bの最後：21→22"
       }
     };

@@ -227,9 +227,9 @@
 .netipaddress-page .net-ip-checker-title span{display:block;font-size:var(--eightbit-type-page-subtitle)}
 .netipaddress-page #netipaddress-teacher-speech{display:flex;flex-direction:column;justify-content:center;gap:var(--eightbit-lesson-gap)}
 .netipaddress-page .ip-teacher-status{font-size:var(--eightbit-type-panel-heading);line-height:1.25}
-.netipaddress-page .ip-teacher-status.ok{color:#128a45}
-.netipaddress-page .ip-teacher-status.ng{color:#9a6a00}
-.netipaddress-page .ip-teacher-status.error{color:#c62535}
+.netipaddress-page .ip-teacher-status.ok{color:#75e6a2}
+.netipaddress-page .ip-teacher-status.ng{color:#ffda73}
+.netipaddress-page .ip-teacher-status.error{color:#ff8293}
 .netipaddress-page .ip-teacher-status+span{font-size:var(--eightbit-type-body);line-height:1.5}
 @media(orientation:portrait),(max-width:959px){
  .netipaddress-main .net-ip-root,.netipaddress-main .net-ip-stage{height:auto}
