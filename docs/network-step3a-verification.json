@@ -1,0 +1,52 @@
+{
+  "status": "INCOMPLETE — original PNGs unavailable; do not merge",
+  "date": "2026-12-02",
+  "base": "b57f332492aa2db696843baf8f9c99995aec95ce",
+  "scope": [
+    "Top.html netartnet five lesson entries, teacher prompts and protocol-neutral explanation",
+    "next-ui-all-lessons.css scoped netartnet grid sizing"
+  ],
+  "assets": {
+    "received": 0,
+    "required": 5,
+    "regenerated": false,
+    "processed": false,
+    "expected": [
+      "1-DMX512ライティング列車図解(6).png",
+      "2-DMXからパケットへ：Universe 1(7).png",
+      "3-AKARI流・DMXデータのパケット化(10).png",
+      "4-DMX NodeのUniverse振り分け図解(5).png",
+      "5-劇場DMXネットワーク解説図.png"
+    ],
+    "destination": "assets/dmx_on_lan/dmxlan_0[1-5]_original.png"
+  },
+  "verified": [
+    "Inline JavaScript parses with node --check (import map excluded)",
+    "Real in-app browser: five numbered buttons and matching explanation/teacher, one active button",
+    "Actual CSS viewports 1194x834 and 1024x680: all five pages fit horizontally, bottom within viewport (images absent)",
+    "573x780: five switches and explanation updates; vertical scrolling",
+    "Three speed choices: knob 2px/61px/120px",
+    "Simulation expand/restore",
+    "Previous to IP, next to Broadcast, return retains page five",
+    "Three rapid return cycles retain page five; transition-time speed click not reliable. Separate settled return confirms Stop/Slow/Real"
+  ],
+  "notVerified": [
+    "Original images display 0/5: missing files, references intentionally pending in draft",
+    "Image composition/readability and original-byte hashes",
+    "Full regression of other lessons and all interactions",
+    "Physical iPad Safari and touch",
+    "Published main / GitHub Pages update"
+  ],
+  "preserved": [
+    "Module_NetArtNet.js unchanged; STEP 3-B deferred",
+    "Other lesson data and modules unchanged",
+    "Existing four page labels and simulation retained"
+  ],
+  "resume": [
+    "Obtain the five selected PNG originals; inspect without regeneration or processing",
+    "Register unchanged bytes (base64 blob supported), compare downloaded hashes",
+    "Check original 05 route details against supplemental explanation",
+    "Rerun complete image/UI/navigation/regression tests",
+    "Merge only after missing assets and required verification are resolved"
+  ]
+}
