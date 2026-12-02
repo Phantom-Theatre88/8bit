@@ -82,14 +82,18 @@ window.Module_NetIpAddress = {
     return `
       <div class="net-ip-left">
         ${this.getSlideHeadHTML(slide)}
-        <div class="image-comic-board" data-role="comic-board">
+        <div class="image-comic-board" data-role="comic-board" aria-label="挿絵。左右スワイプで問題を切り替え">
           ${this.getComicHTML(slide.simMode)}
         </div>
         <section class="ip-guide common-bottom-card" aria-labelledby="ip-guide-title">
           ${window.NextUiLessonShell.teacherImage()}
           <div class="common-teacher-speech" id="netipaddress-teacher-speech" role="status"></div>
           <div class="ip-guide-scroll common-explain-list" tabindex="0"
-               role="region" aria-labelledby="ip-guide-title"></div>
+               role="region" aria-labelledby="ip-guide-title"><div class="ip-guide-copy"></div></div>
+          <div class="ip-guide-elevator">
+            <input type="range" min="0" max="0" value="0" aria-label="解説のスクロール位置" aria-orientation="vertical">
+            <button type="button" aria-label="解説の続きを表示">↓ 続き</button>
+          </div>
         </section>
       </div>
     `;
@@ -101,6 +105,7 @@ window.Module_NetIpAddress = {
         <h2 data-role="slide-title">${this.getSlideTitle(slide)}</h2>
 
         <div class="slide-pager" aria-label="IP教材ページ切替">
+          <span class="ip-swipe-hint">↔ スワイプ</span>
           ${this.getPagerButtonsHTML()}
         </div>
       </div>
@@ -147,7 +152,7 @@ window.Module_NetIpAddress = {
 
     return `
       <img
-        class="lesson-comic-image"
+        class="lesson-comic-image" draggable="false"
         src="${src}"
         alt="${alt}"
         loading="eager"
@@ -172,30 +177,74 @@ window.Module_NetIpAddress = {
     const index = activeButton ? Number(activeButton.dataset.slide) : 0;
     this.updateLessonChrome(host, this.slides[index] || this.slides[0]);
     this.bindSlideButtons(host);
+    this.bindGuideElevator(host);
     this.bindInteractive(host);
     this.updateInteractive(host);
   },
 
   bindSlideButtons(host) {
-    const buttons = host.querySelectorAll(".slide-btn");
-
-    buttons.forEach((button) => {
-      if (button.dataset.networkSlideBound) return;
-      button.dataset.networkSlideBound = "true";
-      button.addEventListener("click", () => {
-        const index = Number(button.dataset.slide);
-
-        this.renderSlide(host, index);
-
-        buttons.forEach((btn) => {
-          btn.classList.toggle("active", btn === button);
-          btn.setAttribute("aria-pressed", String(btn === button));
-        });
-
-        this.bindInteractive(host);
-        this.updateInteractive(host);
+    const board = host.querySelector('[data-role="comic-board"]');
+    if (board.dataset.bound) return;
+    board.dataset.bound = "true";
+    const buttons = [...host.querySelectorAll(".slide-btn")];
+    const select = (index) => {
+      if (!buttons[index]) return;
+      this.renderSlide(host, index);
+      buttons.forEach((button, position) => {
+        button.classList.toggle("active", position === index);
+        button.setAttribute("aria-pressed", String(position === index));
       });
+      this.bindInteractive(host);
+      this.updateInteractive(host);
+    };
+    buttons.forEach((button, index) => button.addEventListener("click", () => select(index)));
+
+    let start;
+    board.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || event.button !== 0) return;
+      start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      board.setPointerCapture(event.pointerId);
     });
+    board.addEventListener("lostpointercapture", () => { start = undefined; });
+    board.addEventListener("pointerup", (event) => {
+      if (start?.id !== event.pointerId) return;
+      const dx = event.clientX - start.x;
+      const dy = event.clientY - start.y;
+      start = undefined;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < 1.4 * Math.abs(dy)) return;
+      const index = buttons.findIndex((button) => button.classList.contains("active"));
+      select(index + (dx < 0 ? 1 : -1));
+    });
+  },
+
+  bindGuideElevator(host) {
+    const scroll = host.querySelector(".ip-guide-scroll");
+    if (scroll.dataset.elevatorBound) return;
+    scroll.dataset.elevatorBound = "true";
+    const rail = host.querySelector(".ip-guide-elevator");
+    const range = rail.querySelector("input");
+    const more = rail.querySelector("button");
+    const sync = () => {
+      const max = Math.max(0, scroll.scrollHeight - scroll.clientHeight);
+      if (max === 0 && (document.activeElement === range || document.activeElement === more)) {
+        scroll.focus({preventScroll: true});
+      }
+      range.disabled = max === 0;
+      range.max = max;
+      range.value = scroll.scrollTop;
+      more.hidden = max === 0 || scroll.scrollTop >= max - 1;
+      rail.style.visibility = max > 0 ? "visible" : "hidden";
+    };
+    range.addEventListener("input", () => { scroll.scrollTop = range.valueAsNumber; });
+    more.addEventListener("click", () => {
+      scroll.focus({preventScroll: true});
+      scroll.scrollBy({top: Math.max(24, scroll.clientHeight - 24)});
+    });
+    scroll.addEventListener("scroll", sync, {passive: true});
+    const observer = new ResizeObserver(sync);
+    observer.observe(scroll);
+    observer.observe(scroll.firstElementChild);
+    sync();
   },
 
   bindInteractive(host) {
@@ -467,7 +516,8 @@ window.Module_NetIpAddress = {
 
   updateLessonChrome(host, slide) {
     const page = host.closest(".common-lesson-page") || host;
-    const explain = host.querySelector(".ip-guide-scroll");
+    const explain = host.querySelector(".ip-guide-copy");
+    host.dataset.challenge = slide.simMode;
     const checkerTitle = page.querySelector('[data-role="checker-title"]');
     const checkerSub = page.querySelector('[data-role="checker-sub"]');
     const [title, sub] = this.getCheckerTitles(slide.simMode);
@@ -477,14 +527,14 @@ window.Module_NetIpAddress = {
     const {action, goal, hint} = this.getChallengeData(slide.simMode);
     explain.innerHTML = `
       <h3 id="ip-guide-title">${slide.pointHead}</h3>
+      <p><strong>操作</strong>　${action}。<br>${goal}。</p>
       <p>${slide.pointText}</p>
-      <p><strong>操作：</strong>${action}。<br>${goal}。</p>
-      <details class="common-lesson-supplement">
-        <summary>ヒントと補足</summary>
+      <div class="ip-guide-notes">
+        <h4>ヒントと補足</h4>
         <p>${hint}</p>
         <p>${slide.bottomNote}</p>
         <p data-ip-diagnosis></p>
-      </details>`;
+      </div>`;
   },
 
   getInputPanelHTML(mode) {
@@ -516,28 +566,28 @@ window.Module_NetIpAddress = {
   getChallengeData(mode) {
     const challenges = {
       address: {
-        action: "各機器の最後の数字を変えてみる",
-        goal: "機器ごとに違う住所を持つことを確認する",
+        action: "各機器の<strong class='ip-action-word'>最後の数字</strong>を変えてみよう",
+        goal: "機器ごとに<strong>違う住所</strong>を持つことを確認する",
         hint: "最後の数字を変える"
       },
       same: {
-        action: "Node Bの3番目の数字を1から0へ変えてみよう",
-        goal: "同じ町内に変更すると判定が変わることを確認する",
+        action: "Node Bの<strong class='ip-action-word'>3番目の数字</strong>を <strong>1 → 0</strong> に変えてみよう",
+        goal: "<strong>同じ町内</strong>に変更すると判定が変わることを確認する",
         hint: "Node Bの3番目：1→0"
       },
       subnet: {
-        action: "IPはそのまま、Mask /16 と /24 を切り替えてみよう",
-        goal: "見える範囲が広がることを確認する",
+        action: "<strong>IPはそのまま</strong>、<strong class='ip-action-word'>Mask /16 と /24</strong> を切り替えてみよう",
+        goal: "見える<strong>範囲が広がる</strong>ことを確認する",
         hint: "プリセット：Mask /16"
       },
       duplicate: {
-        action: "Node Bの最後の数字を21から22へ変えてみよう",
-        goal: "IP重複が解消することを確認する",
+        action: "Node Bの<strong class='ip-action-word'>最後の数字</strong>を <strong>21 → 22</strong> に変えてみよう",
+        goal: "<strong>IP重複が解消</strong>することを確認する",
         hint: "Node Bの最後：21→22"
       },
       version: {
-        action: "照明卓とNodeが対応する方式を選ぶ",
-        goal: "共通して使えるIP方式があるか確かめる",
+        action: "照明卓とNodeの<strong class='ip-action-word'>対応するIP方式</strong>を選ぼう",
+        goal: "<strong>共通して使えるIP方式</strong>があるか確かめる",
         hint: "一方をIPv4のみ、もう一方をIPv6のみにしてから、両方に対応へ変えてみよう。"
       }
     };
