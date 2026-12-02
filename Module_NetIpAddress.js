@@ -24,8 +24,6 @@ window.Module_NetIpAddress = {
   slides: [
     {
         "title": "1. IPアドレスは住所",
-        "imageTitle": "国・都道府県・市区町村・番地",
-        "pointTitle": "NETWORK / IP ADDRESS POINT 1",
         "pointHead": "IPアドレスは機器の住所",
         "pointText": "IPv4の4組の数字を、国・都道府県・市区町村・番地にたとえてみよう。照明卓やNodeには、それぞれ異なる住所を設定します。",
         "bottomNote": "住所の区切りはたとえです。どこまでを同じ町として見るかはMaskで決まります。",
@@ -33,8 +31,6 @@ window.Module_NetIpAddress = {
     },
     {
         "title": "2. 同じ町内？ 別の町内？",
-        "imageTitle": "住所とSubnet Mask",
-        "pointTitle": "NETWORK / IP ADDRESS POINT 2",
         "pointHead": "Subnet Maskは住所のどこまでを見るかを決める",
         "pointText": "255.255.255.0なら市区町村まで、255.255.0.0なら都道府県までを見るイメージ。この例では255の部分が同じか確認します。",
         "bottomNote": "全機器共通のMaskで、同じLAN内を比較します。絵のNodeは模式図です。",
@@ -42,8 +38,6 @@ window.Module_NetIpAddress = {
     },
     {
         "title": "3. あれ？ 灯具が点かない！",
-        "imageTitle": "Maskを変えたときの比較",
-        "pointTitle": "NETWORK / IP ADDRESS POINT 3",
         "pointHead": "IPとSubnet Maskを両方確認しよう",
         "pointText": "Node Bだけ別の町内にいる状態で、全機器のMaskを変更するとどうなるかな？ IPアドレスはそのままで比較してみよう。",
         "bottomNote": "同じLAN・ルーターなしのUnicastを比較します。絵ではNode本体を省略しています。現場では指定のIP・Maskに合わせよう。",
@@ -51,8 +45,6 @@ window.Module_NetIpAddress = {
     },
     {
         "title": "4. 同じ住所が2つある！",
-        "imageTitle": "同じ町内に同じ番地",
-        "pointTitle": "NETWORK / IP ADDRESS POINT 4",
         "pointHead": "同じIPアドレスは使わない",
         "pointText": "Node AとNode Bの住所が同じだと、送り先が混乱して通信が不安定になることがあります。",
         "bottomNote": "Node AとBに別々のIPを設定しよう。絵のNodeは模式図です。",
@@ -60,8 +52,6 @@ window.Module_NetIpAddress = {
     },
     {
         "title": "5. IPv4 と IPv6",
-        "imageTitle": "2つの住所方式",
-        "pointTitle": "NETWORK / IP ADDRESS POINT 5",
         "pointHead": "照明機器の対応を確認しよう",
         "pointText": "IPv4は32bit、IPv6は128bit。両方に対応する機器もあります。卓とNodeで共通のIP方式を使えるか確認しよう。",
         "bottomNote": "絵のNodeは模式図です。卓とNodeに共通のIP方式があっても、照明プロトコルとIP設定の確認が必要です。",
@@ -72,20 +62,8 @@ window.Module_NetIpAddress = {
   getHTML() {
     return `
       <section class="net-ip-root" id="${this.id}">
-        ${this.getHeaderHTML()}
         ${this.getStageHTML()}
       </section>
-    `;
-  },
-
-  getHeaderHTML() {
-    return `
-      <header class="net-ip-titlebar">
-        <div>
-          <h1>IP Address｜IPアドレス</h1>
-          <p>照明卓・Node・PCが同じネットワークで通信するための住所を理解する。</p>
-        </div>
-      </header>
     `;
   },
 
@@ -94,17 +72,25 @@ window.Module_NetIpAddress = {
 
     return `
       <div class="net-ip-stage">
-        ${this.getLeftPaneHTML(firstSlide, 0)}
+        ${this.getLeftPaneHTML(firstSlide)}
         ${this.getRightPaneHTML(firstSlide.simMode)}
       </div>
     `;
   },
 
-  getLeftPaneHTML(slide, index) {
+  getLeftPaneHTML(slide) {
     return `
       <div class="net-ip-left">
         ${this.getSlideHeadHTML(slide)}
-        ${this.getLessonVisualHTML(slide, index)}
+        <div class="image-comic-board" data-role="comic-board">
+          ${this.getComicHTML(slide.simMode)}
+        </div>
+        <section class="ip-guide common-bottom-card" aria-labelledby="ip-guide-title">
+          ${window.NextUiLessonShell.teacherImage()}
+          <div class="common-teacher-speech" id="netipaddress-teacher-speech" role="status"></div>
+          <div class="ip-guide-scroll common-explain-list" tabindex="0"
+               role="region" aria-labelledby="ip-guide-title"></div>
+        </section>
       </div>
     `;
   },
@@ -112,7 +98,7 @@ window.Module_NetIpAddress = {
   getSlideHeadHTML(slide) {
     return `
       <div class="slide-head">
-        <h2 data-role="slide-title">${slide.title}</h2>
+        <h2 data-role="slide-title">${this.getSlideTitle(slide)}</h2>
 
         <div class="slide-pager" aria-label="IP教材ページ切替">
           ${this.getPagerButtonsHTML()}
@@ -121,56 +107,22 @@ window.Module_NetIpAddress = {
     `;
   },
 
+  getSlideTitle(slide) {
+    return `CHALLENGE ${slide.title.replace(". ", "｜")}`;
+  },
+
   getPagerButtonsHTML() {
     return this.slides
       .map((_, index) => {
         const activeClass = index === 0 ? "active" : "";
 
         return `
-          <button class="slide-btn ${activeClass}" data-slide="${index}">
+          <button class="slide-btn ${activeClass}" type="button" data-slide="${index}" aria-pressed="${index === 0}" aria-label="CHALLENGE ${index + 1}">
             ${index + 1}
           </button>
         `;
       })
       .join("");
-  },
-
-  getLessonVisualHTML(slide, index) {
-    return `
-      <div class="lesson-visual-card image-asset-card">
-        <div class="visual-number" data-role="visual-number">${index + 1}</div>
-
-        <div class="visual-caption">
-          <b data-role="image-title">${slide.imageTitle}</b>
-        </div>
-
-        <div class="comic-board image-comic-board" data-role="comic-board">
-          ${this.getComicHTML(slide.simMode)}
-        </div>
-      </div>
-    `;
-  },
-
-  getPointCardHTML(slide) {
-    return `
-      <div class="point-card">
-        <div class="point-label" data-role="point-title">
-          ${slide.pointTitle}
-        </div>
-
-        <h3 data-role="point-head">
-          ${slide.pointHead}
-        </h3>
-
-        <p data-role="point-text">
-          ${slide.pointText}
-        </p>
-
-        <div class="bottom-note" data-role="bottom-note">
-          ${slide.bottomNote}
-        </div>
-      </div>
-    `;
   },
 
   getComicHTML(mode) {
@@ -203,135 +155,10 @@ window.Module_NetIpAddress = {
     `;
   },
 
-  getAddressComicHTML() {
-    return `
-      <div class="teacher-card">
-        <div class="avatar">卓</div>
-        <div class="bubble">みんなに住所をつけるよ！</div>
-      </div>
-
-      <div class="mini-devices">
-        <div>
-          <b>Console</b>
-          <code>192.168.0.10</code>
-        </div>
-
-        <div>
-          <b>Node A</b>
-          <code>192.168.0.21</code>
-        </div>
-
-        <div>
-          <b>PC</b>
-          <code>192.168.0.50</code>
-        </div>
-      </div>
-
-      <div class="comic-note">
-        IPアドレス＝ネットワーク上の住所
-      </div>
-    `;
-  },
-
-  getSameNetworkComicHTML() {
-    return `
-      <div class="teacher-card">
-        <div class="avatar">確認</div>
-        <div class="bubble">Mask込みで同じ範囲を見るよ！</div>
-      </div>
-
-      <div class="mini-devices">
-        <div class="ok">
-          <b>Console</b>
-          <code>192.168.0.10</code>
-        </div>
-
-        <div class="ok">
-          <b>Node A</b>
-          <code>192.168.0.21</code>
-        </div>
-
-        <div class="ng">
-          <b>Node B</b>
-          <code>192.168.1.21</code>
-        </div>
-      </div>
-
-      <div class="comic-note">
-        Subnet Mask：255.255.255.0
-      </div>
-    `;
-  },
-
-  getSubnetComicHTML() {
-    return `
-      <div class="teacher-card">
-        <div class="avatar">Mask</div>
-        <div class="bubble">255.255.255.0 は前3つを見る！</div>
-      </div>
-
-      <div class="subnet-strip">
-        <span class="hi">192</span>
-        <span class="hi">168</span>
-        <span class="hi">0</span>
-        <span>10</span>
-      </div>
-
-      <div class="mask-strip">
-        <span>255</span>
-        <span>255</span>
-        <span>255</span>
-        <span>0</span>
-      </div>
-
-      <div class="comic-note">
-        同じネットワークを見るための物差し
-      </div>
-    `;
-  },
-
-  getDuplicateComicHTML() {
-    return `
-      <div class="teacher-card">
-        <div class="avatar">重複</div>
-        <div class="bubble">同じ住所が2台あるぞ！</div>
-      </div>
-
-      <div class="mini-devices">
-        <div class="ng">
-          <b>Node A</b>
-          <code>192.168.0.21</code>
-        </div>
-
-        <div class="ng">
-          <b>Node B</b>
-          <code>192.168.0.21</code>
-        </div>
-
-        <div class="ok">
-          <b>Console</b>
-          <code>192.168.0.10</code>
-        </div>
-      </div>
-
-      <div class="comic-note">
-        同じIPは通信不安定の原因
-      </div>
-    `;
-  },
-
-  getRightPaneHTML(simMode) {
-    return `
-      <div class="net-ip-right">
-        <div class="sim-frame">
-          <div class="grid-bg"></div>
-
-          <div class="interactive-layer" data-role="interactive-layer">
-            ${this.getInteractiveHTML(simMode)}
-          </div>
-        </div>
-      </div>
-    `;
+  getRightPaneHTML(mode) {
+    return `<div class="net-ip-right" data-role="interactive-layer">
+      ${this.getInteractiveHTML(mode)}
+    </div>`;
   },
 
   init(root = document) {
@@ -362,6 +189,7 @@ window.Module_NetIpAddress = {
 
         buttons.forEach((btn) => {
           btn.classList.toggle("active", btn === button);
+          btn.setAttribute("aria-pressed", String(btn === button));
         });
 
         this.bindInteractive(host);
@@ -371,11 +199,11 @@ window.Module_NetIpAddress = {
   },
 
   bindInteractive(host) {
-    host.querySelectorAll("[data-ip-version]").forEach(select => {
-      if (select.dataset.networkVersionBound) return;
-      select.dataset.networkVersionBound = "true";
-      select.addEventListener("change", () => {
-        this.versionState[select.dataset.ipVersion] = select.value;
+    host.querySelectorAll("[data-ip-version]").forEach(button => {
+      if (button.dataset.networkVersionBound) return;
+      button.dataset.networkVersionBound = "true";
+      button.addEventListener("click", () => {
+        this.versionState[button.dataset.ipVersion] = button.value;
         this.updateVersionResult(host);
       });
     });
@@ -424,15 +252,10 @@ window.Module_NetIpAddress = {
     if (slide.simMode === "version") this.versionState = {console:"v4",node:"v4"};
 
     host.querySelector('[data-role="slide-title"]').textContent =
-      slide.title;
-
-    host.querySelector('[data-role="visual-number"]').textContent =
-      String(index + 1);
-
-    host.querySelector('[data-role="image-title"]').textContent =
-      slide.imageTitle;
+      this.getSlideTitle(slide);
 
     this.updateLessonChrome(host, slide);
+    host.querySelector(".ip-guide-scroll").scrollTop = 0;
 
     host.querySelector('[data-role="comic-board"]').innerHTML =
       this.getComicHTML(slide.simMode);
@@ -469,7 +292,6 @@ window.Module_NetIpAddress = {
       consoleIpText: this.ipToString(this.state.consoleIp),
       nodeAIpText: this.ipToString(this.state.nodeAIp),
       nodeBIpText: this.ipToString(this.state.nodeBIp),
-      maskText: this.ipToString(this.state.mask),
       networkText: this.getNetworkPartText(this.state.consoleIp, this.state.mask)
     };
 
@@ -481,19 +303,23 @@ window.Module_NetIpAddress = {
   },
 
   updateResult(host, status) {
-    const page = host.closest(".common-lesson-page") || host;
-    const teacher = page.querySelector("#netipaddress-teacher-speech");
+    const result = host.querySelector(".ip-network-result");
+    result.dataset.status = status.kind;
+    result.textContent = status.title;
+    host.querySelector("[data-ip-diagnosis]").textContent = status.message;
 
-    if (!teacher) {
-      return;
+    const teacher = host.querySelector("#netipaddress-teacher-speech");
+    const mode = this.slides[Number(host.querySelector(".slide-btn.active").dataset.slide)].simMode;
+    if (status.kind === "error") {
+      teacher.textContent = status.message.split("。")[0] + "。";
+    } else if (mode === "subnet" && status.kind === "ok") {
+      teacher.textContent = "Maskだけで範囲が変わったね。現場では指定の設定に合わせよう。";
+    } else if (status.title.startsWith("OK")) {
+      const target = this.state.activeTarget === "nodeA" ? "A" : "B";
+      teacher.textContent = `Node ${target}は同じ範囲だね。次はリンク・Universe・送受信設定を確認しよう。`;
+    } else {
+      teacher.textContent = status.message.split("。")[0] + "。";
     }
-
-    const mode = this.slides[Number(host.querySelector(".slide-btn.active")?.dataset.slide || 0)]?.simMode;
-    teacher.dataset.status = status.kind;
-    teacher.innerHTML = `
-      <strong class="ip-teacher-status ${status.kind}">${status.title}</strong>
-      <span>${mode === "subnet" && status.kind === "ok" ? "Maskだけ変えて、通信範囲が変わったね。現場では指定のIP・Maskに合わせよう。" : status.message}</span>
-    `;
   },
 
   updateLines(host, status) {
@@ -508,32 +334,35 @@ window.Module_NetIpAddress = {
       return;
     }
 
-    aLine.className = `interactive-line line-a ${status.nodeAClass}`;
-    bLine.className = `interactive-line line-b ${status.nodeBClass}`;
+    aLine.className = `interactive-line ${status.nodeAClass}`;
+    bLine.className = `interactive-line ${status.nodeBClass}`;
+    const labels = {ok:"同一", ng:status.title.startsWith("NG") || status.kind === "ok" ? "別範囲" : "判定不可", error:"要確認"};
+    aNode.querySelector(".ip-node-state").textContent = labels[status.nodeAClass];
+    bNode.querySelector(".ip-node-state").textContent = labels[status.nodeBClass];
     aNode.className = `interactive-node node-a ${status.nodeAClass}`;
     bNode.className = `interactive-node node-b ${status.nodeBClass}`;
 
     if (aPacket) {
-      aPacket.className = this.getPacketClassName("packet-to-a", status.nodeAClass, "A");
+      aPacket.className = this.getPacketClassName(status.nodeAClass);
       aPacket.textContent = this.getPacketLabel(status.nodeAClass, "A");
     }
 
     if (bPacket) {
-      bPacket.className = this.getPacketClassName("packet-to-b", status.nodeBClass, "B");
+      bPacket.className = this.getPacketClassName(status.nodeBClass);
       bPacket.textContent = this.getPacketLabel(status.nodeBClass, "B");
     }
   },
 
-  getPacketClassName(baseClass, statusClass) {
+  getPacketClassName(statusClass) {
     if (statusClass === "ng") {
-      return `packet-dot ${baseClass} blocked`;
+      return `packet-dot blocked`;
     }
 
     if (statusClass === "error") {
-      return `packet-dot ${baseClass} error-packet`;
+      return `packet-dot error-packet`;
     }
 
-    return `packet-dot ${baseClass} ok-packet`;
+    return `packet-dot ok-packet`;
   },
 
   getPacketLabel(statusClass, defaultLabel) {
@@ -546,10 +375,9 @@ window.Module_NetIpAddress = {
 
   updateTargetButtons(host) {
     host.querySelectorAll("[data-target]").forEach((button) => {
-      button.classList.toggle(
-        "active",
-        button.dataset.target === this.state.activeTarget
-      );
+      const selected = button.dataset.target === this.state.activeTarget;
+      button.classList.toggle("active", selected);
+      button.setAttribute("aria-pressed", String(selected));
     });
   },
 
@@ -557,8 +385,30 @@ window.Module_NetIpAddress = {
   versionState: {console:"v4",node:"dual"},
 
   getVersionControlsHTML() {
-    const selector = (key,label) => `<label>${label}<select data-ip-version="${key}">${[["v4","IPv4のみ"],["v6","IPv6のみ"],["dual","両方に対応"]].map(([v,t])=>`<option value="${v}" ${this.versionState[key]===v?"selected":""}>${t}</option>`).join("")}</select></label>`;
-    return `<div class="ip-version-lab"><h3>CHALLENGE 5｜機器の対応を変えてみよう</h3><div class="ip-version-devices">${selector("console","照明卓")}<span aria-hidden="true">↔</span>${selector("node","Node")}</div><div class="ip-version-path" data-version-path></div><div class="ip-version-result" data-version-result role="status"></div><p>同じLANに接続し、変換機器なしとした模式モデル。IPの対応だけを比較します。</p></div>`;
+    const choices = [["v4", "IPv4のみ"], ["v6", "IPv6のみ"], ["dual", "両方に対応"]];
+    const device = (key, label) => `
+      <fieldset class="ip-version-device">
+        <legend>${label}</legend>
+        <div class="ip-version-options">
+          ${choices.map(([value, name]) => `
+            <button type="button" data-ip-version="${key}" value="${value}"
+                    aria-pressed="${this.versionState[key] === value}">${name}</button>
+          `).join("")}
+        </div>
+      </fieldset>`;
+    return `<div class="ip-version-lab">
+      <section class="ip-version-settings" aria-labelledby="ip-version-heading">
+        <h3 id="ip-version-heading">対応するIP方式</h3>
+        ${device("console","照明卓")}
+        ${device("node","Node")}
+      </section>
+      <section class="ip-version-comparison" aria-labelledby="ip-version-result-heading">
+        <h3 id="ip-version-result-heading">通信判定</h3>
+        <div class="ip-version-path" data-version-path></div>
+        <div class="ip-network-result" data-version-result role="status"></div>
+        <p>同じLAN・変換機器なしで、IP方式の対応を比較します。</p>
+      </section>
+    </div>`;
   },
 
   getVersionCompatibility(a,b) {
@@ -570,25 +420,25 @@ window.Module_NetIpAddress = {
     const result = host.querySelector("[data-version-result]");
     if (!result) return;
     const common = this.getVersionCompatibility(this.versionState.console,this.versionState.node);
+    host.querySelectorAll("[data-ip-version]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.value === this.versionState[button.dataset.ipVersion]));
+    });
     const path = host.querySelector("[data-version-path]");
     const ok = common.length>0;
     result.textContent = ok ? "共通のIP方式："+common.join("・") : "共通のIP方式なし";
     result.dataset.status = ok?"ok":"ng";
     if(path) path.textContent = ok ? "Console ━ "+common.join(" / ")+" ━ Node" : "Console ━ × ━ Node";
-    const teacher = (host.closest(".common-lesson-page")||host).querySelector("#netipaddress-teacher-speech");
-    if(teacher) teacher.textContent = ok ? "共通のIP方式が見つかったね。次は照明プロトコルとIP設定が対応しているか確認しよう。" : "LANケーブルがつながっていても、共通のIP方式がなければ直接IP通信できないよ。";
+    const teacher = host.querySelector("#netipaddress-teacher-speech");
+    teacher.textContent = ok ? "共通の方式があるね。照明プロトコルとIP設定も確認しよう。" : "共通の方式がないと、同じLANでも直接IP通信できないよ。";
+    host.querySelector("[data-ip-diagnosis]").textContent = teacher.textContent;
   },
 
   getInteractiveHTML(mode) {
     if (mode === "version") return this.getVersionControlsHTML();
     return `
-      <div class="interactive-root mode-${mode}">
-        <div class="interactive-main">
-          ${this.getInputPanelHTML(mode)}
-          <div class="interactive-diagram-wrap">
-            ${this.getNetworkDiagramHTML(mode)}
-          </div>
-        </div>
+      <div class="interactive-main mode-${mode}">
+        ${this.getInputPanelHTML(mode)}
+        ${this.getNetworkDiagramHTML(mode)}
       </div>
     `;
   },
@@ -617,99 +467,41 @@ window.Module_NetIpAddress = {
 
   updateLessonChrome(host, slide) {
     const page = host.closest(".common-lesson-page") || host;
-    const explain = page.querySelector("#netipaddress-common-explain");
+    const explain = host.querySelector(".ip-guide-scroll");
     const checkerTitle = page.querySelector('[data-role="checker-title"]');
     const checkerSub = page.querySelector('[data-role="checker-sub"]');
     const [title, sub] = this.getCheckerTitles(slide.simMode);
 
     if (checkerTitle) checkerTitle.textContent = title;
     if (checkerSub) checkerSub.textContent = sub;
-    if (explain) {
-      explain.innerHTML = `
-        <div class="network-panel-title">${slide.pointHead}</div>
-        <div class="network-panel-body">${slide.pointText}</div>
-        <div class="network-panel-map">${slide.bottomNote}</div>
-      `;
-    }
-  },
-
-
-  getChallengeHTML(mode) {
-    const challenges = {
-      address: {
-        title: "CHALLENGE 1",
-        action: "Console / Node A / Node B の数字を変えてみる",
-        goal: "機器ごとに違う住所を持つことを確認する",
-        hint: "最後の数字を変える"
-      },
-      same: {
-        title: "CHALLENGE 2",
-        action: "Node B の3番目の数字を変えてみる",
-        goal: "同じ町内に変更すると判定が変わることを確認する",
-        hint: "Node Bの3番目：1→0"
-      },
-      subnet: {
-        title: "CHALLENGE 3",
-        action: "Mask を 255.255.255.0 から 255.255.0.0 に変える",
-        goal: "見える範囲が広がることを確認する",
-        hint: "IPはそのまま、Maskだけ変更"
-      },
-      duplicate: {
-        title: "CHALLENGE 4",
-        action: "Node B の最後の数字を22に戻してみる",
-        goal: "IP重複を解消できることを確認する",
-        hint: "Node Bの最後：21→22"
-      }
-    };
-
-    const item = challenges[mode] || challenges.address;
-
-    return `
-      <div class="sim-challenge">
-        <div class="challenge-badge">${item.title}</div>
-        <div class="challenge-main">
-          <b>${item.action}</b>
-          <span>${item.goal}</span>
-        </div>
-        <div class="challenge-hint">${item.hint}</div>
-      </div>
-    `;
-  },
-
-  getInteractiveHeaderHTML(mode) {
-    const [title, sub] = this.getCheckerTitles(mode);
-
-    return `
-      <div class="interactive-header">
-        <b>${title}</b>
-        <span>${sub}</span>
-      </div>
-    `;
+    const {action, goal, hint} = this.getChallengeData(slide.simMode);
+    explain.innerHTML = `
+      <h3 id="ip-guide-title">${slide.pointHead}</h3>
+      <p>${slide.pointText}</p>
+      <p><strong>操作：</strong>${action}。<br>${goal}。</p>
+      <details class="common-lesson-supplement">
+        <summary>ヒントと補足</summary>
+        <p>${hint}</p>
+        <p>${slide.bottomNote}</p>
+        <p data-ip-diagnosis></p>
+      </details>`;
   },
 
   getInputPanelHTML(mode) {
-    const challenge = this.getChallengeData(mode);
-
     return `
-      <div class="ip-control-panel role-input">
-        <div class="control-title">
-          <b>IP INPUT <em>${challenge.title}</em></b>
-          <span>${challenge.action}</span>
-        </div>
-
-        <div class="input-rows">
-          ${this.getIpRowHTML("Console", "consoleIp", this.state.consoleIp)}
-          ${this.getIpRowHTML("Node A", "nodeAIp", this.state.nodeAIp)}
-          ${this.getIpRowHTML("Node B", "nodeBIp", this.state.nodeBIp)}
-          ${this.getIpRowHTML("Subnet", "mask", this.state.mask)}
-        </div>
-
-        <div class="subnet-readout role-subnet">
-          <span>Subnet Mask</span>
-          <b data-role="maskText">${this.ipToString(this.state.mask)}</b>
-          <em>ネットワーク：<i data-role="networkText">${this.getNetworkPartText(this.state.consoleIp, this.state.mask)}</i></em>
-        </div>
-
+      <div class="ip-control-panel">
+        <section aria-labelledby="ip-mask-heading">
+          <h3 id="ip-mask-heading">Subnet Mask設定</h3>
+          ${this.getIpRowHTML("共通Mask", "mask", this.state.mask)}
+        </section>
+        <section aria-labelledby="ip-address-heading">
+          <h3 id="ip-address-heading">IPアドレス設定</h3>
+          <div class="input-rows">
+            ${this.getIpRowHTML("Console", "consoleIp", this.state.consoleIp)}
+            ${this.getIpRowHTML("Node A", "nodeAIp", this.state.nodeAIp)}
+            ${this.getIpRowHTML("Node B", "nodeBIp", this.state.nodeBIp)}
+          </div>
+        </section>
         <div class="preset-row">
           <button data-preset="normal">正常</button>
           <button data-preset="differentNetwork">別ネットワーク</button>
@@ -724,28 +516,29 @@ window.Module_NetIpAddress = {
   getChallengeData(mode) {
     const challenges = {
       address: {
-        title: "CHALLENGE 1",
         action: "各機器の最後の数字を変えてみる",
         goal: "機器ごとに違う住所を持つことを確認する",
         hint: "最後の数字を変える"
       },
       same: {
-        title: "CHALLENGE 2",
-        action: "Node Bの3番目の数字を1から0へ変えてみよう。",
+        action: "Node Bの3番目の数字を1から0へ変えてみよう",
         goal: "同じ町内に変更すると判定が変わることを確認する",
         hint: "Node Bの3番目：1→0"
       },
       subnet: {
-        title: "CHALLENGE 3",
-        action: "IPはそのまま、Mask /16 と /24 を切り替えてみよう。",
+        action: "IPはそのまま、Mask /16 と /24 を切り替えてみよう",
         goal: "見える範囲が広がることを確認する",
         hint: "プリセット：Mask /16"
       },
       duplicate: {
-        title: "CHALLENGE 4",
-        action: "Node Bの最後の数字を21から22へ変えてみよう。",
+        action: "Node Bの最後の数字を21から22へ変えてみよう",
         goal: "IP重複が解消することを確認する",
         hint: "Node Bの最後：21→22"
+      },
+      version: {
+        action: "照明卓とNodeが対応する方式を選ぶ",
+        goal: "共通して使えるIP方式があるか確かめる",
+        hint: "一方をIPv4のみ、もう一方をIPv6のみにしてから、両方に対応へ変えてみよう。"
       }
     };
 
@@ -755,7 +548,7 @@ window.Module_NetIpAddress = {
   getIpRowHTML(label, group, values) {
     return `
       <div class="ip-row-control ${this.getIpRowRoleClass(label)}">
-        <label>${label}</label>
+        <span class="ip-device-label">${label}</span>
 
         <div class="octet-inputs">
           ${values
@@ -767,6 +560,7 @@ window.Module_NetIpAddress = {
                   max="255"
                   step="1"
                   value="${value}"
+                  aria-label="${label} ${index + 1}番目の数字"
                   data-ip-field
                   data-group="${group}"
                   data-index="${index}"
@@ -792,39 +586,41 @@ window.Module_NetIpAddress = {
   },
 
   getNetworkDiagramHTML(mode) {
+    const node = (key, label, ip) => `
+      <div class="ip-node-branch">
+        <div class="interactive-line" data-role="line-${key}" aria-hidden="true">
+          <span class="packet-dot" data-role="packet-${key}">${label}</span>
+        </div>
+        <div class="interactive-node node-${key}" data-role="node-${key}-box">
+          <b>Node ${label}</b>
+          <span class="ip-node-state"></span>
+          <span class="ip-node-address" data-role="node${label}IpText">${this.ipToString(ip)}</span>
+          <button type="button" data-target="node${label}">${label}を判定</button>
+          ${mode === "subnet" ? `<span class="ip-fixture" data-fixture="${key}" aria-label="灯具の模式表示"></span>` : ""}
+        </div>
+      </div>`;
     return `
-      <div class="interactive-diagram role-diagram">
-        <div class="diagram-console role-console">
-          <b>CONSOLE</b>
-          <span data-role="consoleIpText">${this.ipToString(this.state.consoleIp)}</span>
+      <section class="ip-result-panel" aria-labelledby="ip-result-heading">
+        <div class="ip-result-head">
+          <h3 id="ip-result-heading">通信判定</h3>
+          <div class="ip-network-result" role="status"></div>
         </div>
-
-        <div class="judge-block role-check">
-          <b>CHECK</b>
-          <span>Mask：<i data-role="maskText">${this.ipToString(this.state.mask)}</i></span>
-          <em>Network：<i data-role="networkText">${this.getNetworkPartText(this.state.consoleIp, this.state.mask)}</i></em>
+        <div class="interactive-diagram">
+          <div class="diagram-console">
+            <b>Console</b>
+            <span data-role="consoleIpText">${this.ipToString(this.state.consoleIp)}</span>
+          </div>
+          <div class="interactive-line" aria-hidden="true"><span class="packet-dot">IP</span></div>
+          <div class="judge-block">
+            <b>照明卓の範囲</b>
+            <span data-role="networkText">${this.getNetworkPartText(this.state.consoleIp, this.state.mask)}</span>
+          </div>
+          <div class="ip-node-branches">
+            ${node("a", "A", this.state.nodeAIp)}
+            ${node("b", "B", this.state.nodeBIp)}
+          </div>
         </div>
-
-        <div class="interactive-node node-a" data-role="node-a-box">
-          <b>NODE A</b>
-          <span data-role="nodeAIpText">${this.ipToString(this.state.nodeAIp)}</span>
-          <button data-target="nodeA">Aを判定</button>${mode === "subnet" ? '<span data-fixture="a" aria-live="polite">灯具 A</span>' : ""}
-        </div>
-
-        <div class="interactive-node node-b" data-role="node-b-box">
-          <b>NODE B</b>
-          <span data-role="nodeBIpText">${this.ipToString(this.state.nodeBIp)}</span>
-          <button data-target="nodeB">Bを判定</button>${mode === "subnet" ? '<span data-fixture="b" aria-live="polite">灯具 B</span>' : ""}
-        </div>
-
-        <div class="interactive-line line-console"></div>
-        <div class="interactive-line line-a" data-role="line-a"></div>
-        <div class="interactive-line line-b" data-role="line-b"></div>
-
-        <div class="packet-dot packet-to-check">IP</div>
-        <div class="packet-dot packet-to-a" data-role="packet-a">A</div>
-        <div class="packet-dot packet-to-b" data-role="packet-b">B</div>
-      </div>
+      </section>
     `;
   },
 
@@ -832,19 +628,10 @@ window.Module_NetIpAddress = {
     for (const [key,cls] of [["a",status.nodeAClass],["b",status.nodeBClass]]) {
       const el=host.querySelector(`[data-fixture="${key}"]`);
       if(el) {
-        el.textContent = cls === "ok" ? "● 点灯（模式）" : cls === "error" ? "？ 不安定" : "○ 不点灯（模式）";
+        el.textContent = cls === "ok" ? "● 点灯" : cls === "error" ? "？ 不安定" : "○ 不点灯";
         el.dataset.status=cls;
       }
     }
-  },
-
-  getResultHTML() {
-    return `
-      <div class="interactive-result wait" data-role="interactive-result">
-        <b>CHECK</b>
-        <span>IPを変更すると判定が変わります。</span>
-      </div>
-    `;
   },
 
   getNetworkStatus() {

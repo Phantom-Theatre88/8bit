@@ -70,18 +70,9 @@
       operationGuide: 'Calibration / Error / 8・16-bit比較'
     },
     netipaddress: {
-      bottomLayout: 'two',
+      layout: 'split',
       title: 'IPアドレス',
-      sub: '機器ごとの住所、同一ネットワーク、サブネットマスク、重複を確認する。',
-      explain: [
-        'IPアドレスはネットワーク上の<b>機器ごとの住所</b>です。',
-        '通信にはアドレスだけでなく、サブネットマスクも関係します。',
-        '<span class="pink">同じIPの重複</span>は通信エラーの原因になります。'
-      ],
-      teacher: 'CHALLENGEの順に数値を変え、どこまでが同じネットワークなのかを確認しよう。アドレスが違って見えても同じ範囲の場合があり、同じアドレスを2台へ付けると重複になります。',
-      remember: ['□ IPは機器ごとの住所', '□ Maskで範囲を決める', '□ 同じIPを重複させない'],
-      tip: 'IPだけでなくMaskも確認。',
-      operationGuide: 'IP変更 / Mask確認 / 重複テスト'
+      sub: '照明卓とNodeのIP設定を見て、通信できる条件を確かめよう。'
     },
     netartnet: {
       bottomLayout: 'two',
@@ -141,14 +132,18 @@
     }
   };
 
+  function teacherImage() {
+    return '<img class="common-teacher-img" src="assets/analog_teacher_pointing.webp" alt="照明教材の先生">';
+  }
+
   function render(key, moduleHTML) {
     const lesson = lessons[key];
     if (!lesson) return moduleHTML;
     const networkClass = ['netartnet', 'netbroadcast', 'netsacn'].includes(key) ? ' network-main' : '';
-    const networkExplainId = ['netipaddress', 'netartnet', 'netbroadcast', 'netsacn'].includes(key)
+    const networkExplainId = ['netartnet', 'netbroadcast', 'netsacn'].includes(key)
       ? ` id="${key}-common-explain"`
       : '';
-    const teacherSpeechId = ['netipaddress','netartnet','netbroadcast','netsacn'].includes(key)
+    const teacherSpeechId = ['netartnet','netbroadcast','netsacn'].includes(key)
       ? ` id="${key}-teacher-speech"`
       : key === 'ledcolormix' ? ' id="ledmix-teacher-speech"' : '';
     let titleExtra = '';
@@ -161,18 +156,19 @@
     if (['netartnet', 'netbroadcast', 'netsacn'].includes(key)) {
       titleExtra = `<div class="network-title-tools" data-network-tools="${key}"><div data-network-speed-slot="${key}"></div><button class="network-expand-button" type="button" data-network-expand="${key}" aria-label="ネットワークシミュレーションを拡大">⛶ 拡大</button></div>`;
     }
+    const split = lesson.layout === 'split';
     const two = lesson.bottomLayout === 'two';
-    const explain = key === 'ledcolormix' ? '<div data-ledmix-explain></div><div data-ledmix-concept></div>' : lesson.explain.map(item => `<div>${item}</div>`).join('');
-    const remember = lesson.remember.map(item => `<div class="common-remember-item">${item}</div>`).join('');
+    const explain = key === 'ledcolormix' ? '<div data-ledmix-explain></div><div data-ledmix-concept></div>' : (lesson.explain ?? []).map(item => `<div>${item}</div>`).join('');
+    const remember = (lesson.remember ?? []).map(item => `<div class="common-remember-item">${item}</div>`).join('');
     return `
-      <div class="common-lesson-page ${key}-page" data-version="3.0.1">
+      <div class="common-lesson-page ${key}-page${split ? ' common-lesson-split' : ''}" data-version="3.0.1">
         <header class="common-page-titlebar"><div class="common-page-heading"><h1 class="common-page-title">${lesson.title}</h1><div class="common-page-sub">${lesson.sub}</div></div>${titleExtra}</header>
         <section class="common-page-main ${key}-main${networkClass}">${moduleHTML}</section>
-        <section class="common-page-bottom${two ? ' common-page-bottom-two' : ''}">
+        ${split ? '' : `<section class="common-page-bottom${two ? ' common-page-bottom-two' : ''}">
           <section class="common-bottom-card"><h2 class="common-bottom-title">▤ 解説</h2><div class="common-explain-list"${networkExplainId}>${explain}</div><details class="common-lesson-supplement"><summary>操作の確認</summary><p>${lesson.operationGuide}</p>${['netipaddress','netartnet','netbroadcast','netsacn','explain'].includes(key) ? `<p>${lesson.tip}</p>` : ''}</details></section>
-          <section class="common-bottom-card common-teacher-card"><img class="common-teacher-img" src="assets/analog_teacher_pointing.webp" alt="照明教材の先生"><div class="common-teacher-copy"><h3>先生のひとこと</h3><div class="common-teacher-speech"${teacherSpeechId}>${lesson.teacher}</div></div></section>
+          <section class="common-bottom-card common-teacher-card">${teacherImage()}<div class="common-teacher-copy"><h3>先生のひとこと</h3><div class="common-teacher-speech"${teacherSpeechId}>${lesson.teacher}</div></div></section>
           ${two ? '' : `<section class="common-bottom-card common-remember-card"><h2 class="common-bottom-title">♙ 覚えておこう</h2><div class="common-remember-list">${remember}</div><div class="common-tip">⚡ 操作TIP<br>${lesson.tip}</div></section>`}
-        </section>
+        </section>`}
 
       </div>`;
   }
@@ -188,5 +184,5 @@
     slot.replaceWith(element);
   }
 
-  window.NextUiLessonShell = { lessons, render, wrapElement };
+  window.NextUiLessonShell = { lessons, render, wrapElement, teacherImage };
 })();
