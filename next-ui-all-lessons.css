@@ -229,6 +229,34 @@
   object-fit: contain;
   border-radius: 6px;
 }
+.netipaddress-main .ip-comic-art { position: relative; min-width: 0; }
+.netipaddress-main .ip-comic-equipment {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 8%;
+  background: #faf1dd;
+  pointer-events: none;
+}
+.netipaddress-main .ip-comic-equipment img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.netipaddress-main .ip-comic-desk { background: linear-gradient(#fff6d9, #f1ca8b); }
+.netipaddress-main .ip-comic-blue { background: #e4f5fb; }
+.netipaddress-main .ip-comic-rose { background: #fde9e4; }
+.netipaddress-main .ip-comic-green { background: #edf7de; }
+.netipaddress-main .ip-comic-scene {
+  background: #ad988a;
+  clip-path: polygon(20% 0, 94% 0, 94% 18%, 90% 22%, 90% 88%, 100% 88%, 100% 100%, 0 100%, 0 75%, 18% 54%);
+}
+.netipaddress-main .ip-comic-inline { background: #e9e5fb; }
+.netipaddress-main .ip-comic-behind-card {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 45% 100%, 45% 75%, 0 55%);
+}
 .netipaddress-main .ip-guide {
   display: grid;
   grid-template-columns: 80px minmax(0, 1fr) 44px;
@@ -401,6 +429,17 @@
   color: #edf8ff;
   background: #0b1a24;
 }
+.netipaddress-main .ip-result-device {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.netipaddress-main .ip-result-device img {
+  width: 25px;
+  height: 18px;
+  object-fit: contain;
+}
 .netipaddress-main .judge-block { border-color: #ff9c4d; text-align: center; }
 .netipaddress-main :is(.diagram-console, .judge-block, .interactive-node) b {
   font-size: var(--eightbit-type-support);
@@ -483,8 +522,18 @@
 .netipaddress-main .ip-version-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .netipaddress-main .ip-version-options button { min-height: 44px; }
 .netipaddress-main .ip-version-comparison {
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
+  align-self: start;
+  row-gap: var(--eightbit-lesson-inset);
 }
+.netipaddress-main .ip-version-comparison .ip-network-result {
+  padding: 3px 9px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font-size: var(--eightbit-type-page-title);
+}
+.netipaddress-main .ip-version-comparison .ip-network-result[data-status="ok"] { background: #103027; }
+.netipaddress-main .ip-version-comparison .ip-network-result[data-status="ng"] { background: #361c25; color: #ff9fae; }
 .netipaddress-main .ip-version-comparison p {
   margin: 0;
   font-size: var(--eightbit-type-support);
@@ -492,8 +541,9 @@
 }
 .netipaddress-main .ip-version-diagram {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(50px, .55fr) minmax(0, 1fr);
-  grid-template-rows: minmax(60px, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) minmax(68px, .35fr) minmax(0, 1fr);
+  grid-template-rows: minmax(60px, auto) auto auto;
+  align-content: center;
   min-height: 0;
   gap: var(--eightbit-lesson-gap) 4px;
   align-items: stretch;
@@ -504,6 +554,7 @@
   min-width: 0;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
+  height: clamp(83px, calc(100dvh - 580px), 194px);
   text-align: center;
   font-size: var(--eightbit-type-support);
   font-weight: 700;
@@ -566,7 +617,7 @@
 }
 .netipaddress-main .ip-version-lane[data-available="true"] .ip-version-route { color: #9affbf; }
 .netipaddress-main .ip-version-lane[data-available="true"] .ip-version-route::before {
-  border-top: 2px solid #53da99;
+  border-top: 3px solid #53da99;
 }
 .netipaddress-main .ip-version-mark {
   position: relative;
@@ -578,15 +629,20 @@
   position: absolute;
   top: calc(50% - 2px);
   left: 0;
-  width: 8px;
+  width: 12px;
   height: 4px;
   border-radius: 2px;
   background: #9affbf;
   animation: ip-version-packet 2s linear infinite;
 }
-@keyframes ip-version-packet { to { left: calc(100% - 8px); } }
+@keyframes ip-version-packet { to { left: calc(100% - 12px); } }
 @media (prefers-reduced-motion: reduce) {
   .netipaddress-main .ip-version-packet { animation: none; left: 4px; }
+}
+
+@media (orientation: landscape) and (max-height: 750px) {
+  .netipaddress-main .ip-version-comparison { row-gap: var(--eightbit-lesson-gap); }
+  .netipaddress-main .ip-version-gear { height: clamp(82px, calc(100dvh - 592px), 154px); }
 }
 
 @media (orientation: portrait), (max-width: 959px) {
@@ -595,7 +651,7 @@
   .netipaddress-main .lesson-comic-image { max-height: none; }
   .netipaddress-main .ip-guide-scroll { max-height: 18rem; }
   .netipaddress-main .ip-node-branches { min-height: 200px; }
-  .netipaddress-main .ip-version-diagram { grid-template-rows: clamp(90px, 22vw, 220px) auto auto; }
+  .netipaddress-main .ip-version-gear { height: clamp(90px, 22vw, 220px); }
 }
 
 @media (max-width: 510px) {

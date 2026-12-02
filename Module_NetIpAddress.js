@@ -33,28 +33,28 @@ window.Module_NetIpAddress = {
         "title": "2. 同じ町内？ 別の町内？",
         "pointHead": "Subnet Maskは住所のどこまでを見るかを決める",
         "pointText": "255.255.255.0なら市区町村まで、255.255.0.0なら都道府県までを見るイメージ。この例では255の部分が同じか確認します。",
-        "bottomNote": "全機器共通のMaskで、同じLAN内を比較します。絵のNodeは模式図です。",
+        "bottomNote": "全機器共通のMaskで、同じLAN内を比較します。NodeはLANと灯具のDMXをつなぐ機器です。",
         "simMode": "same"
     },
     {
         "title": "3. あれ？ 灯具が点かない！",
         "pointHead": "IPとSubnet Maskを両方確認しよう",
         "pointText": "Node Bだけ別の町内にいる状態で、全機器のMaskを変更するとどうなるかな？ IPアドレスはそのままで比較してみよう。",
-        "bottomNote": "同じLAN・ルーターなしのUnicastを比較します。絵ではNode本体を省略しています。現場では指定のIP・Maskに合わせよう。",
+        "bottomNote": "同じLAN・ルーターなしのUnicastを比較します。Switchから各NodeへLANでつなぎ、Nodeから灯具へはDMXを送ります。現場では指定のIP・Maskに合わせよう。",
         "simMode": "subnet"
     },
     {
         "title": "4. 同じ住所が2つある！",
         "pointHead": "同じIPアドレスは使わない",
         "pointText": "Node AとNode Bの住所が同じだと、送り先が混乱して通信が不安定になることがあります。",
-        "bottomNote": "Node AとBに別々のIPを設定しよう。絵のNodeは模式図です。",
+        "bottomNote": "Node AとBに別々のIPを設定しよう。NodeはLANと灯具のDMXをつなぐ機器です。",
         "simMode": "duplicate"
     },
     {
         "title": "5. IPv4 と IPv6",
         "pointHead": "照明機器の対応を確認しよう",
         "pointText": "IPv4は32bit、IPv6は128bit。両方に対応する機器もあります。卓とNodeで共通のIP方式を使えるか確認しよう。",
-        "bottomNote": "絵のNodeは模式図です。卓とNodeに共通のIP方式があっても、照明プロトコルとIP設定の確認が必要です。",
+        "bottomNote": "NodeはLANと灯具のDMXをつなぐ機器です。卓とNodeに共通のIP方式があっても、照明プロトコルとIP設定の確認が必要です。",
         "simMode": "version"
     }
 ],
@@ -130,6 +130,11 @@ window.Module_NetIpAddress = {
       .join("");
   },
 
+  getEquipmentImage(device, className = "") {
+    const file = device === "console" ? "network_console.webp" : "network_dmx_node.webp";
+    return `<img class="${className}" src="assets/net/${file}" alt="" draggable="false">`;
+  },
+
   getComicHTML(mode) {
     const imageMap = {
       address: "assets/net/net_ip_01_address_v2.webp",
@@ -150,14 +155,38 @@ window.Module_NetIpAddress = {
     const src = imageMap[mode] || imageMap.address;
     const alt = altMap[mode] || "IPアドレス教材イラスト";
 
+    // Positions are measured on a 480 × 320 view of each original illustration.
+    // The actual Network Switch in questions 3 and 4 stays visible.
+    const equipment = {
+      address: [
+        ["console",143,191,113,71,"desk"], ["node",264,203,90,60,"desk"], ["node",367,202,91,61,"desk"]
+      ],
+      same: [
+        ["console",144,79,60,31,"blue"], ["node",254,91,54,20,"blue"], ["node",390,92,52,19,"rose"]
+      ],
+      subnet: [
+        ["console",46,115,63,34,"scene"], ["console",347,115,64,34,"scene"],
+        ["node",39,171,25,13,"inline"], ["node",123,171,25,13,"inline"],
+        ["node",334,171,25,13,"inline"], ["node",419,171,25,13,"inline"]
+      ],
+      duplicate: [
+        ["console",237,43,107,66,"behind-card"], ["node",190,198,66,22,"cream"], ["node",316,198,80,22,"cream"]
+      ],
+      version: [
+        ["console",15,218,56,29,"blue"], ["node",105,227,50,19,"blue"],
+        ["console",165,218,56,29,"rose"], ["node",260,227,51,19,"rose"],
+        ["console",320,218,55,29,"green"], ["node",413,227,52,19,"green"]
+      ]
+    };
     return `
-      <img
-        class="lesson-comic-image" draggable="false"
-        src="${src}"
-        alt="${alt}"
-        loading="eager"
-      />
-    `;
+      <div class="ip-comic-art">
+        <img class="lesson-comic-image" draggable="false" src="${src}" alt="${alt}" loading="eager">
+        ${equipment[mode].map(([device,x,y,w,h,backdrop]) => `
+          <span class="ip-comic-equipment ip-comic-${backdrop}" aria-hidden="true"
+                style="left:${x/4.8}%;top:${y/3.2}%;width:${w/4.8}%;height:${h/3.2}%">
+            ${this.getEquipmentImage(device)}
+          </span>`).join("")}
+      </div>`;
   },
 
   getRightPaneHTML(mode) {
@@ -467,12 +496,12 @@ window.Module_NetIpAddress = {
         </div>
         <div class="ip-version-diagram" aria-label="同じEthernet上で使えるIP方式の比較">
           <figure class="ip-version-gear">
-            <img src="assets/net/network_console.webp" alt="" width="1524" height="995">
+            ${this.getEquipmentImage("console")}
             <figcaption>照明卓</figcaption>
           </figure>
           <span class="ip-version-medium">同じ<br>Ethernet</span>
           <figure class="ip-version-gear">
-            <img src="assets/net/network_dmx_node.webp" alt="" width="1460" height="952">
+            ${this.getEquipmentImage("node")}
             <figcaption>DMX Node</figcaption>
           </figure>
           ${lane("IPv4")}
@@ -683,7 +712,7 @@ window.Module_NetIpAddress = {
           <span class="packet-dot" data-role="packet-${key}">${label}</span>
         </div>
         <div class="interactive-node node-${key}" data-role="node-${key}-box">
-          <b>Node ${label}</b>
+          <b class="ip-result-device">${this.getEquipmentImage("node")}Node ${label}</b>
           <span class="ip-node-state"></span>
           <span class="ip-node-address" data-role="node${label}IpText">${this.ipToString(ip)}</span>
           <button type="button" data-target="node${label}">${label}を判定</button>
@@ -698,7 +727,7 @@ window.Module_NetIpAddress = {
         </div>
         <div class="interactive-diagram">
           <div class="diagram-console">
-            <b>Console</b>
+            <b class="ip-result-device">${this.getEquipmentImage("console")}Console</b>
             <span data-role="consoleIpText">${this.ipToString(this.state.consoleIp)}</span>
           </div>
           <div class="interactive-line" aria-hidden="true"><span class="packet-dot">IP</span></div>
