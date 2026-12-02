@@ -40,6 +40,13 @@
 }
 
 .common-page-heading { min-width: 0; }
+/* Keep the shared 42px title slot: match the V-W-A landscape heading layout. */
+@media (orientation:landscape) and (min-width:960px) {
+  .common-page-titlebar { padding-block: 0; }
+  .common-page-heading { display: flex; align-items: center; gap: 18px; flex: 1 1 auto; }
+  .common-page-heading .common-page-title { flex: 0 0 auto; white-space: nowrap; }
+  .common-page-heading .common-page-sub { margin: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
 .common-page-title{
   margin: 0;
   color: #f2f5f7;
@@ -227,34 +234,6 @@
   aspect-ratio: 3 / 2;
   object-fit: contain;
   border-radius: 6px;
-}
-.netipaddress-main .ip-comic-art { position: relative; min-width: 0; }
-.netipaddress-main .ip-comic-equipment {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  border-radius: 8%;
-  background: #faf1dd;
-  pointer-events: none;
-}
-.netipaddress-main .ip-comic-equipment img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: contain;
-}
-.netipaddress-main .ip-comic-desk { background: linear-gradient(#fff6d9, #f1ca8b); }
-.netipaddress-main .ip-comic-blue { background: #e4f5fb; }
-.netipaddress-main .ip-comic-rose { background: #fde9e4; }
-.netipaddress-main .ip-comic-green { background: #edf7de; }
-.netipaddress-main .ip-comic-scene {
-  background: #ad988a;
-  clip-path: polygon(20% 0, 94% 0, 94% 18%, 90% 22%, 90% 88%, 100% 88%, 100% 100%, 0 100%, 0 75%, 18% 54%);
-}
-.netipaddress-main .ip-comic-inline { background: #e9e5fb; }
-.netipaddress-main .ip-comic-behind-card {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 45% 100%, 45% 75%, 0 55%);
 }
 .netipaddress-main .ip-guide {
   display: grid;
