@@ -56,11 +56,11 @@ const Module_NetDmxFixtureCatalog = (() => {
                             <a class="dmx-fixture-official" target="_blank" rel="noopener noreferrer">メーカー公式 ↗</a>
                         </section>`).join('')}
                 </div>
-                <p class="dmx-fixture-note">機種は上下スワイプまたは▲▼で切替。画像は灯具の種類ごとの代表姿図です。</p>
+                <p class="dmx-fixture-note">機種は上下スワイプまたは▲▼で切替。各列の画像は種類ごとの代表姿図です。</p>
                 <div class="dmx-fixture-count">
                     <label for="dmx-fixture-quantity">灯具台数</label>
                     <button type="button" data-quantity-step="-1" aria-label="台数を1台減らす">−</button>
-                    <input type="range" id="dmx-fixture-quantity" min="1" max="120" value="12">
+                    <input type="range" id="dmx-fixture-quantity" min="1" max="120" value="24">
                     <button type="button" data-quantity-step="1" aria-label="台数を1台増やす">＋</button>
                     <output for="dmx-fixture-quantity"></output>
                 </div>
@@ -69,11 +69,11 @@ const Module_NetDmxFixtureCatalog = (() => {
                     <div><span>1 Universeの収容台数</span><strong data-result="capacity"></strong></div>
                     <div><span>必要Universe数</span><strong data-result="universes"></strong></div>
                 </div>
-                <p class="dmx-fixture-note dmx-fixture-conditions"></p>
-                <div class="dmx-fixture-train-heading">DMX通信列車 <span>1本で1 Universe</span></div>
+                <div class="dmx-fixture-train-heading">DMX通信列車 <span>1本で1 Universe</span><strong class="dmx-fixture-train-count"></strong></div>
                 <div class="dmx-fixture-train-scroll" role="region" tabindex="0" aria-label="UniverseごとのDMX通信列車">
                     <ol class="dmx-fixture-trains"></ol>
                 </div>
+                <p class="dmx-fixture-note dmx-fixture-conditions"></p>
             </section>`;
     }
 
@@ -85,6 +85,7 @@ const Module_NetDmxFixtureCatalog = (() => {
         const plus = root.querySelector('[data-quantity-step="1"]');
         const conditions = root.querySelector('.dmx-fixture-conditions');
         const trains = root.querySelector('.dmx-fixture-trains');
+        const trainCount = root.querySelector('.dmx-fixture-train-count');
         const channelResult = root.querySelector('[data-result="channels"]');
         const capacityResult = root.querySelector('[data-result="capacity"]');
         const universeResult = root.querySelector('[data-result="universes"]');
@@ -105,10 +106,11 @@ const Module_NetDmxFixtureCatalog = (() => {
             channelResult.textContent = `${channels} × ${count} = ${(channels * count).toLocaleString('ja-JP')}ch`;
             capacityResult.textContent = `512 ÷ ${channels} → ${perUniverse}台`;
             universeResult.textContent = `${count} ÷ ${perUniverse} → ${required}`;
+            trainCount.textContent = `${required}本`;
             const fixtureCondition = fixture.externalDimmer
                 ? '外部調光器で1灯ずつ制御する教材例。'
                 : '単一Universeに収まる最大chのモード。';
-            conditions.textContent = `${fixtureCondition} 収容台数はDMXアドレス上の上限で、小数は切り捨てます。1台分は分けず、残りの灯具は次のUniverseへ割り当てます。`;
+            conditions.textContent = `${fixtureCondition} 収容台数はアドレス上の上限（切り捨て）。入り切らない灯具は次のUniverseへ。`;
 
             trains.innerHTML = Array.from({ length: required }, (_, i) => {
                 const allocated = Math.min(perUniverse, count - i * perUniverse);

@@ -741,7 +741,7 @@
   padding: 2px;
   border: 0;
   border-radius: 5px;
-  background: #0b1012;
+  background: radial-gradient(ellipse at 50% 30%, #28343c, #101619 72%);
   color: inherit;
   font: inherit;
   text-align: center;
@@ -750,10 +750,10 @@
   user-select: none;
   -webkit-user-select: none;
 }
-.dmx-fixture-choice[aria-pressed="true"] { background: #302219; }
+.dmx-fixture-choice[aria-pressed="true"] { background: radial-gradient(ellipse at 50% 30%, #4b382b, #211912 72%); }
 .dmx-fixture-choice img {
   width: 100%;
-  height: clamp(60px, calc(100dvh - 850px), 122px);
+  height: clamp(96px, calc(100dvh - 824px), 148px);
   object-fit: contain;
   pointer-events: none;
 }
@@ -816,16 +816,28 @@
   overflow-wrap: anywhere;
 }
 .dmx-fixture-train-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--eightbit-lesson-gap);
   font-size: var(--eightbit-type-panel-heading);
   font-weight: 700;
 }
 .dmx-fixture-train-heading span {
-  margin-inline-start: 8px;
   color: #c1cbd0;
   font-size: var(--eightbit-type-support);
   font-weight: 400;
 }
-.dmx-fixture-train-scroll { min-height: 46px; overflow: auto; }
+.dmx-fixture-train-count {
+  margin-inline-start: auto;
+  color: var(--fixture-accent);
+  font-size: 25px;
+}
+.dmx-fixture-train-scroll {
+  flex: 1 1 100px;
+  min-height: 42px;
+  overflow: auto;
+  container-type: inline-size;
+}
 .dmx-fixture-trains {
   display: grid;
   gap: 3px;
@@ -833,12 +845,16 @@
   padding: 0 3px 0 0;
   list-style: none;
 }
+@container (min-width: 560px) {
+  .dmx-fixture-trains { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .dmx-fixture-trains li {
   display: grid;
-  grid-template-columns: 5ch minmax(0, 1fr) minmax(11ch, auto);
+  grid-template-columns: 4ch minmax(0, 1fr) minmax(11ch, auto);
   align-items: center;
   gap: var(--eightbit-lesson-gap);
-  padding: 4px 6px;
+  min-height: 39px;
+  padding: 4px 7px;
   border-radius: 5px;
   background: #12191c;
   color: var(--train-color);
@@ -847,8 +863,7 @@
   display: flex;
   position: relative;
   gap: 3px;
-  max-width: 145px;
-  padding-bottom: 5px;
+  padding-bottom: 6px;
   border-bottom: 1px solid #51616a;
 }
 .dmx-fixture-train::after {
@@ -862,7 +877,7 @@
 .dmx-fixture-train i {
   position: relative;
   flex: 1;
-  height: 11px;
+  height: 16px;
   border: 1px solid currentColor;
   border-radius: 2px;
   background: #25333a;
@@ -878,10 +893,13 @@
 }
 .dmx-fixture-allocation { color: #e8edf0; text-align: end; }
 
+@media (orientation: landscape) and (max-height: 950px) {
+  .dmx-fixture-catalog { gap: 5px; }
+}
 @media (orientation: portrait), (max-width: 959px) {
   .network-lesson-sim:has(.dmx-fixture-catalog:not([hidden])) { height: auto; }
   .dmx-fixture-train-scroll { max-height: 200px; }
-  .dmx-fixture-choice img { height: clamp(64px, 15vw, 122px); }
+  .dmx-fixture-choice img { height: clamp(78px, 16vw, 148px); }
 }
 @media (max-width: 530px) {
   .dmx-fixture-group-head { grid-template-columns: repeat(2, minmax(0, 1fr)); }
