@@ -2150,7 +2150,7 @@
         
 </style>
 
-    <link rel="stylesheet" href="next-ui-all-lessons.css?v=20261203-dmxlan-step3a">
+    <link rel="stylesheet" href="next-ui-all-lessons.css?v=20261203-dmxlan-point1">
     <link rel="stylesheet" href="next-ui-sim8bit.css?v=vwa-common-20261130">
     <script src="next-ui-lesson-content.js?v=20261202-ip-split1"></script>
 
@@ -2160,7 +2160,8 @@
     <script src="Module_SimDmx.js?v=20261130-timing-cards"></script>
     <script src="Module_LEDColorMixing.js?v=20261130-cie-stable-rgb"></script>
     <script src="Module_NetIpAddress.js?v=20261202-ip-restore-title1"></script>
-    <script src="Module_NetArtNet.js?v=20261201-network-ui4"></script>
+    <script src="Module_NetDmxFixtureCatalog.js?v=20261203-dmxlan-point1"></script>
+    <script src="Module_NetArtNet.js?v=20261203-dmxlan-point1"></script>
     <script src="Module_NetBroadcast.js?v=20261201-network-ui4"></script>
     <script src="Module_NetSacn.js?v=20261201-network-ui4"></script>
     <script src="Network_Visual_SAFE_ShIM_v0_1.js?v=20261201-network-ui1"></script>
@@ -2482,6 +2483,8 @@ html, body { box-sizing: border-box; }
             if (moduleKey === "netartnet") btn.setAttribute("aria-pressed", String(i === index));
         });
 
+        if (moduleKey === "netartnet") modules.netartnet.setLessonPanel(index);
+
         // Network Layout v0.3.1:
         // Broadcast 4コマの教材切替と、simulation側の表示状態だけを連動復旧する。
         // packet生成・速度・到達判定・配信ロジックには使わない。
@@ -2738,7 +2741,8 @@ html, body { box-sizing: border-box; }
                 toolsHome.hidden = true;
                 toolsHome.dataset.networkToolsHome = key;
                 tools.replaceWith(toolsHome);
-                overlayTitle.textContent = config.title;
+                const fixtureTitle = simulation.querySelector("#dmx-fixture-catalog:not([hidden]) h2");
+                overlayTitle.textContent = fixtureTitle?.textContent || config.title;
                 overlayTools.appendChild(tools);
                 overlayBody.appendChild(simulation);
                 expandButton.textContent = '× 戻る';

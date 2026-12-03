@@ -32,7 +32,8 @@ const Module_NetArtNet = {
     // --- HTMLテンプレート（スライドスイッチUIおよび固有CSSスタイルを完全復元） ---
     getHTML() {
         return `
-            <div class="network-simulation-layout">
+            ${Module_NetDmxFixtureCatalog.getHTML()}
+            <div id="artnet-lan-simulation" class="network-simulation-layout">
                 <div class="artnet-control-panel network-speed-control">
                     <span>表示速度</span>
                     <div id="artnet-speedSwitch" class="network-speed-switch">
@@ -49,6 +50,21 @@ const Module_NetArtNet = {
             </div>
             
         `;
+    },
+
+    setLessonPanel(index) {
+        const catalog = document.getElementById('dmx-fixture-catalog');
+        if (!catalog) return;
+        const showCatalog = index === 0;
+        catalog.hidden = !showCatalog;
+        if (showCatalog && this.fixtureCatalog !== catalog) {
+            Module_NetDmxFixtureCatalog.init(catalog);
+            this.fixtureCatalog = catalog;
+        }
+        this.lanSimulation = document.getElementById('artnet-lan-simulation');
+        this.lanSimulation.hidden = showCatalog;
+        document.getElementById('artnet-speedSwitch').parentElement.hidden = showCatalog;
+        if (!showCatalog) this.resizeCanvas();
     },
 
     // --- 初期化ライフサイクル ---
@@ -115,7 +131,7 @@ const Module_NetArtNet = {
     },
 
     resizeCanvas() {
-        if (!this.canvas) return;
+        if (!this.canvas || this.lanSimulation?.hidden) return;
         const dpr = window.devicePixelRatio || 1;
         const rect = this.canvas.getBoundingClientRect();
         this.canvas.width = Math.floor(rect.width * dpr);
@@ -133,6 +149,7 @@ const Module_NetArtNet = {
     animateLoop(currentTime) {
         let deltaTime = ((currentTime - this.lastTime) / 1000) * this.speedFactors[this.currentMode];
         this.lastTime = currentTime;
+        if (this.lanSimulation?.hidden) return;
 
         // compact layout v0.1:
         // 左右分割の右側パネル用。横長前提のDMX/LAN図を縦長寄りに再配置する。

@@ -663,6 +663,231 @@
 .netartnet-page .network-speed-control > span { white-space: nowrap; }
 .netartnet-page .network-lesson-image-box { touch-action: pan-y pinch-zoom; }
 .netartnet-page .common-bottom-card:first-child { overflow-y: auto; }
+
+/* DMX on LAN POINT 1: fixture catalog and address allocation. */
+#artnet-lan-simulation[hidden],
+.artnet-control-panel[hidden],
+.dmx-fixture-catalog[hidden] { display: none; }
+
+.dmx-fixture-catalog {
+  --fixture-accent: #ffac65;
+  display: flex;
+  flex-direction: column;
+  gap: var(--eightbit-lesson-gap);
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px;
+  color: #e8edf0;
+  font-size: var(--eightbit-type-support);
+  line-height: 1.3;
+}
+.dmx-fixture-catalog h2 {
+  margin: 0;
+  font-size: var(--eightbit-type-panel-heading);
+}
+.dmx-fixture-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--eightbit-lesson-gap);
+}
+.dmx-fixture-group {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 4px;
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid #31434a;
+  border-radius: 8px;
+  background: #12191c;
+}
+.dmx-fixture-group:has(.dmx-fixture-choice[aria-pressed="true"]) {
+  background: #241a13;
+  border-color: var(--fixture-accent);
+}
+.dmx-fixture-group-head {
+  display: grid;
+  grid-template-columns: 1fr repeat(2, auto);
+  align-items: center;
+  gap: 4px;
+}
+.dmx-fixture-group h3 {
+  min-width: 0;
+  margin: 0;
+  font-size: inherit;
+  overflow-wrap: anywhere;
+}
+.dmx-fixture-group-head button,
+.dmx-fixture-count button {
+  min-height: 32px;
+  min-width: 32px;
+  padding: 0;
+  border: 1px solid #53626a;
+  border-radius: 6px;
+  background: #0c1316;
+  color: #e8edf0;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.dmx-fixture-count button:disabled { opacity: .45; cursor: default; }
+.dmx-fixture-choice {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  padding: 2px;
+  border: 0;
+  border-radius: 5px;
+  background: #0b1012;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  touch-action: pan-x pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dmx-fixture-choice[aria-pressed="true"] { background: #302219; }
+.dmx-fixture-choice img {
+  width: 100%;
+  height: clamp(60px, calc(100dvh - 850px), 122px);
+  object-fit: contain;
+  pointer-events: none;
+}
+.dmx-fixture-maker { color: #b9c6cb; }
+.dmx-fixture-maker,
+.dmx-fixture-name { overflow-wrap: anywhere; }
+.dmx-fixture-ch {
+  color: var(--fixture-accent);
+  font-weight: 700;
+}
+.dmx-fixture-official {
+  color: #b7dfff;
+  text-align: center;
+  text-underline-offset: .18em;
+}
+.dmx-fixture-catalog :focus-visible {
+  outline: 2px solid #b7dfff;
+  outline-offset: 1px;
+}
+.dmx-fixture-note {
+  margin: 0;
+  color: #c1cbd0;
+}
+.dmx-fixture-count {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--eightbit-lesson-gap);
+}
+.dmx-fixture-count input {
+  min-width: 0;
+  width: 100%;
+  accent-color: var(--fixture-accent);
+}
+.dmx-fixture-count output {
+  min-width: 6ch;
+  color: var(--fixture-accent);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.dmx-fixture-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--eightbit-lesson-gap);
+}
+.dmx-fixture-results > div {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  padding: 5px 8px;
+  border: 1px solid #31434a;
+  border-radius: 7px;
+  background: #12191c;
+}
+.dmx-fixture-results > div:last-child { border-color: var(--fixture-accent); }
+.dmx-fixture-results strong {
+  color: var(--fixture-accent);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.dmx-fixture-train-heading {
+  font-size: var(--eightbit-type-panel-heading);
+  font-weight: 700;
+}
+.dmx-fixture-train-heading span {
+  margin-inline-start: 8px;
+  color: #c1cbd0;
+  font-size: var(--eightbit-type-support);
+  font-weight: 400;
+}
+.dmx-fixture-train-scroll { min-height: 46px; overflow: auto; }
+.dmx-fixture-trains {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0 3px 0 0;
+  list-style: none;
+}
+.dmx-fixture-trains li {
+  display: grid;
+  grid-template-columns: 5ch minmax(0, 1fr) minmax(11ch, auto);
+  align-items: center;
+  gap: var(--eightbit-lesson-gap);
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: #12191c;
+  color: var(--train-color);
+}
+.dmx-fixture-train {
+  display: flex;
+  position: relative;
+  gap: 3px;
+  max-width: 145px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #51616a;
+}
+.dmx-fixture-train::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: var(--train-fill);
+  border-bottom: 2px solid currentColor;
+}
+.dmx-fixture-train i {
+  position: relative;
+  flex: 1;
+  height: 11px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: #25333a;
+}
+.dmx-fixture-train i:first-child { border-radius: 9px 2px 2px; background: currentColor; }
+.dmx-fixture-train i::after {
+  content: "";
+  position: absolute;
+  inset: auto 15% -4px;
+  height: 4px;
+  background: radial-gradient(circle at 10% center, currentColor 2px, transparent 2.5px),
+              radial-gradient(circle at 90% center, currentColor 2px, transparent 2.5px);
+}
+.dmx-fixture-allocation { color: #e8edf0; text-align: end; }
+
+@media (orientation: portrait), (max-width: 959px) {
+  .network-lesson-sim:has(.dmx-fixture-catalog:not([hidden])) { height: auto; }
+  .dmx-fixture-train-scroll { max-height: 200px; }
+  .dmx-fixture-choice img { height: clamp(64px, 15vw, 122px); }
+}
+@media (max-width: 530px) {
+  .dmx-fixture-group-head { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dmx-fixture-group h3 { grid-column: 1 / -1; }
+}
+
 .network-lesson-root.broadcast{--network-accent:#ff4081;--network-border:rgba(255,64,129,.24)}
 .network-lesson-root.sacn{--network-accent:#00e676;--network-border:rgba(0,230,118,.26)}
 .network-lesson-header{display:none}

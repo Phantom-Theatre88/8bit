@@ -1,0 +1,196 @@
+const Module_NetDmxFixtureCatalog = (() => {
+    const universeCapacity = 512;
+    const universeColors = ['#72beff', '#ffa660', '#78dc9f', '#c7a4ff', '#f8d96a'];
+    const groups = [
+        {
+            label: 'Fresnel',
+            image: 'fixture-fresnel.png',
+            fixtures: [
+                { maker: 'ARRI', name: '650 Plus', channels: 1, externalDimmer: true, url: 'https://www.arri.com/en/lighting/daylight-tungsten/tungsten/arri-junior/arri-650-plus' },
+                { maker: '丸茂電機', name: 'LSF2-605-WW', channels: 1, url: 'https://www.marumo.co.jp/lineup/lsf2_lsc2_605/' },
+                { maker: 'ARRI', name: 'L7-C Plus', channels: 42, url: 'https://www.arri.com/en/lighting/led-spotlights/l-series-plus/tech-specs' }
+            ]
+        },
+        {
+            label: 'PAR',
+            image: 'fixture-par.png',
+            fixtures: [
+                { maker: '丸茂電機', name: 'SPH3-1000-AL', channels: 1, externalDimmer: true, url: 'https://www.marumo.co.jp/lineup_category/parlight/' },
+                { maker: 'ETC', name: 'Source Four PAR EA', channels: 1, externalDimmer: true, url: 'https://www.etcconnect.com/Products/Legacy/Legacy-Lighting-Fixtures.aspx' },
+                { maker: 'ETC', name: 'ColorSource PAR', channels: 6, url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/ColorSource-PAR/Tech-Specs.aspx' },
+                { maker: 'ROBE', name: 'ParFect 150 RGBA', channels: 17, url: 'https://www.robe.cz/parfect-150-rgba' },
+                { maker: 'CHAUVET Professional', name: 'COLORado 2-Quad Zoom', channels: 17, url: 'https://chauvetprofessional.com/product/colorado-2-quad-zoom/' }
+            ]
+        },
+        {
+            label: 'Moving Head',
+            image: 'fixture-moving-head.png',
+            fixtures: [
+                { maker: 'Martin', name: 'MAC Aura', channels: 25, url: 'https://adn.harmanpro.com/site_elements/executables/6756_1526699610/UM_MACAura_EN_B_original.pdf' },
+                { maker: 'ROBE', name: 'MegaPointe', channels: 39, url: 'https://www.robe.cz/megapointe' },
+                { maker: 'ROBE', name: 'T1 Profile', channels: 53, url: 'https://www.robe.cz/t1-profile' },
+                { maker: 'Martin', name: 'MAC Ultra Performance', channels: 58, url: 'https://adn.harmanpro.com/site_elements/resources/24235_1700224338/Martin_MACUltraPerformance_SpecSheet%20%281%29_original.pdf' },
+                { maker: 'Martin', name: 'MAC Aura PXL', channels: 512, url: 'https://adn.harmanpro.com/site_elements/resources/25982_1758233728/Martin_MACAuraPXL_SpecSheet_9_25_original.pdf' }
+            ]
+        }
+    ];
+
+    function getHTML() {
+        return `
+            <section id="dmx-fixture-catalog" class="dmx-fixture-catalog" aria-labelledby="dmx-fixture-title">
+                <h2 id="dmx-fixture-title">なぜDMXが増えていったの？</h2>
+                <div class="dmx-fixture-groups">
+                    ${groups.map(group => `
+                        <section class="dmx-fixture-group" aria-label="${group.label}">
+                            <div class="dmx-fixture-group-head">
+                                <h3>${group.label}</h3>
+                                <button type="button" data-step="-1" aria-label="${group.label}の前の機種">▲</button>
+                                <button type="button" data-step="1" aria-label="${group.label}の次の機種">▼</button>
+                            </div>
+                            <button type="button" class="dmx-fixture-choice" aria-pressed="false">
+                                <img src="assets/dmx_on_lan/${group.image}" draggable="false" alt="">
+                                <span class="dmx-fixture-maker"></span>
+                                <strong class="dmx-fixture-name"></strong>
+                                <span class="dmx-fixture-ch"></span>
+                            </button>
+                            <a class="dmx-fixture-official" target="_blank" rel="noopener noreferrer">メーカー公式 ↗</a>
+                        </section>`).join('')}
+                </div>
+                <p class="dmx-fixture-note">機種は上下スワイプまたは▲▼で切替。画像は灯具の種類ごとの代表姿図です。</p>
+                <div class="dmx-fixture-count">
+                    <label for="dmx-fixture-quantity">灯具台数</label>
+                    <button type="button" data-quantity-step="-1" aria-label="台数を1台減らす">−</button>
+                    <input type="range" id="dmx-fixture-quantity" min="1" max="120" value="12">
+                    <button type="button" data-quantity-step="1" aria-label="台数を1台増やす">＋</button>
+                    <output for="dmx-fixture-quantity"></output>
+                </div>
+                <div class="dmx-fixture-results" aria-live="polite" aria-atomic="true">
+                    <div><span>必要ch数</span><strong data-result="channels"></strong></div>
+                    <div><span>1 Universeの収容台数</span><strong data-result="capacity"></strong></div>
+                    <div><span>必要Universe数</span><strong data-result="universes"></strong></div>
+                </div>
+                <p class="dmx-fixture-note dmx-fixture-conditions"></p>
+                <div class="dmx-fixture-train-heading">DMX通信列車 <span>1本で1 Universe</span></div>
+                <div class="dmx-fixture-train-scroll" role="region" tabindex="0" aria-label="UniverseごとのDMX通信列車">
+                    <ol class="dmx-fixture-trains"></ol>
+                </div>
+            </section>`;
+    }
+
+    function init(root) {
+        const cards = [...root.querySelectorAll('.dmx-fixture-group')];
+        const quantity = root.querySelector('input');
+        const quantityOutput = root.querySelector('output');
+        const minus = root.querySelector('[data-quantity-step="-1"]');
+        const plus = root.querySelector('[data-quantity-step="1"]');
+        const conditions = root.querySelector('.dmx-fixture-conditions');
+        const trains = root.querySelector('.dmx-fixture-trains');
+        const channelResult = root.querySelector('[data-result="channels"]');
+        const capacityResult = root.querySelector('[data-result="capacity"]');
+        const universeResult = root.querySelector('[data-result="universes"]');
+        const positions = groups.map(() => 0);
+        let activeGroup = 0;
+
+        function renderResults() {
+            const count = quantity.valueAsNumber;
+            const fixture = groups[activeGroup].fixtures[positions[activeGroup]];
+            const channels = fixture.channels;
+            const perUniverse = Math.floor(universeCapacity / channels);
+            const required = Math.ceil(count / perUniverse);
+            quantityOutput.textContent = `${count} 台`;
+            quantity.setAttribute('aria-valuetext', `${count}台`);
+            minus.disabled = count === Number(quantity.min);
+            plus.disabled = count === Number(quantity.max);
+
+            channelResult.textContent = `${channels} × ${count} = ${(channels * count).toLocaleString('ja-JP')}ch`;
+            capacityResult.textContent = `512 ÷ ${channels} → ${perUniverse}台`;
+            universeResult.textContent = `${count} ÷ ${perUniverse} → ${required}`;
+            const fixtureCondition = fixture.externalDimmer
+                ? '外部調光器で1灯ずつ制御する教材例。'
+                : '単一Universeに収まる最大chのモード。';
+            conditions.textContent = `${fixtureCondition} 収容台数はDMXアドレス上の上限で、小数は切り捨てます。1台分は分けず、残りの灯具は次のUniverseへ割り当てます。`;
+
+            trains.innerHTML = Array.from({ length: required }, (_, i) => {
+                const allocated = Math.min(perUniverse, count - i * perUniverse);
+                const used = allocated * channels;
+                const color = universeColors[i] ?? '#a3b5c1';
+                return `
+                    <li style="--train-color:${color};--train-fill:${used / universeCapacity * 100}%">
+                        <strong>U${i + 1}</strong>
+                        <span class="dmx-fixture-train" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                        <span class="dmx-fixture-allocation">${allocated}台 · ${used}/512ch</span>
+                    </li>`;
+            }).join('');
+        }
+
+        function renderCard(index) {
+            const card = cards[index];
+            const fixture = groups[index].fixtures[positions[index]];
+            card.querySelector('.dmx-fixture-maker').textContent = fixture.maker;
+            card.querySelector('.dmx-fixture-name').textContent = fixture.name;
+            card.querySelector('.dmx-fixture-ch').textContent = `${fixture.channels}ch`;
+            const official = card.querySelector('a');
+            official.href = fixture.url;
+            official.setAttribute('aria-label', `${fixture.maker} ${fixture.name}のメーカー公式資料（新しいタブ）`);
+        }
+
+        function selectGroup(index) {
+            activeGroup = index;
+            cards.forEach((card, i) => {
+                card.querySelector('.dmx-fixture-choice').setAttribute('aria-pressed', String(i === index));
+            });
+            trains.parentElement.scrollTop = 0;
+            renderResults();
+        }
+
+        cards.forEach((card, index) => {
+            const choice = card.querySelector('.dmx-fixture-choice');
+            const cycle = step => {
+                const length = groups[index].fixtures.length;
+                positions[index] = (positions[index] + step + length) % length;
+                renderCard(index);
+                selectGroup(index);
+            };
+
+            let swipe;
+            let suppressClick = false;
+            choice.addEventListener('pointerdown', event => {
+                if (!event.isPrimary || event.button !== 0) return;
+                suppressClick = false;
+                swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+                choice.setPointerCapture(event.pointerId);
+            });
+            choice.addEventListener('lostpointercapture', () => { swipe = undefined; });
+            choice.addEventListener('pointerup', event => {
+                if (swipe?.id !== event.pointerId) return;
+                const dx = event.clientX - swipe.x;
+                const dy = event.clientY - swipe.y;
+                swipe = undefined;
+                if (Math.abs(dy) < 30 || Math.abs(dy) < 1.25 * Math.abs(dx)) return;
+                suppressClick = true;
+                cycle(dy < 0 ? 1 : -1);
+            });
+            choice.addEventListener('click', event => {
+                if (!suppressClick || event.detail === 0) selectGroup(index);
+                suppressClick = false;
+            });
+            card.querySelectorAll('[data-step]').forEach(button => {
+                button.addEventListener('click', () => cycle(Number(button.dataset.step)));
+            });
+            renderCard(index);
+        });
+
+        quantity.addEventListener('input', renderResults);
+        minus.addEventListener('click', () => {
+            quantity.stepDown();
+            renderResults();
+        });
+        plus.addEventListener('click', () => {
+            quantity.stepUp();
+            renderResults();
+        });
+        selectGroup(0);
+    }
+
+    return { getHTML, init };
+})();
