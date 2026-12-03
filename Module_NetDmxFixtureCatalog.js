@@ -10,7 +10,7 @@ const Module_NetDmxFixtureCatalog = (() => {
     const groups = [
         {
             label: 'Fresnel',
-            image: 'assets/dmx_on_lan/fixture-fresnel.png',
+            image: 'assets/dmx_on_lan/fixture-fresnel.webp',
             fixtures: [
                 { maker: 'ARRI', name: '650 Plus', channels: 1, externalDimmer: true, url: 'https://www.arri.com/en/lighting/daylight-tungsten/tungsten/arri-junior/arri-650-plus' },
                 { maker: '丸茂電機', name: 'LSF2-605-WW', channels: 1, url: 'https://www.marumo.co.jp/lineup/lsf2_lsc2_605/' },
@@ -19,7 +19,7 @@ const Module_NetDmxFixtureCatalog = (() => {
         },
         {
             label: 'PAR',
-            image: 'assets/dmx_on_lan/fixture-par.png',
+            image: 'assets/dmx_on_lan/fixture-par.webp',
             fixtures: [
                 { maker: '丸茂電機', name: 'SPH3-1000-AL', channels: 1, externalDimmer: true, url: 'https://www.marumo.co.jp/lineup_category/parlight/' },
                 { maker: 'ETC', name: 'Source Four PAR EA', channels: 1, externalDimmer: true, url: 'https://www.etcconnect.com/Products/Legacy/Legacy-Lighting-Fixtures.aspx' },
@@ -30,7 +30,7 @@ const Module_NetDmxFixtureCatalog = (() => {
         },
         {
             label: 'Moving Head',
-            image: 'assets/dmx_on_lan/fixture-moving-head.png',
+            image: 'assets/dmx_on_lan/fixture-moving-head.webp',
             fixtures: [
                 { maker: 'Martin', name: 'MAC Aura', channels: 25, url: 'https://adn.harmanpro.com/site_elements/executables/6756_1526699610/UM_MACAura_EN_B_original.pdf' },
                 { maker: 'ROBE', name: 'MegaPointe', channels: 39, url: 'https://www.robe.cz/megapointe' },
