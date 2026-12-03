@@ -2150,7 +2150,7 @@
         
 </style>
 
-    <link rel="stylesheet" href="next-ui-all-lessons.css?v=20261202-ip-restore-title1">
+    <link rel="stylesheet" href="next-ui-all-lessons.css?v=20261203-dmxlan-step3a">
     <link rel="stylesheet" href="next-ui-sim8bit.css?v=vwa-common-20261130">
     <script src="next-ui-lesson-content.js?v=20261202-ip-split1"></script>
 
@@ -2259,7 +2259,7 @@ html, body { box-sizing: border-box; }
         'scroller': `<strong>【Scroller：同じ8-bitでも色数でフィルム長が変わる】</strong><br>2色と24色で1色ぶんの物理幅は同じです。STARTシールも同じ位置から始まります。24色は色数が多いぶんフィルム全体が長くなり、ENDシールだけ遠くなります。<br><strong>【Calibration：電源投入でSTART / ENDを探す】</strong><br>この教材では電源投入後にSTART・ENDを検出する機構例を示します。実機の方式は機種によります。電源OFFでは指令値を変えてもフィルム位置は保持されます。`,
         'movinghead': `<strong>【Moving Head：PAN/TILT、キャリブレーション、16-bit位置制御】</strong><br>ムービングヘッドのPAN/TILT可動域、電源投入時のキャリブレーション、Start/End検出、キャリブレーションエラー、そして8-bitと16-bitの位置分解性能差を学ぶ教材です。16-bit比較では、8-bitでは狙った位置に止まりにくいこと、Fine値による理論上の位置差を、ゴースト表示と角度の数値で確認できます。理論分解能は実機の位置決め精度とは異なります。`,
         'netipaddress': `<strong>【IPアドレス：ネットワーク上の住所を合わせる】</strong><br>照明卓、Node、PCなどは、IPアドレスを使って相手を見つけます。この教材では、IPアドレスを「機器ごとの住所」として捉え、同じネットワーク、サブネットマスク、IP重複の基本を右側のシミュレーターで確認します。まずはCHALLENGEに従って数字を変え、OK / NG / ERROR がどう変わるかを見ます。`,
-        'netartnet': `<strong>【Art-Net：DMXをEthernetで運ぶ考え方】</strong><br>DMX512は1系統あたり最大512chを送る信号です。劇場やイベント現場で複数のUniverseを扱う場合、DMXケーブルを何本も引く代わりに、Art-NetではDMXの値をEthernet上のUDPパケットとして送ります。これにより、1本のLAN幹線で複数Universeを扱えるようになります。ただし、運用方式によってBroadcast / Unicastなどの通信範囲が関係するため、ネットワーク規模に合わせた設計が必要です。`,
+        'netartnet': `<strong>【DMX on LAN：DMXの値をネットワークで運ぶ】</strong><br>1 Universeあたり最大512chのDMX値を、Universeごとのパケットとして運びます。Art-NetやsACNなどの通信方式があり、送受信機器の対応方式と設定を合わせます。SwitchはLAN通信を中継し、DMX Nodeは設定されたUniverseをDMX出力へ戻します。`,
         'netbroadcast': `<strong>【Broadcast / Art-Net 1：同じネットワーク内の全Nodeへ届く】</strong><br>Broadcastは、同じネットワーク内の全機器へ向けてパケットを送る方式です。小規模な構成では分かりやすく、設定も単純にできます。一方で、Universe数や接続機器が増えると、本来そのデータを必要としないNodeにも通信が届きます。そのため、各Nodeは自分に関係するUniverseだけを受け取り、不要なデータを破棄する必要があります。大規模な照明ネットワークでは、この不要通信の増加が負荷や不安定要因になることがあります。`,
         'netsacn': `<strong>【Multicast / sACN：必要なUniverseを必要なNodeへ届ける】</strong><br>sACN（Streaming ACN）は、照明制御データをEthernet上で扱うための標準的な方式の一つです。代表的にはMulticastを使い、Universeごとに通信グループを分けて送ります。IGMP Snoopingに対応したスイッチを使うと、各Nodeが必要とするUniverseだけを適切なポートへ流しやすくなります。Broadcastのように全機器へ一律に送るのではなく、必要な相手へ必要なデータを届ける考え方として理解すると、現場での設計判断に使いやすくなります。`,
         'explain': `<strong>【結線 / 冗長化：Star構成とRing構成の違い】</strong><br>画面上の配線にある <strong>[ ✂ ] ボタン</strong>を押すと、LANケーブルの断線を再現できます。<br><strong>【左：Star結線】</strong>は、中央のHubから各Nodeへ個別に配線する基本的な構成です。1本の枝線が切れた場合、その先のNodeだけが通信できなくなります。<br><strong>【右：Ring / 二重化構成】</strong>は、複数のHubを経路でつなぎ、片側の経路が切れても別経路へ回せる考え方を示します。Primary / Secondary のような冗長経路を用意することで、1本の断線が全体停止につながりにくい構成を学べます。`
@@ -2283,36 +2283,44 @@ html, body { box-sizing: border-box; }
     const networkLessonPanels = {
         netartnet: [
             {
-                img: "assets/dmx_on_lan/dmxlan_01_multi_universe_v01.webp",
+                img: "assets/dmx_on_lan/dmxlan_01_original.png",
                 label: "1. 複数Universeが出ている",
                 kicker: "DMX ON LAN POINT 1",
-                title: "送信元では、複数のDMX Universeが別々に出ている",
-                body: "まずは卓や制御元から、U1、U2、U3、U4のように複数のDMX Universeが出ています。この段階では、まだLANにまとめて運んでいるわけではありません。",
-                map: "たとえ：<code>複数の列車</code> が、行き先ごとに別々に走り出す準備。"
+                title: "DMX512は、1 Universeあたり最大512ch",
+                body: "DMXの値を列車の客車にたとえて見てみよう。複数のUniverseは、それぞれ別のチャンネルのまとまりです。右のシミュレーションでは5系統を並べています。",
+                map: "図の列車は通信のたとえ。<b>Universe番号</b>と、その中の<b>DMXアドレス（ch）</b>は別です。"
             },
             {
-                img: "assets/dmx_on_lan/dmxlan_02_packetize_v01.webp",
+                img: "assets/dmx_on_lan/dmxlan_02_original.png",
                 label: "2. LAN用パケットに包み直す",
                 kicker: "DMX ON LAN POINT 2",
-                title: "Universeごとに、LANで運べる形へ変換する",
-                body: "DMXの値を、Ethernet上で運べるUDPパケットの形に包み直します。大きな一箱に全部を入れるのではなく、Universeごとの小包として順番に扱います。",
-                map: "たとえ：<code>U1 packet</code>、<code>U2 packet</code> のように個別梱包する。"
+                title: "Universe 1のDMX値を、LANで運べる小包へ",
+                body: "UniverseごとのDMX値に識別情報を付け、ネットワーク用のパケットに入れます。Art-NetやsACNは、その運び方を定める代表的な通信方式です。DMX on LANはArt-Netだけを指す名前ではありません。",
+                map: "<b>LANケーブルへDMX信号をそのまま流す</b>のではなく、<b>DMXの値をパケットで運びます</b>。"
             },
             {
-                img: "assets/dmx_on_lan/dmxlan_03_lan_transport_v01.webp",
-                label: "3. LANはDMXよりずっと速い",
+                img: "assets/dmx_on_lan/dmxlan_03_original.png",
+                label: "3. 複数Universeを1本のLANで運ぶ",
                 kicker: "DMX ON LAN POINT 3",
-                title: "順番に流れても、通常は見えるほどのズレになりにくい",
-                body: "LAN上ではパケットが順番に流れます。ただしEthernetはDMXの更新周期よりずっと速いため、通常の規模ではU1と後続Universeのズレは見た目で問題になりにくいです。",
-                map: "注意：<code>完全同時</code> ではなく、<code>高速な直列</code> として理解する。"
+                title: "小包は順番に流れ、複数Universeを運ぶ",
+                body: "AKARIの梱包をたとえに、Universeごとのデータをパケットにする流れを見よう。1本のLANでは、複数のUniverseの小包が順番に流れます。通信量や機器の処理によって遅延も生じるため、すべてが完全同時に届くわけではありません。",
+                map: "右の<b>表示速度</b>を変えて追ってみよう。列車・小包の動きは理解のための模式表示です。"
             },
             {
-                img: "assets/dmx_on_lan/dmxlan_04_node_output_v01.webp",
+                img: "assets/dmx_on_lan/dmxlan_04_original.png",
                 label: "4. NodeでDMXとして取り出す",
                 kicker: "DMX ON LAN POINT 4",
-                title: "受け取ったパケットを、必要なDMX出力へ戻す",
-                body: "NodeはLANで届いたUniverseのパケットを受け取り、必要なDMX Universeとして取り出します。LAN幹線で運んだデータを、現場の灯体へ向かうDMX信号に戻す段階です。",
-                map: "たとえ：<code>配送された小包</code> を、出口ごとに開封してDMXへ戻す。"
+                title: "NodeがUniverseを選び、設定したDMX出力へ戻す",
+                body: "DMX Nodeは対応する通信方式で受け取ったデータから、設定されたUniverseを各DMX出力へ割り当てます。図ではポート1〜3がU1〜U3を出し、ポート4は未使用です。灯具は自分のDMXアドレスに対応した値を使います。",
+                map: "<b>SwitchはLAN通信を中継</b>し、<b>DMX NodeはDMX信号を出力</b>します。役割を分けて見よう。"
+            },
+            {
+                img: "assets/dmx_on_lan/dmxlan_05_original.png",
+                label: "5. 劇場の中で使ってみよう",
+                kicker: "DMX ON LAN POINT 5",
+                title: "劇場の中で使ってみよう",
+                body: "<b>LAN：</b>照明卓 → Switch → Node A・B（Switchから各Nodeへ1本ずつ）。<br><b>DMX：</b>Node Aの出力1〜3から舞台側へU1〜U3、Node Bの出力1〜2から客席側へU4・U5を送ります。",
+                map: "灯具の近くにNodeを置くと、長いDMX配線を減らせます。図は概念図です。矢印や余分に見える線ではなく、上の経路を基準にしてください。"
             }
         ],
         netbroadcast: [
@@ -2440,7 +2448,7 @@ html, body { box-sizing: border-box; }
 
         const teacher = document.getElementById(`${moduleKey}-teacher-speech`);
         const prompts = {
-            netartnet: ['まず5系統のDMX通信列車を見よう。', 'Universeごとに小包へ変わる様子を見よう。', '表示速度を変えて、パケットの流れを追ってみよう。', 'Nodeで必要なUniverseを取り出す流れを確認しよう。'],
+            netartnet: ['列車1本を1 Universeとして見よう。Universe番号とchの番号は別だよ。', 'Universe 1の値を小包へ。Art-NetやsACNなど、送る側と受ける側で方式を合わせよう。', '表示速度を変えて、Universeごとの小包が順番に流れる様子を追ってみよう。', 'Nodeの出力に割り当てたUniverseと、灯具のDMXアドレスを分けて確認しよう。', 'Node Aは舞台側、Node Bは客席側。本文の経路を追ってみよう。右はArt-Netの例で、この劇場の配線を再現したものではないよ。'],
             netbroadcast: ['送信元から出るUniverseを見よう。', 'どのNodeにも同じデータが届くことを見よう。', '必要なデータと不要なデータの違いを見よう。', '不要な通信も届くと、受信側の負担が増えるね。'],
             netsacn: ['Universeごとのパケットに注目しよう。', '左の図でIGMP参加の意味を確認しよう。', '左の図と右の配信モデルを見比べよう。', '左の図でQuerierの役割を確認しよう。']
         };
@@ -2453,11 +2461,13 @@ html, body { box-sizing: border-box; }
                 <div class="network-panel-body">${p.body}</div>
                 ${p.map.startsWith("画像：") ? "" : `<div class="network-panel-map">${p.map}</div>`}
             `;
+            if (moduleKey === "netartnet") commonExplain.parentElement.scrollTop = 0;
         }
 
         if (img) {
             if (p.img) {
                 img.src = p.img;
+                if (moduleKey === "netartnet") img.alt = p.label;
                 img.style.display = "block";
                 if (placeholder) placeholder.style.display = "none";
             } else {
@@ -2469,6 +2479,7 @@ html, body { box-sizing: border-box; }
 
         document.querySelectorAll(`.network-lesson-btn[data-module="${moduleKey}"]`).forEach((btn, i) => {
             btn.classList.toggle("active", i === index);
+            if (moduleKey === "netartnet") btn.setAttribute("aria-pressed", String(i === index));
         });
 
         // Network Layout v0.3.1:
@@ -2488,6 +2499,29 @@ html, body { box-sizing: border-box; }
         });
         ["netartnet", "netbroadcast", "netsacn"].forEach(key => {
             setNetworkLessonPanel(key, networkLessonIndex[key] || 0);
+        });
+
+        const board = document.getElementById("netartnet-lesson-img")?.parentElement;
+        if (!board) return;
+        const explanation = document.getElementById("netartnet-common-explain")?.parentElement;
+        if (explanation) {
+            explanation.tabIndex = 0;
+            explanation.setAttribute("aria-label", "DMX on LANの解説");
+        }
+        let swipe;
+        board.addEventListener("pointerdown", event => {
+            if (!event.isPrimary || event.button !== 0) return;
+            swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+            board.setPointerCapture(event.pointerId);
+        });
+        board.addEventListener("lostpointercapture", () => { swipe = undefined; });
+        board.addEventListener("pointerup", event => {
+            if (swipe?.id !== event.pointerId) return;
+            const dx = event.clientX - swipe.x;
+            const dy = event.clientY - swipe.y;
+            swipe = undefined;
+            if (Math.abs(dx) < 48 || Math.abs(dx) < 1.4 * Math.abs(dy)) return;
+            setNetworkLessonPanel("netartnet", networkLessonIndex.netartnet + (dx < 0 ? 1 : -1));
         });
     }
 
@@ -2514,7 +2548,7 @@ html, body { box-sizing: border-box; }
                                 <div class="network-lesson-buttons">${buttons}</div>
                             </div>
                             <div class="network-lesson-image-box">
-                                <img id="${moduleKey}-lesson-img" src="${first.img || ""}" alt="${moduleKey} lesson visual" decoding="async" ${first.img ? "" : 'style="display:none"'} >
+                                <img id="${moduleKey}-lesson-img" src="${first.img || ""}" alt="${moduleKey} lesson visual" ${moduleKey === "netartnet" ? 'draggable="false"' : ""} decoding="async" ${first.img ? "" : 'style="display:none"'} >
                                 <div class="network-lesson-placeholder" id="${moduleKey}-lesson-placeholder" ${first.img ? 'style="display:none"' : ""}>教材イラスト<br>準備中</div>
                             </div>
                         </div>
