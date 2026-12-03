@@ -1,3 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>照明図鑑｜DMX on LAN POINT 1</title>
+<style>
+:root {
+  color-scheme: dark;
+  --eightbit-lesson-gap: 8px;
+  --eightbit-type-panel-heading: 18px;
+  --eightbit-type-support: 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #080b0e; color: #e8edf0; }
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid #2f555e;
+  background: #17222e;
+}
+header img { width: 110px; max-height: 42px; }
+h1 { margin: 0; font-size: 20px; }
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 1550px;
+  min-height: 0;
+  margin: 12px auto;
+  padding: 0 12px;
+}
+figure, .network-lesson-sim {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid #654120;
+  border-radius: 12px;
+  background: #090d0f;
+}
+figure { display: grid; align-content: center; gap: 8px; }
+figure img { display: block; width: 100%; border-radius: 8px; }
+figcaption { color: #c1cbd0; font-size: 16px; }
+.network-lesson-sim { height: clamp(520px, calc(100dvh - 102px), 750px); }
+@media (orientation: portrait), (max-width: 959px) { main { grid-template-columns: minmax(0, 1fr); } }
+
+#artnet-lan-simulation[hidden],
+.artnet-control-panel[hidden],
 .dmx-fixture-catalog[hidden] { display: none; }
 
 .dmx-fixture-catalog {
@@ -272,6 +324,9 @@
   .dmx-fixture-catalog { gap: 5px; }
   .netartnet-page .dmx-fixture-train-scroll { max-height: 100px; overflow: auto; }
 }
+@media (orientation: portrait), (max-width: 959px) {
+  .network-lesson-sim:has(.dmx-fixture-catalog:not([hidden])) { height: auto; }
+}
 @media (max-width: 530px) {
   #dmx-fixture-quantity { grid-column: 1 / -1; }
   .dmx-fixture-choice { grid-template-columns: minmax(0, 1fr); }
@@ -283,6 +338,18 @@
 
 
 /* POINT 1: two-column layout and larger representative fixtures */
+main { align-items: stretch; margin: 8px auto; }
+.lesson-left { display:flex; flex-direction:column; min-width:0; min-height:0; gap:8px; }
+.lesson-left figure { align-content:start; flex:0 0 auto; }
+.lesson-left figure img { aspect-ratio:3/2; object-fit:contain; }
+.teacher-panel { display:grid; grid-template-columns:minmax(90px, 25%) minmax(0,1fr); gap:12px; flex:1; min-height:0; overflow:auto; padding:12px; border:1px solid #654120; border-radius:12px; background:#12191c; }
+.teacher-portrait { align-self:center; text-align:center; }
+.teacher-portrait img { display:block; width:100%; max-height:215px; object-fit:contain; }
+.teacher-portrait img[hidden] { display:none; }
+.teacher-copy h2 { font-size:18px; margin:0 0 6px; color:#ffac65; }
+.teacher-copy p { margin:0 0 8px; font-size:16px; line-height:1.5; }
+#akari-result { color:#f1f4f6; font-weight:600; }
+.network-lesson-sim { height:clamp(640px, calc(100dvh - 76px), 920px); }
 .dmx-fixture-choice { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto auto; justify-items:center; text-align:center; gap:3px; }
 .dmx-fixture-choice img { grid-row:auto; width:100%; height:clamp(90px, 14vh, 150px); }
 .dmx-fixture-group { padding:6px; }
@@ -300,11 +367,22 @@
 @media (max-width:530px) { .dmx-fixture-choice img { height:90px; } .teacher-panel { grid-template-columns:90px minmax(0,1fr); } }
 
 /* v7: fit the actual browser viewport; only the lesson's designated regions scroll. */
-.dmx-fixture-catalog [data-total="capacity"] { color:#85d5e6!important; }
+.teacher-copy .key-term { color:#ffbd80; font-weight:700; }
+.teacher-copy .key-value { color:#85d5e6; font-weight:700; }
+#akari-result { font-weight:400; }
+[data-total="capacity"] { color:#85d5e6!important; }
 #dmx-fixture-number { color:#85d5e6; }
 .dmx-fixture-catalog > :not(.dmx-fixture-result-panel) { flex-shrink:0; }
 .dmx-fixture-result-panel > :not(.dmx-fixture-train-scroll) { flex-shrink:0; }
 @media (orientation:landscape) and (min-width:960px) {
+  body { height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
+  header { flex:none; }
+  main { flex:1; width:100%; min-height:0; margin:8px auto; }
+  .network-lesson-sim { height:100%; min-height:0; }
+  .lesson-left { overflow:hidden; }
+  .lesson-left figure { flex:0 1 auto; min-height:0; }
+  .lesson-left figure img { width:100%; max-height:calc(100dvh - 310px); object-fit:contain; }
+  .teacher-panel { flex:1 1 180px; min-height:120px; overflow:auto; }
   .dmx-fixture-catalog { overflow:auto; }
   .dmx-fixture-choice img { height:clamp(72px,calc((100dvh - 610px)*.43 + 72px),150px); }
   .dmx-fixture-train-scroll { min-height:74px; }
@@ -315,18 +393,24 @@
   .dmx-fixture-choice { gap:1px; }
   .dmx-fixture-results { padding:3px 0; gap:2px 6px; }
   .dmx-fixture-results :is(strong,output) { font-size:28px; }
+  .teacher-panel { padding:8px; gap:8px; }
+  .teacher-copy p { margin-bottom:5px; line-height:1.4; }
 }
-.network-lesson-sim > .network-safe-module[hidden],
-[data-network-speed-slot="netartnet"][hidden] {
-  display: none;
-}
-
-#netartnet-teacher-speech .key-term { color: #ffbd80; font-weight: 700; }
-#netartnet-teacher-speech .key-value { color: #85d5e6; font-weight: 700; }
-
-@media (orientation: portrait), (max-width: 959px) {
-  .network-lesson-sim:has(> .dmx-fixture-catalog:not([hidden])) {
-    height: auto;
-    min-height: 0;
-  }
-}
+  .point-next { color: inherit; }
+  .point-next:focus-visible { outline: 2px solid #ffbd80; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<header><img alt="8bit Lighting Theatre" src="assets/index/8bit-lighting-theatre-logo-c.svg"><h1>DMX on LAN｜POINT 1</h1></header>
+<main>
+  <div class="lesson-left"><figure><img alt="五つのUniverseが独立したDMX配線で灯具へ向かう模式図" src="assets/dmx_on_lan/dmxlan_01_original.webp"><figcaption>図は5つのUniverseを使う例です。</figcaption></figure><section class="teacher-panel" aria-label="AKARI先生の解説"><div class="teacher-portrait"><img src="assets/wave_teacher_transparent.svg" alt="AKARI先生" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>AKARI先生</span></div><div class="teacher-copy"><h2>先生のひとこと</h2><p>照明器具の進化で、明るさだけでなく色や向きなども遠隔操作できるようになったよ。その分、<strong class="key-term">1台に必要なch数</strong>も増えていったんだ。</p><p id="akari-result" aria-live="polite"></p><p><a class="point-next" href="Top.html?tab=netartnet&amp;point=2"><strong class="key-term">もっと少ないケーブル</strong>で運べないかな？</a></p></div></section></div>
+  <div class="network-lesson-sim"></div>
+</main>
+<script src="Module_NetDmxFixtureCatalog.js?v=step3b-point1-v7"></script>
+<script>
+const simulator = document.querySelector('.network-lesson-sim');
+simulator.innerHTML = Module_NetDmxFixtureCatalog.getHTML();
+Module_NetDmxFixtureCatalog.init(simulator.firstElementChild, document.getElementById('akari-result'));
+</script>
+</body>
+</html>

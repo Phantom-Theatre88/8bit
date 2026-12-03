@@ -2161,7 +2161,6 @@
     <script src="Module_LEDColorMixing.js?v=20261130-cie-stable-rgb"></script>
     <script src="Module_NetIpAddress.js?v=20261202-ip-restore-title1"></script>
     <script src="Module_NetArtNet.js?v=20261201-network-ui4"></script>
-    <script src="Module_NetDmxFixtureCatalog.js?v=step3b-point1-v7"></script>
     <script src="Module_NetBroadcast.js?v=20261201-network-ui4"></script>
     <script src="Module_NetSacn.js?v=20261201-network-ui4"></script>
     <script src="Network_Visual_SAFE_ShIM_v0_1.js?v=20261201-network-ui1"></script>
@@ -2205,7 +2204,6 @@ html, body { box-sizing: border-box; }
 </style>
 <link rel="stylesheet" href="next-ui-signal-shared.css?v=20261201-monitor11">
 <script src="teacher-presentation.js?v=20261201" defer></script>
-    <link rel="stylesheet" href="dmx-fixture-catalog.css?v=step3b-point1-v7">
 </head>
 <body class="eightbit-unified-width eightbit-console">
 
@@ -2286,10 +2284,10 @@ html, body { box-sizing: border-box; }
         netartnet: [
             {
                 img: "assets/dmx_on_lan/dmxlan_01_original.webp",
-                label: "1. なぜDMXが増えていったの？",
+                label: "1. 複数Universeが出ている",
                 kicker: "DMX ON LAN POINT 1",
                 title: "DMX512は、1 Universeあたり最大512ch",
-                body: "DMXの値を列車の客車にたとえて見てみよう。複数のUniverseは、それぞれ別のチャンネルのまとまりです。右のシミュレーターで灯具と台数を変え、必要なDMX系統数を確かめよう。",
+                body: "DMXの値を列車の客車にたとえて見てみよう。複数のUniverseは、それぞれ別のチャンネルのまとまりです。右のシミュレーションでは5系統を並べています。",
                 map: "図の列車は通信のたとえ。<b>Universe番号</b>と、その中の<b>DMXアドレス（ch）</b>は別です。"
             },
             {
@@ -2395,8 +2393,10 @@ html, body { box-sizing: border-box; }
         ]
     };
 
+    const dmxPoint = new URLSearchParams(window.location.search).get("point");
+    const remainingDmxPoint = /^[2-5]$/.test(dmxPoint) ? Number(dmxPoint) : null;
     const networkLessonIndex = {
-        netartnet: 0,
+        netartnet: (remainingDmxPoint || 2) - 1,
         netbroadcast: 0,
         netsacn: 0
     };
@@ -2437,11 +2437,13 @@ html, body { box-sizing: border-box; }
         return "sacn";
     }
 
-    let refreshFixtureResults;
-
     function setNetworkLessonPanel(moduleKey, index) {
         const list = networkLessonPanels[moduleKey];
         if (!list || !list[index]) return;
+        if (moduleKey === "netartnet" && index === 0) {
+            window.location.assign("DmxOnLanPoint1.html");
+            return;
+        }
         const p = list[index];
         networkLessonIndex[moduleKey] = index;
 
@@ -2456,24 +2458,7 @@ html, body { box-sizing: border-box; }
             netbroadcast: ['送信元から出るUniverseを見よう。', 'どのNodeにも同じデータが届くことを見よう。', '必要なデータと不要なデータの違いを見よう。', '不要な通信も届くと、受信側の負担が増えるね。'],
             netsacn: ['Universeごとのパケットに注目しよう。', '左の図でIGMP参加の意味を確認しよう。', '左の図と右の配信モデルを見比べよう。', '左の図でQuerierの役割を確認しよう。']
         };
-        const isFixturePoint = moduleKey === "netartnet" && index === 0;
-        if (teacher && prompts[moduleKey] && !isFixturePoint) teacher.textContent = prompts[moduleKey][index];
-        if (moduleKey === "netartnet") {
-            const catalog = document.getElementById("dmx-fixture-catalog");
-            const simulation = catalog.previousElementSibling;
-            const speedSlot = document.querySelector('[data-network-speed-slot="netartnet"]');
-            catalog.hidden = !isFixturePoint;
-            simulation.hidden = isFixturePoint;
-            speedSlot.hidden = isFixturePoint;
-            if (isFixturePoint) {
-                if (!refreshFixtureResults) {
-                    refreshFixtureResults = Module_NetDmxFixtureCatalog.init(catalog, teacher);
-                }
-                refreshFixtureResults();
-            } else {
-                requestAnimationFrame(() => modules.netartnet.resizeCanvas?.());
-            }
-        }
+        if (teacher && prompts[moduleKey]) teacher.textContent = prompts[moduleKey][index];
 
         if (label) label.textContent = p.label;
         if (commonExplain) {
@@ -2574,7 +2559,7 @@ html, body { box-sizing: border-box; }
                             </div>
                         </div>
                     </div>
-                    <div class="network-lesson-sim">${moduleHTML}${moduleKey === "netartnet" ? Module_NetDmxFixtureCatalog.getHTML() : ""}</div>
+                    <div class="network-lesson-sim">${moduleHTML}</div>
                 </div>
             </div>
         `;
@@ -2817,6 +2802,10 @@ html, body { box-sizing: border-box; }
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
             const targetKey = tab.id.replace('main-tab-', '');
+            if (targetKey === 'netartnet' && !remainingDmxPoint) {
+                window.location.assign('DmxOnLanPoint1.html');
+                return;
+            }
             closeNetworkSimulationOverlay();
             if (targetKey === activeModuleKey) return; 
 
