@@ -69,15 +69,11 @@ const Module_NetDmxFixtureCatalog = (() => {
                     <span id="dmx-fixture-range-hint" title="1〜10,000台を入力できます">台</span>
                     <input type="range" id="dmx-fixture-quantity" min="${minimumFixtures}" max="${faderLimits[0]}" value="${initialFixtures}" aria-label="灯具台数フェーダー">
                 </div>
-                <section class="dmx-fixture-result-panel" aria-labelledby="dmx-fixture-result-title">
-                    <div class="dmx-fixture-train-heading">
-                        <h3 id="dmx-fixture-result-title">必要なUniverse</h3>
-                        <strong class="dmx-fixture-universe-formula" data-result="universes" aria-label="必要Universeの計算"></strong>
-                        <output class="dmx-fixture-train-count" for="dmx-fixture-number dmx-fixture-quantity"></output>
-                    </div>
+                <section class="dmx-fixture-result-panel" aria-label="計算結果">
                     <div class="dmx-fixture-results">
-                        <div><span>必要ch</span><strong data-result="channels"></strong></div>
-                        <div><span>1 Universeの収容台数</span><strong data-result="capacity"></strong></div>
+                        <div><span>必要ch数</span><strong data-total="channels"></strong></div>
+                        <div><span>1 Universeの収容台数</span><strong data-total="capacity"></strong></div>
+                        <div><span>必要Universe数</span><output class="dmx-fixture-train-count" for="dmx-fixture-number dmx-fixture-quantity"></output></div>
                     </div>
                     <div class="dmx-fixture-train-label">
                         <span>DMX通信列車 · 1本で1 Universe</span>
@@ -92,7 +88,12 @@ const Module_NetDmxFixtureCatalog = (() => {
                         <ol class="dmx-fixture-trains"></ol>
                     </div>
                     <details class="dmx-fixture-note dmx-fixture-rules">
-                        <summary>計算の条件</summary>
+                        <summary>計算式と条件</summary>
+                        <div class="dmx-fixture-formulas">
+                            <span>必要ch数 <strong data-result="channels"></strong></span>
+                            <span>収容台数 <strong data-result="capacity"></strong></span>
+                            <span>Universe数 <strong data-result="universes"></strong></span>
+                        </div>
                         <p class="dmx-fixture-conditions"></p>
                     </details>
                 </section>
@@ -109,6 +110,8 @@ const Module_NetDmxFixtureCatalog = (() => {
         const conditions = root.querySelector('.dmx-fixture-conditions');
         const trains = root.querySelector('.dmx-fixture-trains');
         const trainCount = root.querySelector('.dmx-fixture-train-count');
+        const totalChannels = root.querySelector('[data-total="channels"]');
+        const totalCapacity = root.querySelector('[data-total="capacity"]');
         const channelResult = root.querySelector('[data-result="channels"]');
         const capacityResult = root.querySelector('[data-result="capacity"]');
         const universeResult = root.querySelector('[data-result="universes"]');
@@ -122,6 +125,8 @@ const Module_NetDmxFixtureCatalog = (() => {
             const channels = fixture.channels;
             const perUniverse = Math.floor(universeCapacity / channels);
             const required = Math.ceil(count / perUniverse);
+            totalChannels.textContent = (channels * count).toLocaleString('ja-JP');
+            totalCapacity.textContent = `${perUniverse}台`;
             channelResult.textContent = `${channels} × ${count} = ${(channels * count).toLocaleString('ja-JP')}ch`;
             capacityResult.textContent = `512 ÷ ${channels} → ${perUniverse}台`;
             universeResult.textContent = `${count} ÷ ${perUniverse} → ${required}`;
@@ -136,7 +141,7 @@ const Module_NetDmxFixtureCatalog = (() => {
             trainToggle.hidden = !remaining;
             trainToggle.setAttribute('aria-expanded', String(showAllTrains));
             trainToggle.textContent = showAllTrains ? '先頭5本に戻す' : `残り${remaining.toLocaleString('ja-JP')}本を表示`;
-            trains.parentElement.tabIndex = showAllTrains ? 0 : -1;
+            trains.parentElement.tabIndex = 0;
             trains.classList.toggle('is-expanded', showAllTrains);
 
             const pages = Math.max(1, Math.ceil(required / trainsPerPage));
@@ -152,9 +157,14 @@ const Module_NetDmxFixtureCatalog = (() => {
                 const used = allocated * channels;
                 const color = universeColors[i] ?? '#a3b5c1';
                 return `
-                    <li style="--train-color:${color};--train-fill:${used / universeCapacity * 100}%">
+                    <li style="--train-color:${color}">
                         <strong>U${i + 1}</strong>
-                        <span class="dmx-fixture-train" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                        <span class="dmx-fixture-train" aria-hidden="true">
+                            <b></b>${Array.from({ length: 4 }, (_, wagon) => {
+                                const fill = Math.max(0, Math.min(100, (used / universeCapacity * 4 - wagon) * 100));
+                                return `<i style="--wagon-fill:${fill}%"></i>`;
+                            }).join('')}
+                        </span>
                         <span class="dmx-fixture-allocation">${allocated}台 · ${used}ch</span>
                     </li>`;
             }).join('');
