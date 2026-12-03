@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>照明図鑑｜DMX on LAN POINT 1</title>
+<link rel="stylesheet" href="next-ui-console-header.css?v=vwa-common-20261130">
+<link rel="stylesheet" href="eightbit-layout-width.css?v=vwa-common-20261130">
 <style>
 :root {
   color-scheme: dark;
@@ -14,7 +16,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: #080b0e; color: #e8edf0; }
-header {
+.point-titlebar {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -22,7 +24,6 @@ header {
   border-bottom: 1px solid #2f555e;
   background: #17222e;
 }
-header img { width: 110px; max-height: 42px; }
 h1 { margin: 0; font-size: 20px; }
 main {
   display: grid;
@@ -376,15 +377,15 @@ main { align-items: stretch; margin: 8px auto; }
 .dmx-fixture-result-panel > :not(.dmx-fixture-train-scroll) { flex-shrink:0; }
 @media (orientation:landscape) and (min-width:960px) {
   body { height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
-  header { flex:none; }
+  .point-titlebar { flex:none; }
   main { flex:1; width:100%; min-height:0; margin:8px auto; }
   .network-lesson-sim { height:100%; min-height:0; }
   .lesson-left { overflow:hidden; }
   .lesson-left figure { flex:0 1 auto; min-height:0; }
-  .lesson-left figure img { width:100%; max-height:calc(100dvh - 310px); object-fit:contain; }
+  .lesson-left figure img { width:100%; max-height:calc(100dvh - 370px); object-fit:contain; }
   .teacher-panel { flex:1 1 180px; min-height:120px; overflow:auto; }
   .dmx-fixture-catalog { overflow:auto; }
-  .dmx-fixture-choice img { height:clamp(72px,calc((100dvh - 610px)*.43 + 72px),150px); }
+  .dmx-fixture-choice img { height:clamp(72px,calc((100dvh - 670px)*.43 + 72px),150px); }
   .dmx-fixture-train-scroll { min-height:74px; }
 }
 @media (orientation:landscape) and (min-width:960px) and (max-height:760px) {
@@ -400,14 +401,41 @@ main { align-items: stretch; margin: 8px auto; }
   .point-next:focus-visible { outline: 2px solid #ffbd80; outline-offset: 3px; }
 </style>
 </head>
-<body>
-<header><img alt="8bit Lighting Theatre" src="assets/index/8bit-lighting-theatre-logo-c.svg"><h1>DMX on LAN｜POINT 1</h1></header>
+<body class="eightbit-unified-width">
+<div id="shared-console-header-root"></div>
+<script src="next-ui-console-header.js?v=20261204-dmx-point1"></script>
+<header class="point-titlebar"><h1>DMX on LAN｜POINT 1</h1></header>
 <main>
   <div class="lesson-left"><figure><img alt="五つのUniverseが独立したDMX配線で灯具へ向かう模式図" src="assets/dmx_on_lan/dmxlan_01_original.webp"><figcaption>図は5つのUniverseを使う例です。</figcaption></figure><section class="teacher-panel" aria-label="AKARI先生の解説"><div class="teacher-portrait"><img src="assets/wave_teacher_transparent.svg" alt="AKARI先生" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>AKARI先生</span></div><div class="teacher-copy"><h2>先生のひとこと</h2><p>照明器具の進化で、明るさだけでなく色や向きなども遠隔操作できるようになったよ。その分、<strong class="key-term">1台に必要なch数</strong>も増えていったんだ。</p><p id="akari-result" aria-live="polite"></p><p><a class="point-next" href="Top.html?tab=netartnet&amp;point=2"><strong class="key-term">もっと少ないケーブル</strong>で運べないかな？</a></p></div></section></div>
   <div class="network-lesson-sim"></div>
 </main>
 <script src="Module_NetDmxFixtureCatalog.js?v=step3b-point1-v7"></script>
 <script>
+const categoryButtons = document.querySelectorAll('.next-ui-category-tab');
+const closeCategoryMenus = () => {
+    for (const button of categoryButtons) {
+        button.closest('.next-ui-category-menu').classList.remove('open');
+        button.setAttribute('aria-expanded', 'false');
+    }
+};
+for (const button of categoryButtons) {
+    button.addEventListener('click', () => {
+        const menu = button.closest('.next-ui-category-menu');
+        const willOpen = !menu.classList.contains('open');
+        closeCategoryMenus();
+        if (willOpen) {
+            menu.classList.add('open');
+            button.setAttribute('aria-expanded', 'true');
+        }
+    });
+}
+document.addEventListener('click', event => {
+    if (!event.target.closest('.next-ui-category-menu')) closeCategoryMenus();
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeCategoryMenus();
+});
+
 const simulator = document.querySelector('.network-lesson-sim');
 simulator.innerHTML = Module_NetDmxFixtureCatalog.getHTML();
 Module_NetDmxFixtureCatalog.init(simulator.firstElementChild, document.getElementById('akari-result'));
