@@ -4,27 +4,27 @@
   "base": "b57f332492aa2db696843baf8f9c99995aec95ce",
   "assets": [
     {
-      "path": "assets/dmx_on_lan/dmxlan_01_original.png",
+      "originalFilename": "dmxlan_01_original.png",
       "gitBlob": "92ee548e30634bf102bd5129bbd57a9a29dc81b3",
       "sha256": "d9e9a33be08dcc7af5b5ffb330459719c9751dfa13d7778ec757cb54ef4fc674"
     },
     {
-      "path": "assets/dmx_on_lan/dmxlan_02_original.png",
+      "originalFilename": "dmxlan_02_original.png",
       "gitBlob": "bbed787ce88556ac1268a30cba5e688b1ace74d0",
       "sha256": "8b5cc807f849b10c42d7cabae1d7084e0932e716c21f22cbb6e4501bed249234"
     },
     {
-      "path": "assets/dmx_on_lan/dmxlan_03_original.png",
+      "originalFilename": "dmxlan_03_original.png",
       "gitBlob": "b82ffc6601b457b6ce3d2f38963fbba9e62e1d1c",
       "sha256": "dbd5cac7e72a9ed27457c7836d375b0519491bcb661a478dedc2a5992bb3b088"
     },
     {
-      "path": "assets/dmx_on_lan/dmxlan_04_original.png",
+      "originalFilename": "dmxlan_04_original.png",
       "gitBlob": "ad6cba07eebf2ea59de1496fe67c8eb8cc9aac48",
       "sha256": "6960d9b42b2fc76efcc0d3a144cfba04be580a08193f1c67ae706221496df53c"
     },
     {
-      "path": "assets/dmx_on_lan/dmxlan_05_original.png",
+      "originalFilename": "dmxlan_05_original.png",
       "gitBlob": "09039e1504887f141eb327c30c3df58ca1e988cb",
       "sha256": "2948ccda1b6c47ff3acfe844bedd841f12664d45ce6cb95b34cc900391c3e44e"
     }
@@ -35,7 +35,8 @@
     "Chromium touch: swipe forward/back, end stop, vertical gesture does not turn a page; explanation scroll/reset",
     "Three simulation speed controls, expand/Escape, previous IP and next Broadcast, page retention on return, initial page on reload",
     "Ten other integrated lessons opened, with no browser runtime errors or failed HTTP loads; wave-model test passes",
-    "Point 5 retains adopted art. Its conflicting arrow/lines are not a wiring reference. The lesson text states one LAN run per Node from the Switch and DMX outputs for U1–3 (stage) and U4–5 (house)"
+    "Point 5 retains adopted art. Its conflicting arrow/lines are not a wiring reference. The lesson text states one LAN run per Node from the Switch and DMX outputs for U1–3 (stage) and U4–5 (house)",
+    "Read back the original PNGs and changed application files from commit 8050ff6ae948815efe56a757bc5fda850577425f; byte-for-byte comparison passed"
   ],
   "notVerified": [
     "Physical iPad Safari",
@@ -43,5 +44,6 @@
   ],
   "preserved": [
     "Existing simulation module and other lesson logic are unchanged; STEP 3-B starts after owner's review"
-  ]
+  ],
+  "assetDirectory": "assets/dmx_on_lan"
 }
