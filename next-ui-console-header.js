@@ -15,7 +15,6 @@
     'TheatreSupply-preview.html': ['TheatrePower-preview.html',null],
     'DimmingIntro.html': ['TheatreSupply-preview.html','DimmingControl.html'],
     'DimmingControl.html': ['DimmingIntro.html','Top.html?tab=sim8bit'],
-    'DmxOnLanPoint1.html': ['Top.html?tab=netipaddress','Top.html?tab=netbroadcast'],
     'ConvexLens.html': ['index.html',null],
     'PersonLighting.html': ['index.html',null],
   };
@@ -42,7 +41,6 @@
   });
   const categoryForPage = {
     'Analog.html':'electric','SinglePhase3.html':'electric','Waveforms.html':'electric','ThreePhase3-preview.html':'electric','TheatrePower-preview.html':'electric','TheatreSupply-preview.html':'electric','DimmingIntro.html':'dimming','DimmingControl.html':'dimming',
-    'DmxOnLanPoint1.html':'network',
     'History.html':'history','HistoryMap.html':'history','ConvexLens.html':'fixture'
   };
   const activeCategory = isTop ? 'dimming' : (categoryForPage[file] || '');

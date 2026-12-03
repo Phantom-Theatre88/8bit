@@ -75,7 +75,7 @@
       sub: '照明卓とNodeのIP設定を見て、通信できる条件を確かめよう。'
     },
     netartnet: {
-      bottomLayout: 'two',
+      layout: 'split',
       title: 'DMX on LAN',
       sub: '複数のDMX Universeを、Ethernet上のパケットとして運ぶ流れを見る。',
       explain: [

@@ -2152,7 +2152,9 @@
 
     <link rel="stylesheet" href="next-ui-all-lessons.css?v=20261203-dmxlan-step3a">
     <link rel="stylesheet" href="next-ui-sim8bit.css?v=vwa-common-20261130">
-    <script src="next-ui-lesson-content.js?v=20261202-ip-split1"></script>
+    <link rel="stylesheet" href="dmx-fixture-catalog.css?v=20261204-five-pages">
+    <script src="next-ui-lesson-content.js?v=20261204-dmx-five-pages"></script>
+    <script src="Module_NetDmxFixtureCatalog.js?v=step3b-point1-v7"></script>
 
     <script src="Module_Sim8Bit.js?v=20261110-sim8-16bit-nav"></script>
     <script src="Module_Sim16Bit.js?v=20261108-scr-fine-v3"></script>
@@ -2284,7 +2286,7 @@ html, body { box-sizing: border-box; }
         netartnet: [
             {
                 img: "assets/dmx_on_lan/dmxlan_01_original.webp",
-                label: "1. 複数Universeが出ている",
+                label: "なぜDMXが増えていったの？",
                 kicker: "DMX ON LAN POINT 1",
                 title: "DMX512は、1 Universeあたり最大512ch",
                 body: "DMXの値を列車の客車にたとえて見てみよう。複数のUniverseは、それぞれ別のチャンネルのまとまりです。右のシミュレーションでは5系統を並べています。",
@@ -2393,10 +2395,9 @@ html, body { box-sizing: border-box; }
         ]
     };
 
-    const dmxPoint = new URLSearchParams(window.location.search).get("point");
-    const remainingDmxPoint = /^[2-5]$/.test(dmxPoint) ? Number(dmxPoint) : null;
+    const initialDmxPage = new URLSearchParams(window.location.search).get("point");
     const networkLessonIndex = {
-        netartnet: (remainingDmxPoint || 2) - 1,
+        netartnet: /^[1-5]$/.test(initialDmxPage) ? Number(initialDmxPage) - 1 : 0,
         netbroadcast: 0,
         netsacn: 0
     };
@@ -2437,13 +2438,11 @@ html, body { box-sizing: border-box; }
         return "sacn";
     }
 
+    let refreshFixtureResults;
+
     function setNetworkLessonPanel(moduleKey, index) {
         const list = networkLessonPanels[moduleKey];
         if (!list || !list[index]) return;
-        if (moduleKey === "netartnet" && index === 0) {
-            window.location.assign("DmxOnLanPoint1.html");
-            return;
-        }
         const p = list[index];
         networkLessonIndex[moduleKey] = index;
 
@@ -2460,6 +2459,27 @@ html, body { box-sizing: border-box; }
         };
         if (teacher && prompts[moduleKey]) teacher.textContent = prompts[moduleKey][index];
 
+        if (moduleKey === "netartnet") {
+            const fixturePage = index === 0;
+            const catalog = document.getElementById("dmx-fixture-catalog");
+            catalog.hidden = !fixturePage;
+            catalog.previousElementSibling.hidden = fixturePage;
+            document.querySelector('[data-network-speed-slot="netartnet"]').hidden = fixturePage;
+            document.getElementById("dmx-fixture-guide").hidden = !fixturePage;
+            document.getElementById("dmx-fixture-caption").hidden = !fixturePage;
+            teacher.hidden = fixturePage;
+            commonExplain.parentElement.hidden = fixturePage;
+            if (fixturePage) {
+                if (!refreshFixtureResults) {
+                    refreshFixtureResults = Module_NetDmxFixtureCatalog.init(catalog, document.getElementById("dmx-fixture-result"));
+                } else {
+                    refreshFixtureResults();
+                }
+            } else if (modules.netartnet.canvas) {
+                requestAnimationFrame(() => modules.netartnet.resizeCanvas?.());
+            }
+        }
+
         if (label) label.textContent = p.label;
         if (commonExplain) {
             commonExplain.innerHTML = `
@@ -2467,7 +2487,7 @@ html, body { box-sizing: border-box; }
                 <div class="network-panel-body">${p.body}</div>
                 ${p.map.startsWith("画像：") ? "" : `<div class="network-panel-map">${p.map}</div>`}
             `;
-            if (moduleKey === "netartnet") commonExplain.parentElement.scrollTop = 0;
+            if (moduleKey === "netartnet") commonExplain.closest(".dmx-lesson-guide-scroll").scrollTop = 0;
         }
 
         if (img) {
@@ -2537,7 +2557,7 @@ html, body { box-sizing: border-box; }
         const first = list[0] || {};
         const meta = networkLessonPageMeta[moduleKey] || { title: "", sub: "" };
         const buttons = list.map((_, i) => {
-            return `<button class="network-lesson-btn ${theme}${i === 0 ? " active" : ""}" data-module="${moduleKey}" data-panel="${i}">${i + 1}</button>`;
+            return `<button class="network-lesson-btn ${theme}${i === 0 ? " active" : ""}" data-module="${moduleKey}" data-panel="${i}"${moduleKey === "netartnet" ? ` aria-label="${i + 1}ページ"` : ""}>${i + 1}</button>`;
         }).join("");
 
         return `
@@ -2551,15 +2571,33 @@ html, body { box-sizing: border-box; }
                         <div class="network-lesson-visual">
                             <div class="network-lesson-visual-head">
                                 <div class="network-lesson-visual-title" id="${moduleKey}-lesson-label">${first.label || ""}</div>
-                                <div class="network-lesson-buttons">${buttons}</div>
+                                <div class="network-lesson-buttons"${moduleKey === "netartnet" ? ' role="group" aria-label="DMX on LAN 教材ページ切替"' : ""}>${buttons}</div>
                             </div>
                             <div class="network-lesson-image-box">
                                 <img id="${moduleKey}-lesson-img" src="${first.img || ""}" alt="${moduleKey} lesson visual" ${moduleKey === "netartnet" ? 'draggable="false"' : ""} decoding="async" ${first.img ? "" : 'style="display:none"'} >
                                 <div class="network-lesson-placeholder" id="${moduleKey}-lesson-placeholder" ${first.img ? 'style="display:none"' : ""}>教材イラスト<br>準備中</div>
                             </div>
+                            ${moduleKey === "netartnet" ? '<p id="dmx-fixture-caption">図は5つのUniverseを使う例です。</p>' : ""}
                         </div>
+                        ${moduleKey === "netartnet" ? `
+                            <section class="dmx-lesson-guide common-bottom-card" aria-label="AKARI先生の解説">
+                                <img class="common-teacher-img" src="assets/wave_teacher_transparent.svg" alt="AKARI先生">
+                                <div class="dmx-lesson-guide-scroll" tabindex="0" role="region" aria-label="解説本文">
+                                    <div id="dmx-fixture-guide">
+                                        <p>照明器具の進化で、明るさだけでなく色や向きなども遠隔操作できるようになったよ。その分、<strong class="key-term">1台に必要なch数</strong>も増えていったんだ。</p>
+                                        <p id="dmx-fixture-result" aria-live="polite"></p>
+                                        <p><strong class="key-term">もっと少ないケーブル</strong>で運べないかな？</p>
+                                    </div>
+                                    <div class="common-teacher-speech" id="netartnet-teacher-speech"></div>
+                                    <div>
+                                        <div id="netartnet-common-explain"></div>
+                                        <details class="common-lesson-supplement"><summary>操作の確認</summary><p>教材図切替 / Packet表示 / 速度切替</p><p>Universe番号と送信先を確認。</p></details>
+                                    </div>
+                                </div>
+                            </section>
+                        ` : ""}
                     </div>
-                    <div class="network-lesson-sim">${moduleHTML}</div>
+                    <div class="network-lesson-sim">${moduleHTML}${moduleKey === "netartnet" ? Module_NetDmxFixtureCatalog.getHTML() : ""}</div>
                 </div>
             </div>
         `;
@@ -2802,10 +2840,6 @@ html, body { box-sizing: border-box; }
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
             const targetKey = tab.id.replace('main-tab-', '');
-            if (targetKey === 'netartnet' && !remainingDmxPoint) {
-                window.location.assign('DmxOnLanPoint1.html');
-                return;
-            }
             closeNetworkSimulationOverlay();
             if (targetKey === activeModuleKey) return; 
 
