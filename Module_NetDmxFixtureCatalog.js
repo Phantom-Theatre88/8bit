@@ -2,7 +2,9 @@ const Module_NetDmxFixtureCatalog = (() => {
     const universeCapacity = 512;
     const visibleTrains = 5;
     const minimumFixtures = 1;
-    const maximumFixtures = 120;
+    const faderLimits = [120, 512, 1024, 2048, 4096, 10000];
+    const maximumFixtures = faderLimits.at(-1);
+    const trainsPerPage = 24;
     const initialFixtures = 24;
     const universeColors = ['#72beff', '#ffa660', '#78dc9f', '#c7a4ff', '#f8d96a'];
     const groups = [
@@ -64,8 +66,8 @@ const Module_NetDmxFixtureCatalog = (() => {
                 <div class="dmx-fixture-count">
                     <label for="dmx-fixture-number">灯具台数</label>
                     <input type="number" inputmode="numeric" id="dmx-fixture-number" min="${minimumFixtures}" max="${maximumFixtures}" step="1" value="${initialFixtures}" aria-describedby="dmx-fixture-range-hint">
-                    <span id="dmx-fixture-range-hint">台（1〜120）</span>
-                    <input type="range" id="dmx-fixture-quantity" min="${minimumFixtures}" max="${maximumFixtures}" value="${initialFixtures}" aria-label="灯具台数フェーダー">
+                    <span id="dmx-fixture-range-hint" title="1〜10,000台を入力できます">台</span>
+                    <input type="range" id="dmx-fixture-quantity" min="${minimumFixtures}" max="${faderLimits[0]}" value="${initialFixtures}" aria-label="灯具台数フェーダー">
                 </div>
                 <section class="dmx-fixture-result-panel" aria-labelledby="dmx-fixture-result-title">
                     <div class="dmx-fixture-train-heading">
@@ -80,6 +82,11 @@ const Module_NetDmxFixtureCatalog = (() => {
                     <div class="dmx-fixture-train-label">
                         <span>DMX通信列車 · 1本で1 Universe</span>
                         <button type="button" class="dmx-fixture-train-toggle" aria-controls="dmx-fixture-train-region" aria-expanded="false" hidden></button>
+                    </div>
+                    <div class="dmx-fixture-train-pages" hidden>
+                        <label for="dmx-fixture-train-page">列車のページ</label>
+                        <input type="range" id="dmx-fixture-train-page" min="1" value="1">
+                        <output for="dmx-fixture-train-page"></output>
                     </div>
                     <div id="dmx-fixture-train-region" class="dmx-fixture-train-scroll" role="region" aria-label="UniverseごとのDMX通信列車">
                         <ol class="dmx-fixture-trains"></ol>
@@ -97,6 +104,8 @@ const Module_NetDmxFixtureCatalog = (() => {
         const quantity = root.querySelector('#dmx-fixture-quantity');
         const number = root.querySelector('#dmx-fixture-number');
         const trainToggle = root.querySelector('.dmx-fixture-train-toggle');
+        const trainPage = root.querySelector('#dmx-fixture-train-page');
+        const trainPageLabel = trainPage.parentElement.querySelector('output');
         const conditions = root.querySelector('.dmx-fixture-conditions');
         const trains = root.querySelector('.dmx-fixture-trains');
         const trainCount = root.querySelector('.dmx-fixture-train-count');
@@ -116,22 +125,29 @@ const Module_NetDmxFixtureCatalog = (() => {
             channelResult.textContent = `${channels} × ${count} = ${(channels * count).toLocaleString('ja-JP')}ch`;
             capacityResult.textContent = `512 ÷ ${channels} → ${perUniverse}台`;
             universeResult.textContent = `${count} ÷ ${perUniverse} → ${required}`;
-            trainCount.textContent = `${required}本`;
+            trainCount.textContent = `${required.toLocaleString('ja-JP')}本`;
             const fixtureCondition = fixture.externalDimmer
                 ? '外部調光器で1灯ずつ制御する教材例。'
                 : '単一Universeに収まる最大chのモード。';
-            conditions.textContent = `${fixtureCondition} 収容台数はアドレス上の上限（切り捨て）。入り切らない灯具は次のUniverseへ。`;
+            conditions.textContent = `${fixtureCondition} 数字欄は1〜10,000台。収容台数はアドレス上の上限（切り捨て）。入り切らない灯具は次のUniverseへ。`;
 
             const remaining = Math.max(0, required - visibleTrains);
             if (!remaining) showAllTrains = false;
             trainToggle.hidden = !remaining;
             trainToggle.setAttribute('aria-expanded', String(showAllTrains));
-            trainToggle.textContent = showAllTrains ? '先頭5本に戻す' : `残り${remaining}本を表示`;
+            trainToggle.textContent = showAllTrains ? '先頭5本に戻す' : `残り${remaining.toLocaleString('ja-JP')}本を表示`;
             trains.parentElement.tabIndex = showAllTrains ? 0 : -1;
             trains.classList.toggle('is-expanded', showAllTrains);
 
-            const displayed = showAllTrains ? required : Math.min(required, visibleTrains);
-            trains.innerHTML = Array.from({ length: displayed }, (_, i) => {
+            const pages = Math.max(1, Math.ceil(required / trainsPerPage));
+            trainPage.max = String(pages);
+            trainPage.parentElement.hidden = !showAllTrains || pages === 1;
+            const page = trainPage.valueAsNumber;
+            trainPageLabel.textContent = `${page} / ${pages}`;
+            const first = showAllTrains ? (page - 1) * trainsPerPage : 0;
+            const displayed = Math.min(required - first, showAllTrains ? trainsPerPage : visibleTrains);
+            trains.innerHTML = Array.from({ length: displayed }, (_, index) => {
+                const i = first + index;
                 const allocated = Math.min(perUniverse, count - i * perUniverse);
                 const used = allocated * channels;
                 const color = universeColors[i] ?? '#a3b5c1';
@@ -209,9 +225,14 @@ const Module_NetDmxFixtureCatalog = (() => {
             renderResults();
         }
 
+        function updateFromNumber(value) {
+            quantity.max = String(faderLimits.find(limit => value <= limit));
+            updateCount(value);
+        }
+
         function commitNumber() {
             if (Number.isFinite(number.valueAsNumber)) {
-                updateCount(Math.min(maximumFixtures, Math.max(minimumFixtures, Math.round(number.valueAsNumber))));
+                updateFromNumber(Math.min(maximumFixtures, Math.max(minimumFixtures, Math.round(number.valueAsNumber))));
             }
             number.value = String(count);
             number.removeAttribute('aria-invalid');
@@ -225,7 +246,7 @@ const Module_NetDmxFixtureCatalog = (() => {
         number.addEventListener('input', () => {
             if (number.validity.valid && Number.isInteger(number.valueAsNumber)) {
                 number.removeAttribute('aria-invalid');
-                updateCount(number.valueAsNumber);
+                updateFromNumber(number.valueAsNumber);
             } else if (number.value || number.validity.badInput) {
                 number.setAttribute('aria-invalid', 'true');
             } else {
@@ -239,7 +260,12 @@ const Module_NetDmxFixtureCatalog = (() => {
                 commitNumber();
             }
         });
+        trainPage.addEventListener('input', () => {
+            trains.parentElement.scrollTop = 0;
+            renderResults();
+        });
         trainToggle.addEventListener('click', () => {
+            trainPage.value = '1';
             showAllTrains = !showAllTrains;
             trains.parentElement.scrollTop = 0;
             renderResults();

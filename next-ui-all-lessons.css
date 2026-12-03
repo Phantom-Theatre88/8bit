@@ -777,7 +777,7 @@
 }
 .dmx-fixture-count {
   display: grid;
-  grid-template-columns: auto 5.5ch auto minmax(0, 1fr);
+  grid-template-columns: auto 7.5ch auto minmax(0, 1fr);
   align-items: center;
   gap: var(--eightbit-lesson-gap);
   padding: 5px 0;
@@ -866,6 +866,18 @@
   font: inherit;
   cursor: pointer;
   touch-action: manipulation;
+}
+.dmx-fixture-train-pages:not([hidden]) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--eightbit-lesson-gap);
+  color: #c1cbd0;
+}
+.dmx-fixture-train-pages input {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--fixture-accent);
 }
 .dmx-fixture-train-scroll {
   container-type: inline-size;
