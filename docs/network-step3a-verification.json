@@ -1,52 +1,47 @@
 {
-  "status": "INCOMPLETE — original PNGs unavailable; do not merge",
-  "date": "2026-12-02",
+  "status": "Locally verified; release verification is separate",
+  "date": "2026-12-03",
   "base": "b57f332492aa2db696843baf8f9c99995aec95ce",
-  "scope": [
-    "Top.html netartnet five lesson entries, teacher prompts and protocol-neutral explanation",
-    "next-ui-all-lessons.css scoped netartnet grid sizing"
+  "assets": [
+    {
+      "path": "assets/dmx_on_lan/dmxlan_01_original.png",
+      "gitBlob": "92ee548e30634bf102bd5129bbd57a9a29dc81b3",
+      "sha256": "d9e9a33be08dcc7af5b5ffb330459719c9751dfa13d7778ec757cb54ef4fc674"
+    },
+    {
+      "path": "assets/dmx_on_lan/dmxlan_02_original.png",
+      "gitBlob": "bbed787ce88556ac1268a30cba5e688b1ace74d0",
+      "sha256": "8b5cc807f849b10c42d7cabae1d7084e0932e716c21f22cbb6e4501bed249234"
+    },
+    {
+      "path": "assets/dmx_on_lan/dmxlan_03_original.png",
+      "gitBlob": "b82ffc6601b457b6ce3d2f38963fbba9e62e1d1c",
+      "sha256": "dbd5cac7e72a9ed27457c7836d375b0519491bcb661a478dedc2a5992bb3b088"
+    },
+    {
+      "path": "assets/dmx_on_lan/dmxlan_04_original.png",
+      "gitBlob": "ad6cba07eebf2ea59de1496fe67c8eb8cc9aac48",
+      "sha256": "6960d9b42b2fc76efcc0d3a144cfba04be580a08193f1c67ae706221496df53c"
+    },
+    {
+      "path": "assets/dmx_on_lan/dmxlan_05_original.png",
+      "gitBlob": "09039e1504887f141eb327c30c3df58ca1e988cb",
+      "sha256": "2948ccda1b6c47ff3acfe844bedd841f12664d45ce6cb95b34cc900391c3e44e"
+    }
   ],
-  "assets": {
-    "received": 0,
-    "required": 5,
-    "regenerated": false,
-    "processed": false,
-    "expected": [
-      "1-DMX512ライティング列車図解(6).png",
-      "2-DMXからパケットへ：Universe 1(7).png",
-      "3-AKARI流・DMXデータのパケット化(10).png",
-      "4-DMX NodeのUniverse振り分け図解(5).png",
-      "5-劇場DMXネットワーク解説図.png"
-    ],
-    "destination": "assets/dmx_on_lan/dmxlan_0[1-5]_original.png"
-  },
   "verified": [
-    "Inline JavaScript parses with node --check (import map excluded)",
-    "Real in-app browser: five numbered buttons and matching explanation/teacher, one active button",
-    "Actual CSS viewports 1194x834 and 1024x680: all five pages fit horizontally, bottom within viewport (images absent)",
-    "573x780: five switches and explanation updates; vertical scrolling",
-    "Three speed choices: knob 2px/61px/120px",
-    "Simulation expand/restore",
-    "Previous to IP, next to Broadcast, return retains page five",
-    "Three rapid return cycles retain page five; transition-time speed click not reliable. Separate settled return confirms Stop/Slow/Real"
+    "All 5 original 1536×1024 PNGs match the adopted originals, byte for byte; no regeneration or retouch",
+    "Chromium: 5/5 image, selected button, explanation, teacher and no horizontal overflow or title clipping at 1366×1024, 1194×834, 1024×680 and 573×780",
+    "Chromium touch: swipe forward/back, end stop, vertical gesture does not turn a page; explanation scroll/reset",
+    "Three simulation speed controls, expand/Escape, previous IP and next Broadcast, page retention on return, initial page on reload",
+    "Ten other integrated lessons opened, with no browser runtime errors or failed HTTP loads; wave-model test passes",
+    "Point 5 retains adopted art. Its conflicting arrow/lines are not a wiring reference. The lesson text states one LAN run per Node from the Switch and DMX outputs for U1–3 (stage) and U4–5 (house)"
   ],
   "notVerified": [
-    "Original images display 0/5: missing files, references intentionally pending in draft",
-    "Image composition/readability and original-byte hashes",
-    "Full regression of other lessons and all interactions",
-    "Physical iPad Safari and touch",
-    "Published main / GitHub Pages update"
+    "Physical iPad Safari",
+    "Exhaustive control-by-control audit of other lessons"
   ],
   "preserved": [
-    "Module_NetArtNet.js unchanged; STEP 3-B deferred",
-    "Other lesson data and modules unchanged",
-    "Existing four page labels and simulation retained"
-  ],
-  "resume": [
-    "Obtain the five selected PNG originals; inspect without regeneration or processing",
-    "Register unchanged bytes (base64 blob supported), compare downloaded hashes",
-    "Check original 05 route details against supplemental explanation",
-    "Rerun complete image/UI/navigation/regression tests",
-    "Merge only after missing assets and required verification are resolved"
+    "Existing simulation module and other lesson logic are unchanged; STEP 3-B starts after owner's review"
   ]
 }

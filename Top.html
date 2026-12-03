@@ -2150,7 +2150,7 @@
         
 </style>
 
-    <link rel="stylesheet" href="next-ui-all-lessons.css?v=20261202-dmxlan-step3a">
+    <link rel="stylesheet" href="next-ui-all-lessons.css?v=20261203-dmxlan-step3a">
     <link rel="stylesheet" href="next-ui-sim8bit.css?v=vwa-common-20261130">
     <script src="next-ui-lesson-content.js?v=20261202-ip-split1"></script>
 
@@ -2300,10 +2300,10 @@ html, body { box-sizing: border-box; }
             },
             {
                 img: "assets/dmx_on_lan/dmxlan_03_original.png",
-                label: "3. LANはDMXよりずっと速い",
+                label: "3. 複数Universeを1本のLANで運ぶ",
                 kicker: "DMX ON LAN POINT 3",
                 title: "小包は順番に流れ、複数Universeを運ぶ",
-                body: "AKARIの梱包をたとえに、Universeごとのデータをパケットにする流れを見よう。LAN上では小包が順番に流れます。通信量や機器の処理によって遅延も生じるため、すべてが完全同時に届くわけではありません。",
+                body: "AKARIの梱包をたとえに、Universeごとのデータをパケットにする流れを見よう。1本のLANでは、複数のUniverseの小包が順番に流れます。通信量や機器の処理によって遅延も生じるため、すべてが完全同時に届くわけではありません。",
                 map: "右の<b>表示速度</b>を変えて追ってみよう。列車・小包の動きは理解のための模式表示です。"
             },
             {
@@ -2311,7 +2311,7 @@ html, body { box-sizing: border-box; }
                 label: "4. NodeでDMXとして取り出す",
                 kicker: "DMX ON LAN POINT 4",
                 title: "NodeがUniverseを選び、設定したDMX出力へ戻す",
-                body: "DMX Nodeは対応する通信方式で受け取ったデータから、設定されたUniverseを各DMX出力へ割り当てます。その先の灯具は、DMXアドレスに対応した値を使います。",
+                body: "DMX Nodeは対応する通信方式で受け取ったデータから、設定されたUniverseを各DMX出力へ割り当てます。図ではポート1〜3がU1〜U3を出し、ポート4は未使用です。灯具は自分のDMXアドレスに対応した値を使います。",
                 map: "<b>SwitchはLAN通信を中継</b>し、<b>DMX NodeはDMX信号を出力</b>します。役割を分けて見よう。"
             },
             {
@@ -2319,8 +2319,8 @@ html, body { box-sizing: border-box; }
                 label: "5. 劇場の中で使ってみよう",
                 kicker: "DMX ON LAN POINT 5",
                 title: "劇場の中で使ってみよう",
-                body: "図の配線には不整合が残るため、経路はこの説明を基準に追ってください。<b>照明卓 → Network Switch → DMX Node</b>がLAN区間、<b>DMX NodeのDMX OUT → 灯具のDMX IN</b>がDMX区間です。SwitchからDMX専用灯具へ直接DMXを出す経路ではありません。",
-                map: "Nodeの各出力に<b>Universe</b>、灯具に<b>DMXアドレス</b>を設定します。卓とNodeの通信方式・IP設定も合わせます。図は制御信号の経路で、電源配線は別です。"
+                body: "<b>LAN：</b>照明卓 → Switch → Node A・B（Switchから各Nodeへ1本ずつ）。<br><b>DMX：</b>Node Aの出力1〜3から舞台側へU1〜U3、Node Bの出力1〜2から客席側へU4・U5を送ります。",
+                map: "灯具の近くにNodeを置くと、長いDMX配線を減らせます。図は概念図です。矢印や余分に見える線ではなく、上の経路を基準にしてください。"
             }
         ],
         netbroadcast: [
@@ -2448,7 +2448,7 @@ html, body { box-sizing: border-box; }
 
         const teacher = document.getElementById(`${moduleKey}-teacher-speech`);
         const prompts = {
-            netartnet: ['列車1本を1 Universeとして見よう。Universe番号とchの番号は別だよ。', 'Universe 1の値を小包へ。Art-NetやsACNなど、送る側と受ける側で方式を合わせよう。', '表示速度を変えて、Universeごとの小包が順番に流れる様子を追ってみよう。', 'Nodeの出力に割り当てたUniverseと、灯具のDMXアドレスを分けて確認しよう。', '卓からSwitch、NodeまではLAN。NodeのDMX OUTから灯具へはDMX。図の線だけでなく、本文の経路を追ってみよう。'],
+            netartnet: ['列車1本を1 Universeとして見よう。Universe番号とchの番号は別だよ。', 'Universe 1の値を小包へ。Art-NetやsACNなど、送る側と受ける側で方式を合わせよう。', '表示速度を変えて、Universeごとの小包が順番に流れる様子を追ってみよう。', 'Nodeの出力に割り当てたUniverseと、灯具のDMXアドレスを分けて確認しよう。', 'Node Aは舞台側、Node Bは客席側。本文の経路を追ってみよう。右はArt-Netの例で、この劇場の配線を再現したものではないよ。'],
             netbroadcast: ['送信元から出るUniverseを見よう。', 'どのNodeにも同じデータが届くことを見よう。', '必要なデータと不要なデータの違いを見よう。', '不要な通信も届くと、受信側の負担が増えるね。'],
             netsacn: ['Universeごとのパケットに注目しよう。', '左の図でIGMP参加の意味を確認しよう。', '左の図と右の配信モデルを見比べよう。', '左の図でQuerierの役割を確認しよう。']
         };
@@ -2461,6 +2461,7 @@ html, body { box-sizing: border-box; }
                 <div class="network-panel-body">${p.body}</div>
                 ${p.map.startsWith("画像：") ? "" : `<div class="network-panel-map">${p.map}</div>`}
             `;
+            if (moduleKey === "netartnet") commonExplain.parentElement.scrollTop = 0;
         }
 
         if (img) {
@@ -2478,6 +2479,7 @@ html, body { box-sizing: border-box; }
 
         document.querySelectorAll(`.network-lesson-btn[data-module="${moduleKey}"]`).forEach((btn, i) => {
             btn.classList.toggle("active", i === index);
+            if (moduleKey === "netartnet") btn.setAttribute("aria-pressed", String(i === index));
         });
 
         // Network Layout v0.3.1:
@@ -2497,6 +2499,29 @@ html, body { box-sizing: border-box; }
         });
         ["netartnet", "netbroadcast", "netsacn"].forEach(key => {
             setNetworkLessonPanel(key, networkLessonIndex[key] || 0);
+        });
+
+        const board = document.getElementById("netartnet-lesson-img")?.parentElement;
+        if (!board) return;
+        const explanation = document.getElementById("netartnet-common-explain")?.parentElement;
+        if (explanation) {
+            explanation.tabIndex = 0;
+            explanation.setAttribute("aria-label", "DMX on LANの解説");
+        }
+        let swipe;
+        board.addEventListener("pointerdown", event => {
+            if (!event.isPrimary || event.button !== 0) return;
+            swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+            board.setPointerCapture(event.pointerId);
+        });
+        board.addEventListener("lostpointercapture", () => { swipe = undefined; });
+        board.addEventListener("pointerup", event => {
+            if (swipe?.id !== event.pointerId) return;
+            const dx = event.clientX - swipe.x;
+            const dy = event.clientY - swipe.y;
+            swipe = undefined;
+            if (Math.abs(dx) < 48 || Math.abs(dx) < 1.4 * Math.abs(dy)) return;
+            setNetworkLessonPanel("netartnet", networkLessonIndex.netartnet + (dx < 0 ? 1 : -1));
         });
     }
 
@@ -2523,7 +2548,7 @@ html, body { box-sizing: border-box; }
                                 <div class="network-lesson-buttons">${buttons}</div>
                             </div>
                             <div class="network-lesson-image-box">
-                                <img id="${moduleKey}-lesson-img" src="${first.img || ""}" alt="${moduleKey} lesson visual" decoding="async" ${first.img ? "" : 'style="display:none"'} >
+                                <img id="${moduleKey}-lesson-img" src="${first.img || ""}" alt="${moduleKey} lesson visual" ${moduleKey === "netartnet" ? 'draggable="false"' : ""} decoding="async" ${first.img ? "" : 'style="display:none"'} >
                                 <div class="network-lesson-placeholder" id="${moduleKey}-lesson-placeholder" ${first.img ? 'style="display:none"' : ""}>教材イラスト<br>準備中</div>
                             </div>
                         </div>

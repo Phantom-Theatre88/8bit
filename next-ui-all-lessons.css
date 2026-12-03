@@ -661,6 +661,8 @@
 .netartnet-page .network-lesson-visual-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .netartnet-page .network-title-tools { flex-shrink: 0; }
 .netartnet-page .network-speed-control > span { white-space: nowrap; }
+.netartnet-page .network-lesson-image-box { touch-action: pan-y pinch-zoom; }
+.netartnet-page .common-bottom-card:first-child { overflow-y: auto; }
 .network-lesson-root.broadcast{--network-accent:#ff4081;--network-border:rgba(255,64,129,.24)}
 .network-lesson-root.sacn{--network-accent:#00e676;--network-border:rgba(0,230,118,.26)}
 .network-lesson-header{display:none}
