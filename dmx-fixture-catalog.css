@@ -331,59 +331,20 @@
   }
 }
 
-.netartnet-main .network-lesson-main {
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+.netartnet-main {
+  --network-page-active: #ff6f00;
 }
-.netartnet-main .network-lesson-left {
-  grid-template-rows: minmax(0, 1fr) clamp(134px, 26vh, 250px);
-  gap: var(--eightbit-lesson-gap);
-}
-.netartnet-main .network-lesson-visual {
-  grid-template-rows: auto minmax(0, 1fr) auto;
-}
-.netartnet-main .network-lesson-btn {
-  min-width: 40px;
-  min-height: 40px;
+.dmx-lesson-figure {
+  margin: 0;
 }
 #dmx-fixture-caption {
-  margin: 0;
+  padding-top: 4px;
   color: #c1cbd0;
 }
-.dmx-lesson-guide {
-  display: grid;
-  grid-template-columns: 80px minmax(0, 1fr);
-  gap: var(--eightbit-lesson-gap);
-  min-height: 0;
-  padding: var(--eightbit-lesson-gap);
-}
-.dmx-lesson-guide .common-teacher-img {
-  align-self: start;
-  width: 80px;
-  height: 88px;
-  object-fit: contain;
-  object-position: top;
-}
-.dmx-lesson-guide-scroll {
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-}
-.dmx-lesson-guide-scroll p { margin: 4px 0 8px; }
-.dmx-lesson-guide-scroll .common-teacher-speech:not([hidden]) {
-  padding-bottom: 6px;
-  margin-bottom: 6px;
-  border-bottom: 1px solid #394c54;
-}
-.dmx-lesson-guide-scroll [hidden] { display: none; }
 .dmx-fixture-catalog h2 {
   position: absolute;
   width: 1px;
   height: 1px;
   clip-path: inset(50%);
   overflow: hidden;
-}
-@media (orientation: portrait), (max-width: 959px) {
-  .netartnet-main .network-lesson-main { grid-template-columns: minmax(0, 1fr); }
-  .netartnet-main .network-lesson-left { grid-template-rows: auto auto; }
-  .netartnet-main .network-lesson-visual-head { grid-template-columns: minmax(0, 1fr); }
 }

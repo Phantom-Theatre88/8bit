@@ -71,7 +71,7 @@ window.Module_NetIpAddress = {
     const firstSlide = this.slides[0];
 
     return `
-      <div class="net-ip-stage">
+      <div class="net-ip-stage network-lesson-split">
         ${this.getLeftPaneHTML(firstSlide)}
         ${this.getRightPaneHTML(firstSlide.simMode)}
       </div>
@@ -80,15 +80,15 @@ window.Module_NetIpAddress = {
 
   getLeftPaneHTML(slide) {
     return `
-      <div class="net-ip-left">
+      <div class="net-ip-left network-lesson-reading">
         ${this.getSlideHeadHTML(slide)}
-        <div class="image-comic-board" data-role="comic-board" aria-label="挿絵。左右スワイプで問題を切り替え">
+        <div class="image-comic-board network-lesson-comic" data-role="comic-board" aria-label="挿絵。左右スワイプで問題を切り替え">
           ${this.getComicHTML(slide.simMode)}
         </div>
-        <section class="ip-guide common-bottom-card" aria-labelledby="ip-guide-title">
+        <section class="ip-guide network-lesson-guide common-bottom-card" aria-labelledby="ip-guide-title">
           ${window.NextUiLessonShell.teacherImage()}
           <div class="common-teacher-speech" id="netipaddress-teacher-speech" role="status"></div>
-          <div class="ip-guide-scroll common-explain-list" tabindex="0"
+          <div class="ip-guide-scroll network-lesson-guide-scroll common-explain-list" tabindex="0"
                role="region" aria-labelledby="ip-guide-title"><div class="ip-guide-copy"></div></div>
           <div class="ip-guide-elevator">
             <input type="range" min="0" max="0" value="0" aria-label="解説のスクロール位置" aria-orientation="vertical">
@@ -101,11 +101,11 @@ window.Module_NetIpAddress = {
 
   getSlideHeadHTML(slide) {
     return `
-      <div class="slide-head">
+      <div class="slide-head network-lesson-step-heading">
         <h2 data-role="slide-title">${this.getSlideTitle(slide)}</h2>
 
-        <div class="slide-pager" aria-label="IP教材ページ切替">
-          <span class="ip-swipe-hint">↔ スワイプ</span>
+        <div class="slide-pager network-lesson-pager" aria-label="IP教材ページ切替">
+          <span class="ip-swipe-hint network-lesson-swipe-hint">↔ スワイプ</span>
           ${this.getPagerButtonsHTML()}
         </div>
       </div>
@@ -122,7 +122,7 @@ window.Module_NetIpAddress = {
         const activeClass = index === 0 ? "active" : "";
 
         return `
-          <button class="slide-btn ${activeClass}" type="button" data-slide="${index}" aria-pressed="${index === 0}" aria-label="CHALLENGE ${index + 1}">
+          <button class="slide-btn network-lesson-page-button ${activeClass}" type="button" data-slide="${index}" aria-pressed="${index === 0}" aria-label="CHALLENGE ${index + 1}">
             ${index + 1}
           </button>
         `;
@@ -157,7 +157,7 @@ window.Module_NetIpAddress = {
 
     return `
       <img
-        class="lesson-comic-image" draggable="false"
+        class="lesson-comic-image network-lesson-comic-image" draggable="false"
         src="${src}"
         alt="${alt}"
         loading="eager"
@@ -166,7 +166,7 @@ window.Module_NetIpAddress = {
   },
 
   getRightPaneHTML(mode) {
-    return `<div class="net-ip-right" data-role="interactive-layer">
+    return `<div class="net-ip-right network-lesson-interactive" data-role="interactive-layer">
       ${this.getInteractiveHTML(mode)}
     </div>`;
   },

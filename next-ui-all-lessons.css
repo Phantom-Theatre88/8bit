@@ -170,36 +170,37 @@
 .netipaddress-page .net-ip-checker-title b { display: block; font-size: var(--eightbit-type-panel-heading); }
 .netipaddress-page .net-ip-checker-title span { display: block; font-size: var(--eightbit-type-page-subtitle); }
 .common-page-main.netipaddress-main { padding: var(--eightbit-lesson-inset); }
-.netipaddress-main .net-ip-stage {
+.network-lesson-split {
   height: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
   gap: var(--eightbit-lesson-gap);
 }
-.netipaddress-main :is(.net-ip-left, .net-ip-right) {
+.network-lesson-split > :is(.network-lesson-reading, .network-lesson-interactive) {
   min-width: 0;
   min-height: 0;
 }
-.netipaddress-main .net-ip-left {
+.network-lesson-reading {
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr);
   gap: var(--eightbit-lesson-gap);
 }
-.netipaddress-main .slide-head {
+.network-lesson-step-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
   align-items: center;
   gap: 4px var(--eightbit-lesson-gap);
 }
-.netipaddress-main :is(.slide-head h2, h3) {
+:is(.network-lesson-step-heading h2, .netipaddress-main h3) {
   margin: 0;
   color: #f2f5f7;
   font-size: var(--eightbit-type-panel-heading);
   line-height: 1.25;
 }
-.netipaddress-main .slide-pager { display: flex; align-self: start; align-items: center; gap: var(--eightbit-lesson-gap); }
-.netipaddress-main .ip-swipe-hint { color: #b9d5df; font-size: 13px; }
-.netipaddress-main button {
+.network-lesson-pager { display: flex; align-self: start; align-items: center; gap: var(--eightbit-lesson-gap); }
+.network-lesson-swipe-hint { color: #b9d5df; font-size: 13px; }
+.netipaddress-main button,
+.network-lesson-pager .network-lesson-page-button {
   min-width: 0;
   min-height: 32px;
   border: 1px solid #536d7b;
@@ -210,22 +211,26 @@
   font-weight: 700;
   cursor: pointer;
 }
-.netipaddress-main button:focus-visible, .netipaddress-main .ip-guide-scroll:focus-visible {
+:is(.netipaddress-main button, .network-lesson-page-button, .network-lesson-guide-scroll):focus-visible {
   outline: 2px solid #8de6f5;
   outline-offset: -2px;
 }
-.netipaddress-main .slide-btn { min-width: 40px; min-height: 40px; }
-.netipaddress-main .slide-btn.active { background: #ff79a7; color: #171018; border-color: #ff79a7; }
-.netipaddress-main .image-comic-board {
+.network-lesson-pager .network-lesson-page-button { min-width: 40px; min-height: 40px; }
+.network-lesson-pager .network-lesson-page-button.active {
+  background: var(--network-page-active, #ff79a7);
+  color: #171018;
+  border-color: var(--network-page-active, #ff79a7);
+}
+.network-lesson-comic {
   display: grid;
   justify-items: center;
   touch-action: pan-y pinch-zoom;
   cursor: grab;
   user-select: none;
 }
-.netipaddress-main .image-comic-board:active { cursor: grabbing; }
+.network-lesson-comic:active { cursor: grabbing; }
 .netipaddress-main .net-ip-root { --ip-action-ink: #ffe29a; }
-.netipaddress-main .lesson-comic-image {
+.network-lesson-comic-image {
   display: block;
   width: auto;
   height: auto;
@@ -235,15 +240,15 @@
   object-fit: contain;
   border-radius: 6px;
 }
-.netipaddress-main .ip-guide {
+.network-lesson-guide {
   display: grid;
-  grid-template-columns: 80px minmax(0, 1fr) 44px;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: 80px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: var(--eightbit-lesson-gap);
   min-height: 0;
   padding: var(--eightbit-lesson-gap);
 }
-.netipaddress-main .ip-guide .common-teacher-img {
+.network-lesson-guide > img.common-teacher-img {
   grid-row: 1 / -1;
   align-self: start;
   width: 80px;
@@ -251,21 +256,25 @@
   object-fit: contain;
   object-position: top;
 }
-.netipaddress-main .ip-guide .common-teacher-speech {
-  grid-column: 2 / -1;
+.network-lesson-guide .common-teacher-speech:not([hidden]) {
   padding-bottom: 6px;
   border-bottom: 1px solid #394c54;
   line-height: 1.3;
 }
-.netipaddress-main .ip-guide-scroll {
+.network-lesson-guide-scroll {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  scrollbar-width: none;
   padding-inline-end: var(--eightbit-lesson-gap);
   color: #e6eef3;
 }
-.netipaddress-main .ip-guide-scroll p { margin: 4px 0; }
+.network-lesson-guide-scroll p { margin: 4px 0; }
+.netipaddress-main .ip-guide {
+  grid-template-columns: 80px minmax(0, 1fr) 44px;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.netipaddress-main .ip-guide .common-teacher-speech { grid-column: 2 / -1; }
+.netipaddress-main .ip-guide-scroll { scrollbar-width: none; }
 .netipaddress-main .ip-guide-copy h4 {
   margin: 8px 0 0;
   font-size: var(--eightbit-type-support);
@@ -625,16 +634,16 @@
 
 @media (orientation: portrait), (max-width: 959px) {
   .eightbit-unified-width .common-lesson-split { grid-template-rows: auto auto; }
-  .netipaddress-main .net-ip-stage { grid-template-columns: minmax(0, 1fr); }
-  .netipaddress-main .lesson-comic-image { max-height: none; }
-  .netipaddress-main .ip-guide-scroll { max-height: 18rem; }
+  .network-lesson-split { grid-template-columns: minmax(0, 1fr); }
+  .network-lesson-comic-image { max-height: none; }
+  .network-lesson-guide-scroll { max-height: 18rem; }
   .netipaddress-main .ip-node-branches { min-height: 200px; }
   .netipaddress-main .ip-version-gear { height: clamp(90px, 22vw, 220px); }
 }
 
 @media (max-width: 510px) {
-  .netipaddress-main .slide-head { grid-template-columns: minmax(0, 1fr); }
-  .netipaddress-main .slide-pager { flex-wrap: wrap; }
+  .network-lesson-step-heading { grid-template-columns: minmax(0, 1fr); }
+  .network-lesson-pager { flex-wrap: wrap; }
   .netipaddress-main .preset-row { grid-template-columns: repeat(3, auto); }
   .netipaddress-main .interactive-diagram {
     grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr);
@@ -658,11 +667,8 @@
 /* DMX on LAN: keep five lesson choices inside the existing shared shell. */
 .netartnet-page { grid-template-columns: minmax(0, 1fr); }
 .netartnet-page > * { min-width: 0; }
-.netartnet-page .network-lesson-visual-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .netartnet-page .network-title-tools { flex-shrink: 0; }
 .netartnet-page .network-speed-control > span { white-space: nowrap; }
-.netartnet-page .network-lesson-image-box { touch-action: pan-y pinch-zoom; }
-.netartnet-page .common-bottom-card:first-child { overflow-y: auto; }
 .network-lesson-root.broadcast{--network-accent:#ff4081;--network-border:rgba(255,64,129,.24)}
 .network-lesson-root.sacn{--network-accent:#00e676;--network-border:rgba(0,230,118,.26)}
 .network-lesson-header{display:none}

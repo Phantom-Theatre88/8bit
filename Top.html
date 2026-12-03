@@ -2150,9 +2150,9 @@
         
 </style>
 
-    <link rel="stylesheet" href="next-ui-all-lessons.css?v=20261203-dmxlan-step3a">
+    <link rel="stylesheet" href="next-ui-all-lessons.css?v=20261204-network-layout">
     <link rel="stylesheet" href="next-ui-sim8bit.css?v=vwa-common-20261130">
-    <link rel="stylesheet" href="dmx-fixture-catalog.css?v=20261204-five-pages">
+    <link rel="stylesheet" href="dmx-fixture-catalog.css?v=20261204-network-layout">
     <script src="next-ui-lesson-content.js?v=20261204-dmx-five-pages"></script>
     <script src="Module_NetDmxFixtureCatalog.js?v=step3b-point1-v7"></script>
 
@@ -2161,7 +2161,7 @@
     <link rel="stylesheet" href="next-ui-sim16bit.css?v=vwa-common-20261130">
     <script src="Module_SimDmx.js?v=20261130-timing-cards"></script>
     <script src="Module_LEDColorMixing.js?v=20261130-cie-stable-rgb"></script>
-    <script src="Module_NetIpAddress.js?v=20261202-ip-restore-title1"></script>
+    <script src="Module_NetIpAddress.js?v=20261204-network-layout"></script>
     <script src="Module_NetArtNet.js?v=20261201-network-ui4"></script>
     <script src="Module_NetBroadcast.js?v=20261201-network-ui4"></script>
     <script src="Module_NetSacn.js?v=20261201-network-ui4"></script>
@@ -2487,7 +2487,7 @@ html, body { box-sizing: border-box; }
                 <div class="network-panel-body">${p.body}</div>
                 ${p.map.startsWith("画像：") ? "" : `<div class="network-panel-map">${p.map}</div>`}
             `;
-            if (moduleKey === "netartnet") commonExplain.closest(".dmx-lesson-guide-scroll").scrollTop = 0;
+            if (moduleKey === "netartnet") commonExplain.closest(".network-lesson-guide-scroll").scrollTop = 0;
         }
 
         if (img) {
@@ -2551,13 +2551,61 @@ html, body { box-sizing: border-box; }
         });
     }
 
+    function getDmxOnLanLessonHTML(simulationHTML) {
+        const pages = networkLessonPanels.netartnet;
+        const first = pages[0];
+        const buttons = pages.map((_, i) =>
+            `<button class="network-lesson-btn network-lesson-page-button${i === 0 ? " active" : ""}" type="button"
+                data-module="netartnet" data-panel="${i}" aria-label="${i + 1}ページ">${i + 1}</button>`
+        ).join("");
+
+        return `
+            <div class="network-lesson-root dmxlan">
+                <div class="network-lesson-split">
+                    <div class="network-lesson-reading">
+                        <div class="network-lesson-step-heading">
+                            <h2 id="netartnet-lesson-label">${first.label}</h2>
+                            <div class="network-lesson-pager" role="group" aria-label="DMX on LAN 教材ページ切替">
+                                <span class="network-lesson-swipe-hint">↔ スワイプ</span>
+                                ${buttons}
+                            </div>
+                        </div>
+                        <figure class="network-lesson-comic dmx-lesson-figure">
+                            <img class="network-lesson-comic-image" id="netartnet-lesson-img" src="${first.img}" alt="${first.label}" draggable="false" decoding="async">
+                            <figcaption id="dmx-fixture-caption">図は5つのUniverseを使う例です。</figcaption>
+                        </figure>
+                        <section class="network-lesson-guide common-bottom-card" aria-label="AKARI先生の解説">
+                            <img class="common-teacher-img" src="assets/wave_teacher_transparent.svg" alt="AKARI先生">
+                            <div class="network-lesson-guide-scroll" tabindex="0" role="region" aria-label="解説本文">
+                                <div id="dmx-fixture-guide">
+                                    <p>照明器具の進化で、明るさだけでなく色や向きなども遠隔操作できるようになったよ。その分、<strong class="key-term">1台に必要なch数</strong>も増えていったんだ。</p>
+                                    <p id="dmx-fixture-result" aria-live="polite"></p>
+                                    <p><strong class="key-term">もっと少ないケーブル</strong>で運べないかな？</p>
+                                </div>
+                                <div class="common-teacher-speech" id="netartnet-teacher-speech"></div>
+                                <div>
+                                    <div id="netartnet-common-explain"></div>
+                                    <details class="common-lesson-supplement"><summary>操作の確認</summary><p>教材図切替 / Packet表示 / 速度切替</p><p>Universe番号と送信先を確認。</p></details>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="network-lesson-interactive network-lesson-sim">
+                        ${simulationHTML}${Module_NetDmxFixtureCatalog.getHTML()}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
     function getNetworkLessonHTML(moduleKey, moduleHTML) {
+        if (moduleKey === "netartnet") return getDmxOnLanLessonHTML(moduleHTML);
         const theme = getNetworkTheme(moduleKey);
         const list = networkLessonPanels[moduleKey] || [];
         const first = list[0] || {};
         const meta = networkLessonPageMeta[moduleKey] || { title: "", sub: "" };
         const buttons = list.map((_, i) => {
-            return `<button class="network-lesson-btn ${theme}${i === 0 ? " active" : ""}" data-module="${moduleKey}" data-panel="${i}"${moduleKey === "netartnet" ? ` aria-label="${i + 1}ページ"` : ""}>${i + 1}</button>`;
+            return `<button class="network-lesson-btn ${theme}${i === 0 ? " active" : ""}" data-module="${moduleKey}" data-panel="${i}">${i + 1}</button>`;
         }).join("");
 
         return `
@@ -2571,33 +2619,15 @@ html, body { box-sizing: border-box; }
                         <div class="network-lesson-visual">
                             <div class="network-lesson-visual-head">
                                 <div class="network-lesson-visual-title" id="${moduleKey}-lesson-label">${first.label || ""}</div>
-                                <div class="network-lesson-buttons"${moduleKey === "netartnet" ? ' role="group" aria-label="DMX on LAN 教材ページ切替"' : ""}>${buttons}</div>
+                                <div class="network-lesson-buttons">${buttons}</div>
                             </div>
                             <div class="network-lesson-image-box">
-                                <img id="${moduleKey}-lesson-img" src="${first.img || ""}" alt="${moduleKey} lesson visual" ${moduleKey === "netartnet" ? 'draggable="false"' : ""} decoding="async" ${first.img ? "" : 'style="display:none"'} >
+                                <img id="${moduleKey}-lesson-img" src="${first.img || ""}" alt="${moduleKey} lesson visual" decoding="async" ${first.img ? "" : 'style="display:none"'} >
                                 <div class="network-lesson-placeholder" id="${moduleKey}-lesson-placeholder" ${first.img ? 'style="display:none"' : ""}>教材イラスト<br>準備中</div>
                             </div>
-                            ${moduleKey === "netartnet" ? '<p id="dmx-fixture-caption">図は5つのUniverseを使う例です。</p>' : ""}
                         </div>
-                        ${moduleKey === "netartnet" ? `
-                            <section class="dmx-lesson-guide common-bottom-card" aria-label="AKARI先生の解説">
-                                <img class="common-teacher-img" src="assets/wave_teacher_transparent.svg" alt="AKARI先生">
-                                <div class="dmx-lesson-guide-scroll" tabindex="0" role="region" aria-label="解説本文">
-                                    <div id="dmx-fixture-guide">
-                                        <p>照明器具の進化で、明るさだけでなく色や向きなども遠隔操作できるようになったよ。その分、<strong class="key-term">1台に必要なch数</strong>も増えていったんだ。</p>
-                                        <p id="dmx-fixture-result" aria-live="polite"></p>
-                                        <p><strong class="key-term">もっと少ないケーブル</strong>で運べないかな？</p>
-                                    </div>
-                                    <div class="common-teacher-speech" id="netartnet-teacher-speech"></div>
-                                    <div>
-                                        <div id="netartnet-common-explain"></div>
-                                        <details class="common-lesson-supplement"><summary>操作の確認</summary><p>教材図切替 / Packet表示 / 速度切替</p><p>Universe番号と送信先を確認。</p></details>
-                                    </div>
-                                </div>
-                            </section>
-                        ` : ""}
                     </div>
-                    <div class="network-lesson-sim">${moduleHTML}${moduleKey === "netartnet" ? Module_NetDmxFixtureCatalog.getHTML() : ""}</div>
+                    <div class="network-lesson-sim">${moduleHTML}</div>
                 </div>
             </div>
         `;
