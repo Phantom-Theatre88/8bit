@@ -10,7 +10,7 @@ const Module_NetDmxPacket = (() => {
         <div class="dmx-packet-universes" role="group" aria-label="観察するUniverse">${labels.map((color,i)=>`<button type="button" data-packet-universe="${i}" style="--packet-color:${palette[i]}" aria-pressed="false" aria-label="Universe ${i+1}（${color}）">U${i+1}</button>`).join('')}</div>
       </div>
       <div class="dmx-packet-yard">
-        <canvas data-packet-yard role="img" aria-label="操車場の一部。手前の5本の中からUniverseを選ぶと、その列車が右からNode駅に入ります。客車の値は最初の3chを表示します。"></canvas>
+        <canvas data-packet-yard role="img" aria-label="操車場の一部。下から上へUniverse 1から5が並び、その奥にも線路が続きます。選んだ列車が右からNode駅に入ります。客車の値は最初の3chを表示します。"></canvas>
         <button type="button" class="dmx-packet-station" data-packet-observe disabled aria-label="Nodeの中を見る" aria-haspopup="dialog" aria-controls="dmx-packet-dialog"><span aria-hidden="true">▶</span></button>
       </div>
       <p class="dmx-packet-note">列車を選んだら、Node駅を押して動画を見てみよう。</p>
@@ -262,15 +262,15 @@ function draw(t,num=u){
 let siding=-1, sidingFrame=0, sidingTime=1.17;
 const SIDING_WIDTH=960, SIDING_COUNT=5, SIDING_STOP=196;
 // These five operable lanes are a crop of a larger yard, not a limit on Universes.
-function drawBeyondLanes(cap,height){
+function drawBeyondLanes(cap){
  const distance=x.createLinearGradient(0,0,0,cap);
  distance.addColorStop(0,'#314550');
  distance.addColorStop(1,'#15212b00');
  x.fillStyle=distance;x.fillRect(0,0,960,cap);
- for(let i=0;i<4;i++){
-  const y=cap*[.12,.23,.39,.63][i];
-  const depth=(i+1)/4;
-  const left=157+(3-i)*43;
+ for(let i=0;i<5;i++){
+  const y=cap*[.005,.11,.23,.40,.63][i];
+  const depth=(i+1)/5;
+  const left=157+(4-i)*31;
   x.save();x.globalAlpha=.38+depth*.3;
   line(left,y-6,966,y+1,'#222e34',5+depth*10);
   for(let j=left+6;j<966;j+=11+depth*9){
@@ -282,14 +282,9 @@ function drawBeyondLanes(cap,height){
   }
   x.restore();
  }
- // The closest foreground line is deliberately clipped by the lower edge.
- const near=height-3;
- x.save();x.globalAlpha=.68;
- line(184,near+2,968,near+8,'#715d49',28);
- for(let j=187;j<972;j+=30)line(j,near-10,j+9,near+14,'#3a2e24',8);
- line(184,near-6,968,near-1,'#acb2af',2.5);
- line(184,near+10,968,near+15,'#aab3bc',2.5);
- x.restore();
+}
+function sidingY(index,cap,pitch){
+ return cap+(SIDING_COUNT-index)*pitch-13;
 }
 function fillTracks(t=sidingTime){
 
@@ -297,14 +292,14 @@ function fillTracks(t=sidingTime){
  x=dock.getContext('2d');
  x.save();x.scale(dock.width/SIDING_WIDTH,dock.width/SIDING_WIDTH);
  const height=dock.height*SIDING_WIDTH/dock.width;
- const cap=92, foot=62, pitch=(height-cap-foot)/SIDING_COUNT;
+ const cap=92, foot=32, pitch=(height-cap-foot)/SIDING_COUNT;
  const g=x.createLinearGradient(0,0,914,height);
  g.addColorStop(0,'#1c2936');g.addColorStop(.40,'#141e28');g.addColorStop(1,'#0c1721');
  x.fillStyle=g;x.fillRect(0,0,SIDING_WIDTH,height);
- drawBeyondLanes(cap,height);
+ drawBeyondLanes(cap);
  // Only the five lanes in focus receive numbered tags or a selectable train.
  for(let n=0;n<SIDING_COUNT;n++){
-  const gy=cap+(n+1)*pitch-13;
+  const gy=sidingY(n,cap,pitch);
   const lit=n===siding, col=lit?shots[n][0]:'#697681';
   if(lit){
    const halo=x.createLinearGradient(0,gy-pitch+8,0,gy+14);
@@ -362,7 +357,7 @@ function fillTracks(t=sidingTime){
  txt('Node',76,97,29,'#fff0d3',900,'center',mono);
  if(siding>=0){
   const [col,vals]=shots[siding];
-  const gy=cap+(siding+1)*pitch-13;
+  const gy=sidingY(siding,cap,pitch);
   const p=Math.max(0,Math.min(t/1.03,1)), motion=(SIDING_WIDTH-SIDING_STOP+22)*(1-p)**2.1;
   x.save();
   x.beginPath();x.rect(190,gy-pitch+5,SIDING_WIDTH-190,pitch+5);x.clip();
