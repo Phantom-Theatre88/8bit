@@ -2155,6 +2155,7 @@
     <link rel="stylesheet" href="dmx-fixture-catalog.css?v=20261204-network-layout">
     <script src="next-ui-lesson-content.js?v=20261204-dmx-five-pages"></script>
     <script src="Module_NetDmxFixtureCatalog.js?v=step3b-point1-v7"></script>
+    <script src="Module_NetDmxPacket.js?v=20261205-point2"></script>
 
     <script src="Module_Sim8Bit.js?v=20261110-sim8-16bit-nav"></script>
     <script src="Module_Sim16Bit.js?v=20261108-scr-fine-v3"></script>
@@ -2206,6 +2207,7 @@ html, body { box-sizing: border-box; }
 </style>
 <link rel="stylesheet" href="next-ui-signal-shared.css?v=20261201-monitor11">
 <script src="teacher-presentation.js?v=20261201" defer></script>
+    <link rel="stylesheet" href="dmx-packet-room.css?v=20261205-point2">
 </head>
 <body class="eightbit-unified-width eightbit-console">
 
@@ -2462,9 +2464,15 @@ html, body { box-sizing: border-box; }
         if (moduleKey === "netartnet") {
             const fixturePage = index === 0;
             const catalog = document.getElementById("dmx-fixture-catalog");
+            const packetPage = index === 1;
+            const packetRoom = document.getElementById("dmx-packet-observation");
             catalog.hidden = !fixturePage;
-            catalog.previousElementSibling.hidden = fixturePage;
-            document.querySelector('[data-network-speed-slot="netartnet"]').hidden = fixturePage;
+            catalog.previousElementSibling.hidden = fixturePage || packetPage;
+            packetRoom.hidden = !packetPage;
+            packetRoom.closest(".network-lesson-interactive").classList.toggle("has-packet-room", packetPage);
+            Module_NetDmxPacket.setVisible(packetPage);
+            document.querySelector('[data-network-speed-slot="netartnet"]').hidden = fixturePage || packetPage;
+            document.getElementById("dmx-legacy-operation-hint").hidden = packetPage;
             document.getElementById("dmx-fixture-guide").hidden = !fixturePage;
             document.getElementById("dmx-fixture-caption").hidden = !fixturePage;
             teacher.hidden = fixturePage;
@@ -2475,7 +2483,7 @@ html, body { box-sizing: border-box; }
                 } else {
                     refreshFixtureResults();
                 }
-            } else if (modules.netartnet.canvas) {
+            } else if (!packetPage && modules.netartnet.canvas) {
                 requestAnimationFrame(() => modules.netartnet.resizeCanvas?.());
             }
         }
@@ -2585,13 +2593,13 @@ html, body { box-sizing: border-box; }
                                 <div class="common-teacher-speech" id="netartnet-teacher-speech"></div>
                                 <div>
                                     <div id="netartnet-common-explain"></div>
-                                    <details class="common-lesson-supplement"><summary>操作の確認</summary><p>教材図切替 / Packet表示 / 速度切替</p><p>Universe番号と送信先を確認。</p></details>
+                                    <details id="dmx-legacy-operation-hint" class="common-lesson-supplement"><summary>操作の確認</summary><p>教材図切替 / Packet表示 / 速度切替</p><p>Universe番号と送信先を確認。</p></details>
                                 </div>
                             </div>
                         </section>
                     </div>
                     <div class="network-lesson-interactive network-lesson-sim">
-                        ${simulationHTML}${Module_NetDmxFixtureCatalog.getHTML()}
+                        ${simulationHTML}${Module_NetDmxFixtureCatalog.getHTML()}${Module_NetDmxPacket.getHTML()}
                     </div>
                 </div>
             </div>
@@ -2871,7 +2879,8 @@ html, body { box-sizing: border-box; }
         tab.addEventListener('click', () => {
             const targetKey = tab.id.replace('main-tab-', '');
             closeNetworkSimulationOverlay();
-            if (targetKey === activeModuleKey) return; 
+            if (targetKey === activeModuleKey) return;
+            if (activeModuleKey === "netartnet") Module_NetDmxPacket.setVisible(false);
 
             if (modules[activeModuleKey] && modules[activeModuleKey].destroy) {
                 if (activeModuleKey === 'netartnet' || activeModuleKey === 'netbroadcast' || activeModuleKey === 'netsacn') {

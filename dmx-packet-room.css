@@ -1,0 +1,19 @@
+.dmx-packet-room[hidden],
+.dmxlan #dmx-legacy-operation-hint[hidden] { display: none !important; }
+.dmx-packet-room { width: 100%; min-width: 0; display: grid; align-content: start; gap: 10px; }
+.dmx-packet-tools, .dmx-packet-universes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dmx-packet-tools { justify-content: space-between; }
+.dmx-packet-tools button { border: 1px solid var(--packet-color,#52738a); border-radius: 7px; min-width: 42px; min-height: 42px; padding: 4px 9px; background: #142534; color: #f2f8fc; font: inherit; font-size: .88rem; font-weight: 750; touch-action: manipulation; }
+.dmx-packet-tools button[aria-pressed="true"] { background: var(--packet-color); color: #0d1720; }
+.dmx-packet-tools button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.dmx-packet-tools button:disabled { opacity: .55; }
+.dmx-packet-room canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; background: #0d1b29; }
+.dmx-packet-note { margin: 0; color: #c5d6e2; font-size: var(--eightbit-type-support,.87rem); line-height: 1.5; }
+.dmx-packet-status:not(.is-visible) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.dmx-packet-status.is-visible { margin: 0; color: #ffc9a8; }
+.network-lesson-interactive.has-packet-room { overflow: auto; }
+@media (orientation: portrait), (max-width: 959px) {
+  .network-lesson-interactive.has-packet-room { height: auto; min-height: 0; }
+}
+.has-packet-room > :not(.dmx-packet-room)[hidden],
+.netartnet-page [data-network-speed-slot="netartnet"][hidden] { display: none !important; }
