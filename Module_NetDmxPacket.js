@@ -4,18 +4,27 @@ const Module_NetDmxPacket = (() => {
   const palette = ['#56a8ff','#ffad4d','#58d580','#bc92ff','#ffdf56'];
   let instance;
   function getHTML() {
-    return `<section id="dmx-packet-observation" class="dmx-packet-room" hidden aria-label="パケット化の観察">
+    return `<section id="dmx-packet-observation" class="dmx-packet-room" hidden aria-labelledby="dmx-packet-heading">
+      <h3 id="dmx-packet-heading">Universeを選んで、Nodeの中を見てみよう</h3>
       <div class="dmx-packet-tools">
-        <div class="dmx-packet-universes" role="group" aria-label="観察するUniverse">${labels.map((color,i)=>`<button type="button" data-packet-universe="${i}" style="--packet-color:${palette[i]}" aria-pressed="${i===0}" aria-label="Universe ${i+1}（${color}）">U${i+1}</button>`).join('')}</div>
-        <button type="button" class="dmx-packet-observe" data-packet-observe>機器の中をのぞいてみよう</button>
+        <div class="dmx-packet-universes" role="group" aria-label="観察するUniverse">${labels.map((color,i)=>`<button type="button" data-packet-universe="${i}" style="--packet-color:${palette[i]}" aria-pressed="false" aria-label="Universe ${i+1}（${color}）">U${i+1}</button>`).join('')}</div>
       </div>
-      <canvas width="1280" height="720" role="img" aria-label="汽車の客車から同じDMX値をカプセルに詰め、LANに送り出す様子。"></canvas>
-      <p class="dmx-packet-note">3chだけを抜き出した例です。機器の実際の内部構造ではなく、運び方のたとえです。</p>
+      <div class="dmx-packet-yard">
+        <canvas data-packet-yard role="img" aria-label="上からUniverse 1から5までの5本の線路。選んだ列車だけが右から左のNode駅に入ります。"></canvas>
+        <button type="button" class="dmx-packet-station" data-packet-observe disabled aria-label="Nodeの中を見る" aria-haspopup="dialog" aria-controls="dmx-packet-dialog"><span aria-hidden="true">▶</span></button>
+      </div>
+      <p class="dmx-packet-note">列車を選んだら、Node駅を押して動画を見てみよう。</p>
       <p class="dmx-packet-status" role="status"></p>
+      <dialog id="dmx-packet-dialog" class="dmx-packet-dialog" aria-labelledby="dmx-packet-dialog-title">
+        <div class="dmx-packet-dialog-bar"><h3 id="dmx-packet-dialog-title">Nodeの中を見てみよう</h3><button type="button" data-packet-close>図に戻る ×</button></div>
+        <canvas data-packet-film width="1280" height="720" role="img" aria-label="AKARIが汽車から受け取ったDMX値を変えずに梱包し、左のLANへ送り出す様子。"></canvas>
+        <div class="dmx-packet-dialog-bar"><p class="dmx-packet-note">3chを抜き出した例。機器の内部構造ではなく、運び方のたとえです。</p><button type="button" data-packet-replay>もう一度見る</button></div>
+      </dialog>
     </section>`;
   }
   function create(root) {
-    const W=1280,H=720, c=root.querySelector('canvas'),x=c.getContext('2d');
+    const W=1280,H=720, film=root.querySelector('[data-packet-film]'),dock=root.querySelector('[data-packet-yard]'),yard=dock.parentElement;
+    let x=film.getContext('2d'),mirrored=false;
     const artPromises=[];
     function loadArt(name){
       const im=new Image();
@@ -48,11 +57,13 @@ const shots=[
     const observe=root.querySelector('[data-packet-observe]');
     const choices=[...root.querySelectorAll('[data-packet-universe]')];
     const status=root.querySelector('[role="status"]');
+    const dialog=root.querySelector('dialog');
+    const close=root.querySelector('[data-packet-close]');
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-    const limit=8.8, initial=1.17;
+    const limit=8.8;
     let u=0, start=0, frame=0, visible=false, loaded=false;
-    const clamp=v=>Math.min(1,Math.max(0,v)), ease=v=>{v=clamp(v);return v*v*(3-2*v)}, lerp=(a,b,t)=>a+(b-a)*t;
-    const jp='"Noto Sans CJK JP","Hiragino Sans",system-ui,sans-serif';
+const clamp=v=>Math.min(1,Math.max(0,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)},lerp=(a,b,t)=>a+(b-a)*t;
+const jp='"Noto Sans CJK JP","Hiragino Sans",system-ui,sans-serif';
 const mono='"DejaVu Sans Mono",Menlo,monospace';
 function box(l,t,w,h,r,fill,stroke,sw=1){
  x.beginPath();x.roundRect(l,t,w,h,r);
@@ -60,7 +71,7 @@ function box(l,t,w,h,r,fill,stroke,sw=1){
  if(stroke){x.strokeStyle=stroke;x.lineWidth=sw;x.stroke()}
 }
 function txt(s,l,t,sz,col='#eef8fe',weight=750,align='left',font=jp){
- x.fillStyle=col;x.font=(weight>=700?'bold ':'')+sz+'px '+font;x.textAlign=align;x.textBaseline='middle';x.fillText(s,l,t);
+ x.fillStyle=col;x.font=(weight>=700?'bold ':'')+sz+'px '+font;x.textAlign=align;x.textBaseline='middle';if(mirrored){x.save();x.translate(l,t);x.scale(-1,1);x.fillText(s,0,0);x.restore();}else x.fillText(s,l,t);
 }
 function line(x1,y1,x2,y2,color,w=1){
  x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.strokeStyle=color;x.lineWidth=w;x.stroke()
@@ -85,7 +96,7 @@ function drawCharacter(source,alpha,zones){
  if(!source.complete||!source.naturalWidth||alpha<=0)return;
  x.save();x.globalAlpha=alpha;
  const stride=29, left=380, top=2, right=990, bottom=527;
- if(!zones.length){x.drawImage(source,0,0,W,H);x.restore();return;}
+ if(!zones.length){x.drawImage(source,0,0);x.restore();return;}
  const point=(px,py)=>{
   let xx=px,yy=py;
   for(const [cx,cy,rx,ry,dx,dy,tilt] of zones){
@@ -121,13 +132,6 @@ function picture(t){
   ]);
  }
  // The original mark follows the left breast of the polo in each key pose.
- if(chestMark.complete&&chestMark.naturalWidth){
-  const bent=lean>=.5;
-  x.save();x.translate(bent?681:682,bent?361:347);
-  x.rotate(bent?.012:-.076);x.globalAlpha=bent?.91:.97;
-  const w=bent?48:51,h=w*chestMark.naturalHeight/chestMark.naturalWidth;
-  x.drawImage(chestMark,-w/2,-h/2,w,h);x.restore();
- }
  let g=x.createLinearGradient(0,0,0,530);
  g.addColorStop(0,'#061927bd');g.addColorStop(.25,'#09172600');
  g.addColorStop(.63,'#0a1b2c00');g.addColorStop(1,'#071522eb');
@@ -208,14 +212,23 @@ function draw(t,num=u){
  const [col,values]=shots[u];
  const packed=t>=4.0, leaving=ease((t-5.51)/1.7),rise=ease((t-7.08)/1.0);
  x.fillStyle='#0d1b29';x.fillRect(0,0,W,H);
- txt('AKARIの発送室',35,35,32,'#f3fbff',850);
+ txt('AKARIの発送室',36,35,32,'#f3fbff',850);
  box(1077,12,165,48,12,col,null);
  txt('UNIVERSE '+(u+1),1159,34,18,'#111d28',900,'center',mono);
- x.save();x.translate(0,70);picture(t);
+ x.save();x.translate(W,70);x.scale(-1,1);mirrored=true;picture(t);
+ mirrored=false;x.restore();
+ // The uniform mark remains readable and on AKARI's left chest in both poses.
+ if(chestMark.complete&&chestMark.naturalWidth){
+  const working=t>=.785&&t<=6.04;
+  x.save();x.translate(working?697:700,(working?362:348)+70);x.rotate(working?-.012:.076);x.globalAlpha=working?.91:.97;
+  const w=working?47:50,h=w*chestMark.naturalHeight/chestMark.naturalWidth;
+  x.drawImage(chestMark,-w/2,-h/2,w,h);x.restore();
+ }
  const active=t<1.18?0:t<4?1:t<5.5?2:3;
  const captions=['DMXの汽車が、受け取り口に到着。','客車から受け取った値を、変えずに梱包。','どのUniverseか分かる札を付ける。','汽車はここまで。カプセルだけがLANへ。'];
- box(34,32,484,46,10,'#0e2436bb','#7fadb877');
- txt(captions[active],49,55,21,'#ecfbff');
+ box(756,95,489,48,10,'#0e2436bb','#7fadb877');
+ txt(captions[active],775,119,21,'#ecfbff');
+ x.save();x.translate(W,70);x.scale(-1,1);mirrored=true;
  const dx=trainArrival(t,col,values), baseY=452;
  const px=lerp(625,1042,leaving)+rise*105, py=baseY-rise*187;
  const parcelScale=1-.55*leaving;
@@ -233,65 +246,182 @@ function draw(t,num=u){
  for(let i=0;i<3;i++){
   const f=ease((t-(1.18+i*.42))/1.47);
   if(f<=0)continue;
-  const ax=260-i*95+dx, tx=px+(i-1)*67*parcelScale;
+  const ax=260-i*95+dx, tx=px-(i-1)*67*parcelScale;
   const opacity=ease(f/.075)*(1-rise*.7);
   token(lerp(ax,tx,f),lerp(419,py,f)-Math.sin(Math.PI*f)*68,i+1,values[i],col,opacity,lerp(.72,.81*parcelScale,f));
  }
  txt('DMX列車',194,508,16,'#d4e4ee',800,'center');
  txt(t<4.0?'梱包台':'透明カプセル',625,508,16,'#d4e4ee',800,'center');
  txt('LANへ',1056,508,16,'#d4e4ee',800,'center');
- x.restore();
+ mirrored=false;x.restore();
  line(34,597,1246,597,col,2);
  txt('各チャンネルの値はそのまま。',640,641,31,'#eff8ff',850,'center');
  txt('LANで送れるよう、パケットにまとめます。',640,680,27,'#cfe6f3',750,'center');
  return {before:[...values],after:packed?[...values]:null,universe:u+1};
 }
+let siding=-1, sidingFrame=0, sidingTime=1.17;
+const SIDING_WIDTH=960, SIDING_COUNT=5, SIDING_STOP=196;
+function fillTracks(t=sidingTime){
+
+ const prior=x;
+ x=dock.getContext('2d');
+ x.save();x.scale(dock.width/SIDING_WIDTH,dock.width/SIDING_WIDTH);
+ const height=dock.height*SIDING_WIDTH/dock.width;
+ const cap=56, foot=25, pitch=(height-cap-foot)/SIDING_COUNT;
+ const g=x.createLinearGradient(0,0,914,height);
+ g.addColorStop(0,'#1c2936');g.addColorStop(.40,'#141e28');g.addColorStop(1,'#0c1721');
+ x.fillStyle=g;x.fillRect(0,0,SIDING_WIDTH,height);
+ // Empty sidings are neutral; only the selected Universe lights up.
+ for(let n=0;n<SIDING_COUNT;n++){
+  const gy=cap+(n+1)*pitch-13;
+  const lit=n===siding, col=lit?shots[n][0]:'#697681';
+  if(lit){
+   const halo=x.createLinearGradient(0,gy-pitch+8,0,gy+14);
+   halo.addColorStop(0,'#15232d00');halo.addColorStop(1,col+'28');
+   x.fillStyle=halo;x.fillRect(159,gy-pitch+7,801,pitch+7);
+  }
+  const ballast=x.createLinearGradient(161,gy-18,161,gy+23);
+  ballast.addColorStop(0,'#403e3b');ballast.addColorStop(.56,'#6a5848');ballast.addColorStop(1,'#292826');
+  box(137,gy-17,823,43,4,ballast,null);
+  for(let j=0;j<210;j++){
+   const xx=143+(j*139.81+n*43)%817, yy=gy-15+((j*83.33+n*11)%39);
+   box(xx,yy,2+(j%5),1+(j%3),1,['#b4a18855','#211f1b88','#897a65','#a0947a66'][j%4],null);
+  }
+  for(let j=146;j<960;j+=24){
+   line(j+2,gy-9,j+8,gy+22,'#221d18',8);
+   line(j,gy-12,j+6,gy+19,'#735f4e',6);
+   line(j-1,gy-11,j+5,gy+19,'#ac94715e',1.4);
+  }
+  for(const y of [gy-3,gy+12]){
+   line(143,y+2,960,y+2,'#1a1b20',5);line(143,y,960,y,lit?col:'#aeb9c2',2);
+   line(146,y-1,960,y-1,'#f5e2bd70',1);
+  }
+  const tw=lit?66:60, tagY=gy-Math.max(24,pitch*.48);
+  box(924-tw,tagY-18,tw,36,5,lit?col:'#202d38',lit?col:'#465565',1);
+  txt('U'+(n+1),924-tw/2,tagY,24,lit?'#101a25':'#c0ccd6',850,'center',mono);
+ }
+ // A cropped platform and station facade, lit in the same warm register as the illustration.
+ const wall=x.createLinearGradient(0,0,170,0);
+ wall.addColorStop(0,'#49413a');wall.addColorStop(.62,'#70604d');wall.addColorStop(1,'#443e3a');
+ box(-29,49,178,height-66,3,wall,'#2d2a28',4);
+ for(let yy=67,k=0;yy<height-22;yy+=13,k++){
+  line(0,yy,149,yy,'#302a24aa',1.4);
+  for(let j=(k%2)*19;j<155;j+=38)line(j,yy-12,j,yy,'#322a235f',1.4);
+ }
+ const platform=x.createLinearGradient(133,0,186,0);
+ platform.addColorStop(0,'#6b6558');platform.addColorStop(.8,'#8b816b');platform.addColorStop(1,'#403a30');
+ box(146,55,44,height-72,4,platform,'#302922',2);
+ for(let yy=62;yy<height-20;yy+=28)line(149,yy,183,yy+2,'#48413488',1.5);
+ line(181,58,181,height-20,'#d8b26a',2);
+ for(const yy of [158,height*.57,height*.8]){
+  if(yy>height-62)continue;
+  box(29,yy,67,44,4,'#1b1920','#ae9070',2);
+  const glow=x.createLinearGradient(0,yy,0,yy+43);
+  glow.addColorStop(0,'#f6d899');glow.addColorStop(1,'#9f764f');
+  box(34,yy+5,57,32,1,glow,null);
+  line(62,yy+5,62,yy+38,'#514331',4);line(34,yy+22,91,yy+22,'#514331',3);
+ }
+ x.beginPath();x.moveTo(0,10);x.lineTo(121,10);x.lineTo(178,41);x.lineTo(0,41);x.closePath();
+ const roof=x.createLinearGradient(0,10,0,42);roof.addColorStop(0,'#5a5553');roof.addColorStop(1,'#2d3035');
+ x.fillStyle=roof;x.fill();
+ for(let j=3;j<137;j+=17)line(j,11,j+28,40,'#151a205e',2);
+ box(-15,39,200,12,2,'#504535','#a38b6c',1.6);
+ box(-10,51,185,13,1,'#17161977',null);
+ box(21,75,111,44,5,'#1b2530','#ecd1a2',2);
+ txt('Node',76,97,29,'#fff0d3',900,'center',mono);
+ if(siding>=0){
+  const [col,vals]=shots[siding];
+  const gy=cap+(siding+1)*pitch-13;
+  const scale=Math.min(1.49,Math.max(.32,(pitch-16)/112));
+  const far=447*scale+SIDING_STOP;
+  const p=Math.max(0,Math.min(t/1.03,1)), motion=(SIDING_WIDTH-SIDING_STOP+22)*(1-p)**2.1;
+  x.save();
+  x.beginPath();x.rect(169,gy-pitch+5,SIDING_WIDTH-169,pitch-2);x.clip();
+  x.translate(far+motion,gy-473*scale+5);x.scale(-scale,scale);mirrored=true;
+  drawSidingVehicles(col,vals);
+  mirrored=false;x.restore();
+ }
+ x.restore();
+ x=prior;
+}
+function drawSidingVehicles(col,vals){
+ const eng=engineSprites[siding],car=coachSprites[siding];
+ for(let i=2;i>=0;i--){
+  const cx=260-i*95;
+  line(cx-51,448,cx+51,448,'#b5bfcc',3);
+  if(car.complete&&car.naturalWidth)x.drawImage(car,cx-43,384,86,90);
+  const p=x.createLinearGradient(0,399,0,440);
+  p.addColorStop(0,'#f3f9fc');p.addColorStop(1,'#b8cee1');
+  box(cx-29,398,58,43,4,p,col,1.7);
+  txt('CH '+(i+1),cx,406,8,'#203a53',800,'center',mono);
+  txt(String(vals[i]),cx,423,24,'#111c31',900,'center',mono);
+ }
+ if(eng.complete&&eng.naturalWidth)x.drawImage(eng,299,363,148,112);
+}
+function drawDock(){fillTracks(sidingTime)}
+function chooseSiding(i,animate){
+
+ u=i;siding=i;sidingTime=1.17;
+ choices.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ observe.disabled=!loaded;
+ status.textContent='Universe '+(i+1)+'を選択しました。Node駅を押すと動画が始まります。';
+ if(sidingFrame)cancelAnimationFrame(sidingFrame);
+ sidingFrame=0;
+ if(!animate||reduced.matches){drawDock();return;}
+ const begin=performance.now();sidingTime=0;drawDock();
+ function step(now){sidingTime=(now-begin)/1000;drawDock();sidingFrame=sidingTime<1.08?requestAnimationFrame(step):0;}
+ sidingFrame=requestAnimationFrame(step);
+}
+function resizeSidings(){
+ if(!visible)return;
+ const d=yard.getBoundingClientRect(), ratio=Math.min(window.devicePixelRatio||1,2);
+ if(d.width<2||d.height<2)return;
+ const w=Math.ceil(d.width*ratio),h=Math.ceil(d.height*ratio);
+ if(dock.width!==w||dock.height!==h){dock.width=w;dock.height=h;}
+ drawDock();
+}
 
     function pause(){if(frame) cancelAnimationFrame(frame);frame=0;}
     function tick(now){
-      if(!visible){pause();return;}
+      if(!visible||!dialog.open){pause();return;}
       const t=Math.min(limit,(now-start)/1000);
       draw(t);frame=t<limit?requestAnimationFrame(tick):0;
-      if(!frame){
-        observe.textContent='もう一度見る';
-        status.textContent=`Universe ${u+1}の値は梱包の前後で同じです。`;
-      }
+      if(!frame)status.textContent=`Universe ${u+1}の値は梱包の前後で同じです。`;
     }
     function play(){
-      if(!loaded||!visible)return;
+      if(!loaded||!visible||!dialog.open)return;
       pause();
-      if(reduced.matches){
-        draw(4.88);
-        status.textContent=`Universe ${u+1}の値は梱包の前後で同じです。`;
-        return;
-      }
-      status.textContent='';start=performance.now();
-      frame=requestAnimationFrame(tick);
+      if(reduced.matches){draw(4.88);return;}
+      draw(0);start=performance.now();frame=requestAnimationFrame(tick);
     }
-    choices.forEach((button,i)=>button.addEventListener('click',()=>{
-      u=i;
-      choices.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-      status.textContent='Universe '+(u+1)+'を選びました。';
-      if(!loaded||!visible)return;
-      if(frame)play();else draw(initial);
-    }));
-    observe.addEventListener('click',play);
-    observe.disabled=true;
-    const ready=Promise.all(artPromises).then(()=>{
-      loaded=true;observe.disabled=false;
-      if(visible)draw(initial);
+    choices.forEach((button,i)=>button.addEventListener('click',()=>chooseSiding(i,true)));
+    observe.addEventListener('click',()=>{
+      if(!visible||!loaded||siding<0||dialog.open)return;
+      const source=observe.getBoundingClientRect();
+      dialog.showModal();
+      const bounds=dialog.getBoundingClientRect();
+      dialog.style.setProperty('--packet-origin-x',(source.left+source.width/2-bounds.left)+'px');
+      dialog.style.setProperty('--packet-origin-y',(source.top+source.height/2-bounds.top)+'px');
+      if(!reduced.matches)dialog.animate([{opacity:.35,transform:'scale(.33)'},{opacity:1,transform:'scale(1)'}],{duration:240,easing:'ease-out'});
+      close.focus();play();
+    });
+    root.querySelector('[data-packet-replay]').addEventListener('click',play);
+    close.addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('close',()=>{pause();if(visible)observe.focus();});
+    const watcher=new ResizeObserver(resizeSidings);watcher.observe(yard);
+    Promise.all(artPromises).then(()=>{
+      loaded=true;observe.disabled=siding<0;
+      if(visible)resizeSidings();
     }).catch(()=>{
       status.classList.add('is-visible');
       status.textContent='アニメーションの素材を読み込めませんでした。ページを再読み込みしてください。';
     });
-    return {
-      setVisible(value){
-        if(visible===value)return;
-        visible=value;
-        if(!visible)pause();
-        else if(loaded)draw(initial);
-      }
-    };
+    return {setVisible(value){
+      if(visible===value)return;
+      visible=value;
+      if(!visible){pause();if(sidingFrame)cancelAnimationFrame(sidingFrame);sidingFrame=0;sidingTime=1.17;if(dialog.open)dialog.close();}
+      else {resizeSidings();requestAnimationFrame(resizeSidings);}
+    }};
   }
   return {getHTML,setVisible(value){
     if(!instance&&value){

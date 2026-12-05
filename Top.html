@@ -2155,7 +2155,7 @@
     <link rel="stylesheet" href="dmx-fixture-catalog.css?v=20261204-network-layout">
     <script src="next-ui-lesson-content.js?v=20261204-dmx-five-pages"></script>
     <script src="Module_NetDmxFixtureCatalog.js?v=step3b-point1-v7"></script>
-    <script src="Module_NetDmxPacket.js?v=20261205-point2"></script>
+    <script src="Module_NetDmxPacket.js?v=20261205-node"></script>
 
     <script src="Module_Sim8Bit.js?v=20261110-sim8-16bit-nav"></script>
     <script src="Module_Sim16Bit.js?v=20261108-scr-fine-v3"></script>
@@ -2207,7 +2207,7 @@ html, body { box-sizing: border-box; }
 </style>
 <link rel="stylesheet" href="next-ui-signal-shared.css?v=20261201-monitor11">
 <script src="teacher-presentation.js?v=20261201" defer></script>
-    <link rel="stylesheet" href="dmx-packet-room.css?v=20261205-point2">
+    <link rel="stylesheet" href="dmx-packet-room.css?v=20261205-node">
 </head>
 <body class="eightbit-unified-width eightbit-console">
 
@@ -2298,8 +2298,8 @@ html, body { box-sizing: border-box; }
                 img: "assets/dmx_on_lan/dmxlan_02_original.webp",
                 label: "2. LAN用パケットに包み直す",
                 kicker: "DMX ON LAN POINT 2",
-                title: "Universe 1のDMX値を、LANで運べる小包へ",
-                body: "UniverseごとのDMX値に識別情報を付け、ネットワーク用のパケットに入れます。Art-NetやsACNは、その運び方を定める代表的な通信方式です。DMX on LANはArt-Netだけを指す名前ではありません。",
+                title: "DMXの値を、LANで運べる小包へ",
+                body: "Universeが分かる情報と、その中のDMX値を、ネットワークで運べるパケットにまとめます。DMXの値は変わりません。",
                 map: "<b>LANケーブルへDMX信号をそのまま流す</b>のではなく、<b>DMXの値をパケットで運びます</b>。"
             },
             {
@@ -2455,7 +2455,7 @@ html, body { box-sizing: border-box; }
 
         const teacher = document.getElementById(`${moduleKey}-teacher-speech`);
         const prompts = {
-            netartnet: ['列車1本を1 Universeとして見よう。Universe番号とchの番号は別だよ。', 'Universe 1の値を小包へ。Art-NetやsACNなど、送る側と受ける側で方式を合わせよう。', '表示速度を変えて、Universeごとの小包が順番に流れる様子を追ってみよう。', 'Nodeの出力に割り当てたUniverseと、灯具のDMXアドレスを分けて確認しよう。', 'Node Aは舞台側、Node Bは客席側。本文の経路を追ってみよう。右はArt-Netの例で、この劇場の配線を再現したものではないよ。'],
+            netartnet: ['列車1本を1 Universeとして見よう。Universe番号とchの番号は別だよ。', '右で列車を選んで、Node駅を押してみよう。DMXの値は変えずに、運ぶ形だけを変えるよ。', '表示速度を変えて、Universeごとの小包が順番に流れる様子を追ってみよう。', 'Nodeの出力に割り当てたUniverseと、灯具のDMXアドレスを分けて確認しよう。', 'Node Aは舞台側、Node Bは客席側。本文の経路を追ってみよう。右はArt-Netの例で、この劇場の配線を再現したものではないよ。'],
             netbroadcast: ['送信元から出るUniverseを見よう。', 'どのNodeにも同じデータが届くことを見よう。', '必要なデータと不要なデータの違いを見よう。', '不要な通信も届くと、受信側の負担が増えるね。'],
             netsacn: ['Universeごとのパケットに注目しよう。', '左の図でIGMP参加の意味を確認しよう。', '左の図と右の配信モデルを見比べよう。', '左の図でQuerierの役割を確認しよう。']
         };
