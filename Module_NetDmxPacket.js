@@ -10,7 +10,7 @@ const Module_NetDmxPacket = (() => {
         <div class="dmx-packet-universes" role="group" aria-label="観察するUniverse">${labels.map((color,i)=>`<button type="button" data-packet-universe="${i}" style="--packet-color:${palette[i]}" aria-pressed="false" aria-label="Universe ${i+1}（${color}）">U${i+1}</button>`).join('')}</div>
       </div>
       <div class="dmx-packet-yard">
-        <canvas data-packet-yard role="img" aria-label="上からUniverse 1から5までの5本の線路。選んだ列車だけが右から左のNode駅に入ります。"></canvas>
+        <canvas data-packet-yard role="img" aria-label="操車場の一部。手前の5本の中からUniverseを選ぶと、その列車が右からNode駅に入ります。客車の値は最初の3chを表示します。"></canvas>
         <button type="button" class="dmx-packet-station" data-packet-observe disabled aria-label="Nodeの中を見る" aria-haspopup="dialog" aria-controls="dmx-packet-dialog"><span aria-hidden="true">▶</span></button>
       </div>
       <p class="dmx-packet-note">列車を選んだら、Node駅を押して動画を見てみよう。</p>
@@ -261,17 +261,48 @@ function draw(t,num=u){
 }
 let siding=-1, sidingFrame=0, sidingTime=1.17;
 const SIDING_WIDTH=960, SIDING_COUNT=5, SIDING_STOP=196;
+// These five operable lanes are a crop of a larger yard, not a limit on Universes.
+function drawBeyondLanes(cap,height){
+ const distance=x.createLinearGradient(0,0,0,cap);
+ distance.addColorStop(0,'#314550');
+ distance.addColorStop(1,'#15212b00');
+ x.fillStyle=distance;x.fillRect(0,0,960,cap);
+ for(let i=0;i<4;i++){
+  const y=cap*[.12,.23,.39,.63][i];
+  const depth=(i+1)/4;
+  const left=157+(3-i)*43;
+  x.save();x.globalAlpha=.38+depth*.3;
+  line(left,y-6,966,y+1,'#222e34',5+depth*10);
+  for(let j=left+6;j<966;j+=11+depth*9){
+   const tilt=(j-left)*.008;
+   line(j-2,y-8+tilt,j+1,y-1+tilt+depth*7,'#6c645a',1.2+depth*2);
+  }
+  for(const offset of [-4,2+depth*4]){
+   line(left,y+offset-2,966,y+offset+5,'#89949b',1+depth*.65);
+  }
+  x.restore();
+ }
+ // The closest foreground line is deliberately clipped by the lower edge.
+ const near=height-3;
+ x.save();x.globalAlpha=.68;
+ line(184,near+2,968,near+8,'#715d49',28);
+ for(let j=187;j<972;j+=30)line(j,near-10,j+9,near+14,'#3a2e24',8);
+ line(184,near-6,968,near-1,'#acb2af',2.5);
+ line(184,near+10,968,near+15,'#aab3bc',2.5);
+ x.restore();
+}
 function fillTracks(t=sidingTime){
 
  const prior=x;
  x=dock.getContext('2d');
  x.save();x.scale(dock.width/SIDING_WIDTH,dock.width/SIDING_WIDTH);
  const height=dock.height*SIDING_WIDTH/dock.width;
- const cap=56, foot=25, pitch=(height-cap-foot)/SIDING_COUNT;
+ const cap=92, foot=62, pitch=(height-cap-foot)/SIDING_COUNT;
  const g=x.createLinearGradient(0,0,914,height);
  g.addColorStop(0,'#1c2936');g.addColorStop(.40,'#141e28');g.addColorStop(1,'#0c1721');
  x.fillStyle=g;x.fillRect(0,0,SIDING_WIDTH,height);
- // Empty sidings are neutral; only the selected Universe lights up.
+ drawBeyondLanes(cap,height);
+ // Only the five lanes in focus receive numbered tags or a selectable train.
  for(let n=0;n<SIDING_COUNT;n++){
   const gy=cap+(n+1)*pitch-13;
   const lit=n===siding, col=lit?shots[n][0]:'#697681';
@@ -296,7 +327,7 @@ function fillTracks(t=sidingTime){
    line(143,y+2,960,y+2,'#1a1b20',5);line(143,y,960,y,lit?col:'#aeb9c2',2);
    line(146,y-1,960,y-1,'#f5e2bd70',1);
   }
-  const tw=lit?66:60, tagY=gy-Math.max(24,pitch*.48);
+  const tw=lit?66:60, tagY=gy-pitch*.69;
   box(924-tw,tagY-18,tw,36,5,lit?col:'#202d38',lit?col:'#465565',1);
   txt('U'+(n+1),924-tw/2,tagY,24,lit?'#101a25':'#c0ccd6',850,'center',mono);
  }
@@ -332,32 +363,47 @@ function fillTracks(t=sidingTime){
  if(siding>=0){
   const [col,vals]=shots[siding];
   const gy=cap+(siding+1)*pitch-13;
-  const scale=Math.min(1.49,Math.max(.32,(pitch-16)/112));
-  const far=447*scale+SIDING_STOP;
   const p=Math.max(0,Math.min(t/1.03,1)), motion=(SIDING_WIDTH-SIDING_STOP+22)*(1-p)**2.1;
   x.save();
-  x.beginPath();x.rect(169,gy-pitch+5,SIDING_WIDTH-169,pitch-2);x.clip();
-  x.translate(far+motion,gy-473*scale+5);x.scale(-scale,scale);mirrored=true;
-  drawSidingVehicles(col,vals);
-  mirrored=false;x.restore();
+  x.beginPath();x.rect(190,gy-pitch+5,SIDING_WIDTH-190,pitch+5);x.clip();
+  x.translate(SIDING_STOP+motion,gy+6);
+  drawSidingVehicles(col,vals,pitch);
+  x.restore();
  }
  x.restore();
  x=prior;
 }
-function drawSidingVehicles(col,vals){
+function drawSidingVehicles(col,vals,pitch){
  const eng=engineSprites[siding],car=coachSprites[siding];
- for(let i=2;i>=0;i--){
-  const cx=260-i*95;
-  line(cx-51,448,cx+51,448,'#b5bfcc',3);
-  if(car.complete&&car.naturalWidth)x.drawImage(car,cx-43,384,86,90);
-  const p=x.createLinearGradient(0,399,0,440);
-  p.addColorStop(0,'#f3f9fc');p.addColorStop(1,'#b8cee1');
-  box(cx-29,398,58,43,4,p,col,1.7);
-  txt('CH '+(i+1),cx,406,8,'#203a53',800,'center',mono);
-  txt(String(vals[i]),cx,423,24,'#111c31',900,'center',mono);
+ const engineW=190, coachW=150, spacing=161, firstCoach=201;
+ const engineH=Math.min(112,(pitch-30)*.90);
+ const coachH=Math.min(86,engineH*.78);
+ function leftFacing(sprite,a,w,h){
+  if(!sprite.complete||!sprite.naturalWidth)return;
+  x.save();x.translate(a+w,0);x.scale(-1,1);x.drawImage(sprite,0,-h,w,h);x.restore();
  }
- if(eng.complete&&eng.naturalWidth)x.drawImage(eng,299,363,148,112);
+ // The continuing unlabelled cars are clipped at the edge by the rail yard.
+ for(let i=4;i>=0;i--){
+  const a=firstCoach+i*spacing;
+  if(a>SIDING_WIDTH-SIDING_STOP+1)continue;
+  line(a-10,-11,a+coachW+8,-11,'#181d21',5);
+  line(a-10,-13,a+coachW+8,-13,'#b5bfcc',2.4);
+  leftFacing(car,a,coachW,coachH);
+  const panelH=coachH*.56, bottom=-coachH*.26, top=bottom-panelH;
+  const panel=x.createLinearGradient(0,top,0,bottom);
+  panel.addColorStop(0,i<3?'#f3f9fc':'#b6c8d7');
+  panel.addColorStop(1,i<3?'#b8cee1':'#798d9c');
+  box(a+32,top,94,panelH,5,panel,col,1.8);
+  if(i<3){
+   txt('CH '+(i+1),a+79,top+panelH*.27,Math.max(9,panelH*.25),'#203a53',800,'center',mono);
+   txt(String(vals[i]),a+79,top+panelH*.68,Math.max(17,panelH*.49),'#111c31',900,'center',mono);
+  }else{
+   txt('…',a+68,top+panelH*.48,Math.max(17,panelH*.55),'#2a4560',800,'center',mono);
+  }
+ }
+ leftFacing(eng,0,engineW,engineH);
 }
+
 function drawDock(){fillTracks(sidingTime)}
 function chooseSiding(i,animate){
 
