@@ -102,3 +102,23 @@
   .dmxlan .has-teacher-elevator .network-lesson-guide{grid-template-columns:55px minmax(0,1fr) 23px;}
   .dmxlan .has-teacher-elevator .network-lesson-guide>.common-teacher-img{width:55px;}
 }
+
+/* POINT 2 and 3 share the left-hand illustration and guide geometry. */
+@media (orientation:landscape) and (min-width:960px){
+  .dmxlan .network-lesson-reading.has-matched-guide{
+    --dmx-reading-heading:40px;
+    container-type:size;
+    grid-template-rows:var(--dmx-reading-heading) auto minmax(var(--eightbit-lesson-explain),1fr);
+  }
+  .dmxlan .has-matched-guide .network-lesson-comic{
+    height:min(66.6667cqw,max(0px,calc(100cqh - var(--dmx-reading-heading) - var(--eightbit-lesson-explain) - 2 * var(--eightbit-lesson-gap))));
+    min-height:0;overflow:hidden;
+  }
+  .dmxlan .has-matched-guide .network-lesson-comic-image{
+    width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;object-fit:contain;
+  }
+  .dmxlan .has-matched-guide .network-lesson-guide{overflow:hidden;}
+}
+@media (orientation:landscape) and (min-width:960px) and (max-width:1099px){
+  .dmxlan .network-lesson-reading.has-matched-guide{--dmx-reading-heading:48px;}
+}

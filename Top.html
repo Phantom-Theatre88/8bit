@@ -2209,7 +2209,7 @@ html, body { box-sizing: border-box; }
 <link rel="stylesheet" href="next-ui-signal-shared.css?v=20261201-monitor11">
 <script src="teacher-presentation.js?v=20261201" defer></script>
     <link rel="stylesheet" href="dmx-packet-room.css?v=20261205-node">
-    <link rel="stylesheet" href="dmx-link-lab.css?v=20261206-ipad-landscape">
+    <link rel="stylesheet" href="dmx-link-lab.css?v=20261206-align-lesson">
 
 
 </head>
@@ -2500,6 +2500,7 @@ html, body { box-sizing: border-box; }
         if (moduleKey === "netartnet" && commonExplain) {
             const reading = commonExplain.closest(".network-lesson-reading");
             reading.classList.toggle("has-teacher-elevator", index === 2);
+            reading.classList.toggle("has-matched-guide", index === 1 || index === 2);
             reading.querySelector("[data-dmx-teacher-elevator]").hidden = index !== 2;
         }
         if (label) label.textContent = p.label;
