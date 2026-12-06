@@ -1,7 +1,8 @@
 const Module_NetDmxLink = (() => {
-    const end=8500, pace=.83, from=511, to=141, trip=1550;
+    const interval=290, count=28, cycle=interval*count, pace=.83, from=511, to=141, trip=1550;
+    const phase=t=>((t%cycle)+cycle)%cycle;
     const colors=['#429aff','#ff9943','#43cd7c','#b68aff','#ffda52','#5be5e9','#fa81b8'];
-    const sends=Array.from({length:20},(_,i)=>[200+i*290,(i%7)+1]);
+    const sends=Array.from({length:count},(_,i)=>[200+i*interval,(i%7)+1]);
     const waitFrom=2810, waitUntil=4210, clearance=198;
     const schedules=[false,true].map(congested=>{
         let previous=-Infinity;
@@ -64,7 +65,7 @@ const Module_NetDmxLink = (() => {
 
     function getHTML() {
         return `<section id="dmx-link-observation" class="dmx-link-lab" hidden aria-labelledby="dmx-link-title">
-            <header class="dmx-link-head"><h3 id="dmx-link-title">1本のLAN、届く間隔は？</h3><span>観察用スロー</span></header>
+            <header class="dmx-link-head"><h3 id="dmx-link-title">1本のLAN、届く間隔は？</h3><span>観察用スロー・繰り返し</span></header>
             ${lane('normal','通常','色の違うパケットが、1本のLANを通る。')}
             ${lane('congestion','一時混雑','下だけ、パケットが続けて来る間隔が変わる。')}
             <footer class="dmx-link-footer">
@@ -87,7 +88,7 @@ const Module_NetDmxLink = (() => {
         const congest=by('[data-link-congest]'), play=by('[data-link-play]'), step=by('[data-link-step]'), note=by('[data-link-message]');
         const reduced=matchMedia('(prefers-reduced-motion: reduce)');
         let attached=true,sending=true,congestion=false,visible=false,playing=false,anchor=0,time=0,frame=0;
-        const xAt=(p,t)=>from+(to-from)*(t-p.release)/trip;
+        const xAt=age=>from+(to-from)*age/trip;
         function svgPacket(p) {
             const g=document.createElementNS(ns,'g'), r=document.createElementNS(ns,'rect'), label=document.createElementNS(ns,'text');
             for(const [k,v] of Object.entries({x:-19,y:60,width:38,height:26,rx:4,fill:colors[p.u-1]}))r.setAttribute(k,v);
@@ -108,10 +109,12 @@ const Module_NetDmxLink = (() => {
                 let active=false;
                 for(const [index,{g}] of row.nodes.entries()) {
                     const p=schedules[modified?1:0][index];
-                    const moving=attached&&sending&&t>=p.release&&t<p.arrival;
+                    // A packet near the left end can belong to the previous cycle.
+                    const age=phase(t-p.release);
+                    const moving=attached&&sending&&age<trip;
                     g.setAttribute('visibility',moving?'visible':'hidden');
-                    if(moving)g.setAttribute('transform','translate('+xAt(p,t)+',0)');
-                    if(attached&&sending&&t>=p.arrival&&t-p.arrival<125)active=true;
+                    if(moving)g.setAttribute('transform','translate('+xAt(age)+',0)');
+                    if(attached&&sending&&age>=trip&&age-trip<125)active=true;
                 }
                 // A downstream observation: the delay is upstream, never in the lens.
                 const look=(x)=>(from-x)*trip/(from-to);
@@ -121,25 +124,23 @@ const Module_NetDmxLink = (() => {
                 row.el.classList.toggle('is-bunched',bunch);
                 row.link.classList.toggle('is-lit',attached);
                 row.activity.classList.toggle('is-lit',active);
-                const status=!attached?'未接続':!sending?'接続あり・送信停止':gap?'次がまだ来ない':bunch?'続けて通過':t>=end?'比較終了':'同じ速さで通過';
+                const status=!attached?'未接続':!sending?'接続あり・送信停止':gap?'次がまだ来ない':bunch?'続けて通過':'同じ速さで通過';
                 if(row.status.textContent!==status)row.status.textContent=status;
             }
         }
         function stop() {
             if(frame)cancelAnimationFrame(frame);
             frame=0;playing=false;
-            play.textContent=time>=end?'もう一度再生':time>0?'再開':'上下を再生';
+            play.textContent=time>0?'再開':'上下を再生';
         }
         function tick(now) {
             frame=0;
             if(!visible||!playing)return;
-            render(Math.min(end,Math.max(0,(now-anchor)*pace)));
-            if(time<end)frame=requestAnimationFrame(tick);
-            else stop();
+            render(phase(Math.max(0,(now-anchor)*pace)));
+            frame=requestAnimationFrame(tick);
         }
         function resume() {
             if(!visible||!sending||!attached||playing)return;
-            if(time>=end)render(0);
             playing=true;play.textContent='一時停止';anchor=performance.now()-time/pace;
             frame=requestAnimationFrame(tick);
         }
@@ -156,9 +157,9 @@ const Module_NetDmxLink = (() => {
         }
         function next() {
             if(!attached||!sending)return;
-            const events=(congestion?[...schedules[0],...schedules[1]]:schedules[0]).flatMap(p=>[p.release,p.release+785,p.arrival]);
+            const events=(congestion?[...schedules[0],...schedules[1]]:schedules[0]).flatMap(p=>[p.release,p.release+785,p.arrival].map(phase));
             const point=events.sort((a,b)=>a-b).find(v=>v>time+.25);
-            render(point??(time<end?end:0));stop();
+            render(point??Math.min(...events));stop();
         }
         plug.addEventListener('click',()=>{const wasPlaying=playing;attached=!attached;reset(wasPlaying);});
         traffic.addEventListener('click',()=>{sending=!sending;reset(sending);});
@@ -177,4 +178,5 @@ const Module_NetDmxLink = (() => {
         instance?.setVisible(value);
     }};
 })();
+
 
