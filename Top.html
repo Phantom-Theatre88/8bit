@@ -2209,47 +2209,9 @@ html, body { box-sizing: border-box; }
 <link rel="stylesheet" href="next-ui-signal-shared.css?v=20261201-monitor11">
 <script src="teacher-presentation.js?v=20261201" defer></script>
     <link rel="stylesheet" href="dmx-packet-room.css?v=20261205-node">
-    <link rel="stylesheet" href="dmx-link-lab.css?v=20261206-lens-compare">
-<style>
-.dmx-link-capacity{border:1px solid #536e86;border-radius:7px;margin-top:.55em;color:#eff6fd;background:#122235;font-size:.9em;}
-.dmx-link-capacity summary{cursor:pointer;padding:.55em .65em;font-weight:700;color:#e2f2ff;line-height:1.35;min-height:40px;display:list-item;}
-.dmx-link-capacity summary:focus-visible{outline:2px solid #b6ddfb;outline-offset:2px;}
-.dmx-link-capacity p{margin:.45em .65em .65em;line-height:1.5;}
-.dmx-link-capacity table{width:calc(100% - 1.3em);margin:.45em .65em;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:.93em;color:inherit;}
-.dmx-link-capacity th,.dmx-link-capacity td{padding:.45em .32em;border:1px solid #617890;line-height:1.3;overflow-wrap:anywhere;}
-.dmx-link-capacity th:first-child{width:43%;}
-.dmx-link-capacity thead{background:#263e56;}
-.dmx-link-capacity a{color:#a8dbff;text-decoration:underline;}
-</style>
-<style>
-.dmxlan .network-lesson-reading.has-teacher-elevator{
-  grid-template-rows:auto minmax(0,1fr) clamp(140px,25dvh,224px);
-}
-.dmxlan .has-teacher-elevator .network-lesson-comic{min-height:0;}
-.dmxlan .has-teacher-elevator .network-lesson-comic-image{max-height:100%;}
-.dmxlan .has-teacher-elevator .network-lesson-guide{
-  grid-template-columns:80px minmax(0,1fr) 26px; overflow:hidden;
-}
-.dmxlan .has-teacher-elevator .network-lesson-guide-scroll,.dmx-teacher-fixed .dmx-teacher-copy{
-  scrollbar-width:none;overflow-y:auto;min-height:0;max-height:none;overscroll-behavior-y:contain;
-}
-.dmxlan .has-teacher-elevator .network-lesson-guide-scroll::-webkit-scrollbar,.dmx-teacher-fixed .dmx-teacher-copy::-webkit-scrollbar{display:none;}
-.dmx-teacher-elevator[hidden]{display:none!important;}
-.dmx-teacher-elevator{display:grid;justify-items:center;align-items:stretch;min-height:0;min-width:0;}
-.dmx-teacher-elevator input{
-  writing-mode:vertical-lr;direction:ltr;min-height:0;width:24px;height:100%;margin:0;
-  accent-color:#8de6f5;cursor:ns-resize;touch-action:none;
-}
-.dmx-teacher-elevator input:disabled{opacity:.45;cursor:default;}
-.dmx-teacher-elevator input:focus-visible{outline:2px solid #8de6f5;outline-offset:-2px;}
-@media(orientation:portrait),(max-width:959px){
-  .dmxlan .network-lesson-reading.has-teacher-elevator{grid-template-rows:auto auto clamp(140px,25dvh,224px);}
-}
-@media(max-width:510px){
-  .dmxlan .has-teacher-elevator .network-lesson-guide{grid-template-columns:55px minmax(0,1fr) 23px;}
-  .dmxlan .has-teacher-elevator .network-lesson-guide>.common-teacher-img{width:55px;}
-}
-</style>
+    <link rel="stylesheet" href="dmx-link-lab.css?v=20261206-ipad-landscape">
+
+
 </head>
 <body class="eightbit-unified-width eightbit-console">
 
@@ -2497,7 +2459,7 @@ html, body { box-sizing: border-box; }
 
         const teacher = document.getElementById(`${moduleKey}-teacher-speech`);
         const prompts = {
-            netartnet: ['列車1本を1 Universeとして見よう。Universe番号とchの番号は別だよ。', '右で列車を選んで、Node駅を押してみよう。DMXの値は変えずに、運ぶ形だけを変えるよ。', '青いU1の次の更新を待つあいだに、同じLANをU2やU3の小包も通れるよ。たとえば5つをそれぞれ毎秒44回送ると、この1本には毎秒220個。でもU1だけ数えれば、毎秒44回のままだよ。', 'Nodeの出力に割り当てたUniverseと、灯具のDMXアドレスを分けて確認しよう。', 'Node Aは舞台側、Node Bは客席側。本文の経路を追ってみよう。右はArt-Netの例で、この劇場の配線を再現したものではないよ。'],
+            netartnet: ['列車1本を1 Universeとして見よう。Universe番号とchの番号は別だよ。', '右で列車を選んで、Node駅を押してみよう。DMXの値は変えずに、運ぶ形だけを変えるよ。', 'U1の次の更新までに、同じLANをU2やU3も通れるよ。5つを毎秒44回ずつ送ると、合計は毎秒220パケット。U1だけなら毎秒44回のままだよ。', 'Nodeの出力に割り当てたUniverseと、灯具のDMXアドレスを分けて確認しよう。', 'Node Aは舞台側、Node Bは客席側。本文の経路を追ってみよう。右はArt-Netの例で、この劇場の配線を再現したものではないよ。'],
             netbroadcast: ['送信元から出るUniverseを見よう。', 'どのNodeにも同じデータが届くことを見よう。', '必要なデータと不要なデータの違いを見よう。', '不要な通信も届くと、受信側の負担が増えるね。'],
             netsacn: ['Universeごとのパケットに注目しよう。', '左の図でIGMP参加の意味を確認しよう。', '左の図と右の配信モデルを見比べよう。', '左の図でQuerierの役割を確認しよう。']
         };
@@ -2543,9 +2505,6 @@ html, body { box-sizing: border-box; }
         if (label) label.textContent = p.label;
         if (commonExplain) {
             commonExplain.innerHTML = `
-                <div class="network-panel-title">${p.title}</div>
-                <div class="network-panel-body">${p.body}</div>
-                ${p.map.startsWith("画像：") ? "" : `<div class="network-panel-map">${p.map}</div>`}
                 ${moduleKey === "netartnet" && index === 2 ? `<details class="dmx-link-capacity">
   <summary>補足｜LAN 1本で何Universe？</summary>
   <p>回線容量だけで見れば、100 Mbpsでもどちらの方式も数百Universe規模。図のU1〜U7は、その一部を見せた例だよ。</p>
@@ -2557,6 +2516,10 @@ html, body { box-sizing: border-box; }
   <p><strong>番号枠は、1本で実際に送れる数じゃない。</strong> 試算は各Universeを512ch・毎秒44回、IPv4で送り、他の通信や予備の帯域を含めない場合。実際は卓やNode、回線、送り方で変わる。Art-Net公式の100 Mbps・ユニキャストの目安は約400で、上の回線だけの試算とは別。</p>
   <p class="dmx-capacity-sources"><a href="https://art-net.org.uk/downloads/art-net.pdf#page=19" target="_blank" rel="noopener">Art-Net 4公式仕様</a> ／ <a href="https://tsp.esta.org/tsp/documents/docs/E1-31-2018.pdf#page=24" target="_blank" rel="noopener">ESTA sACN規格</a> ／ <a href="https://support.etcconnect.com/ETC/Getting_Started_with_ETC_and_FAQ/sACN_Bandwidth_Utilization" target="_blank" rel="noopener">ETCの実測</a></p>
 </details>` : ""}
+                <div class="network-panel-title">${p.title}</div>
+                <div class="network-panel-body">${p.body}</div>
+                ${p.map.startsWith("画像：") ? "" : `<div class="network-panel-map">${p.map}</div>`}
+
             `;
             if (moduleKey === "netartnet") {
                 const scroll = commonExplain.closest(".network-lesson-guide-scroll");
