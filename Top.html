@@ -2156,6 +2156,7 @@
     <script src="next-ui-lesson-content.js?v=20261204-dmx-five-pages"></script>
     <script src="Module_NetDmxFixtureCatalog.js?v=step3b-point1-v7"></script>
     <script src="Module_NetDmxPacket.js?v=20261205-rising"></script>
+    <script src="Module_NetDmxLink.js?v=20261206-point3"></script>
 
     <script src="Module_Sim8Bit.js?v=20261110-sim8-16bit-nav"></script>
     <script src="Module_Sim16Bit.js?v=20261108-scr-fine-v3"></script>
@@ -2208,6 +2209,7 @@ html, body { box-sizing: border-box; }
 <link rel="stylesheet" href="next-ui-signal-shared.css?v=20261201-monitor11">
 <script src="teacher-presentation.js?v=20261201" defer></script>
     <link rel="stylesheet" href="dmx-packet-room.css?v=20261205-node">
+    <link rel="stylesheet" href="dmx-link-lab.css?v=20261206-point3">
 </head>
 <body class="eightbit-unified-width eightbit-console">
 
@@ -2306,9 +2308,9 @@ html, body { box-sizing: border-box; }
                 img: "assets/dmx_on_lan/dmxlan_03_original.webp",
                 label: "3. 複数Universeを1本のLANで運ぶ",
                 kicker: "DMX ON LAN POINT 3",
-                title: "小包は順番に流れ、複数Universeを運ぶ",
-                body: "AKARIの梱包をたとえに、Universeごとのデータをパケットにする流れを見よう。1本のLANでは、複数のUniverseの小包が順番に流れます。通信量や機器の処理によって遅延も生じるため、すべてが完全同時に届くわけではありません。",
-                map: "右の<b>表示速度</b>を変えて追ってみよう。列車・小包の動きは理解のための模式表示です。"
+                title: "別々のパケットが、同じLANを通る",
+                body: "この区間では、複数Universeのパケットが1本のLANを右から左へ流れます。",
+                map: "<b>LINK</b>は接続、<b>ACTIVITY</b>は通信。点滅だけでは、特定のUniverseの到着や詰まりは分かりません。表示は機種による一例です。"
             },
             {
                 img: "assets/dmx_on_lan/dmxlan_04_original.webp",
@@ -2455,7 +2457,7 @@ html, body { box-sizing: border-box; }
 
         const teacher = document.getElementById(`${moduleKey}-teacher-speech`);
         const prompts = {
-            netartnet: ['列車1本を1 Universeとして見よう。Universe番号とchの番号は別だよ。', '右で列車を選んで、Node駅を押してみよう。DMXの値は変えずに、運ぶ形だけを変えるよ。', '表示速度を変えて、Universeごとの小包が順番に流れる様子を追ってみよう。', 'Nodeの出力に割り当てたUniverseと、灯具のDMXアドレスを分けて確認しよう。', 'Node Aは舞台側、Node Bは客席側。本文の経路を追ってみよう。右はArt-Netの例で、この劇場の配線を再現したものではないよ。'],
+            netartnet: ['列車1本を1 Universeとして見よう。Universe番号とchの番号は別だよ。', '右で列車を選んで、Node駅を押してみよう。DMXの値は変えずに、運ぶ形だけを変えるよ。', 'ランプは光っているね。でも、青いU1はいつもどおり届いているかな？', 'Nodeの出力に割り当てたUniverseと、灯具のDMXアドレスを分けて確認しよう。', 'Node Aは舞台側、Node Bは客席側。本文の経路を追ってみよう。右はArt-Netの例で、この劇場の配線を再現したものではないよ。'],
             netbroadcast: ['送信元から出るUniverseを見よう。', 'どのNodeにも同じデータが届くことを見よう。', '必要なデータと不要なデータの違いを見よう。', '不要な通信も届くと、受信側の負担が増えるね。'],
             netsacn: ['Universeごとのパケットに注目しよう。', '左の図でIGMP参加の意味を確認しよう。', '左の図と右の配信モデルを見比べよう。', '左の図でQuerierの役割を確認しよう。']
         };
@@ -2466,13 +2468,18 @@ html, body { box-sizing: border-box; }
             const catalog = document.getElementById("dmx-fixture-catalog");
             const packetPage = index === 1;
             const packetRoom = document.getElementById("dmx-packet-observation");
+            const linkPage = index === 2;
+            const linkRoom = document.getElementById("dmx-link-observation");
+            linkRoom.hidden = !linkPage;
+            linkRoom.closest(".network-lesson-interactive").classList.toggle("has-link-lab", linkPage);
+            Module_NetDmxLink.setVisible(linkPage);
             catalog.hidden = !fixturePage;
-            catalog.previousElementSibling.hidden = fixturePage || packetPage;
+            catalog.previousElementSibling.hidden = fixturePage || packetPage || linkPage;
             packetRoom.hidden = !packetPage;
             packetRoom.closest(".network-lesson-interactive").classList.toggle("has-packet-room", packetPage);
             Module_NetDmxPacket.setVisible(packetPage);
-            document.querySelector('[data-network-speed-slot="netartnet"]').hidden = fixturePage || packetPage;
-            document.getElementById("dmx-legacy-operation-hint").hidden = packetPage;
+            document.querySelector('[data-network-speed-slot="netartnet"]').hidden = fixturePage || packetPage || linkPage;
+            document.getElementById("dmx-legacy-operation-hint").hidden = packetPage || linkPage;
             document.getElementById("dmx-fixture-guide").hidden = !fixturePage;
             document.getElementById("dmx-fixture-caption").hidden = !fixturePage;
             teacher.hidden = fixturePage;
@@ -2483,7 +2490,7 @@ html, body { box-sizing: border-box; }
                 } else {
                     refreshFixtureResults();
                 }
-            } else if (!packetPage && modules.netartnet.canvas) {
+            } else if (!packetPage && !linkPage && modules.netartnet.canvas) {
                 requestAnimationFrame(() => modules.netartnet.resizeCanvas?.());
             }
         }
@@ -2599,7 +2606,7 @@ html, body { box-sizing: border-box; }
                         </section>
                     </div>
                     <div class="network-lesson-interactive network-lesson-sim">
-                        ${simulationHTML}${Module_NetDmxFixtureCatalog.getHTML()}${Module_NetDmxPacket.getHTML()}
+                        ${simulationHTML}${Module_NetDmxFixtureCatalog.getHTML()}${Module_NetDmxPacket.getHTML()}${Module_NetDmxLink.getHTML()}
                     </div>
                 </div>
             </div>
@@ -2880,7 +2887,10 @@ html, body { box-sizing: border-box; }
             const targetKey = tab.id.replace('main-tab-', '');
             closeNetworkSimulationOverlay();
             if (targetKey === activeModuleKey) return;
-            if (activeModuleKey === "netartnet") Module_NetDmxPacket.setVisible(false);
+            if (activeModuleKey === "netartnet") {
+                Module_NetDmxPacket.setVisible(false);
+                Module_NetDmxLink.setVisible(false);
+            }
 
             if (modules[activeModuleKey] && modules[activeModuleKey].destroy) {
                 if (activeModuleKey === 'netartnet' || activeModuleKey === 'netbroadcast' || activeModuleKey === 'netsacn') {
