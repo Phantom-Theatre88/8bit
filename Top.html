@@ -2221,6 +2221,35 @@ html, body { box-sizing: border-box; }
 .dmx-link-capacity thead{background:#263e56;}
 .dmx-link-capacity a{color:#a8dbff;text-decoration:underline;}
 </style>
+<style>
+.dmxlan .network-lesson-reading.has-teacher-elevator{
+  grid-template-rows:auto minmax(0,1fr) clamp(140px,25dvh,224px);
+}
+.dmxlan .has-teacher-elevator .network-lesson-comic{min-height:0;}
+.dmxlan .has-teacher-elevator .network-lesson-comic-image{max-height:100%;}
+.dmxlan .has-teacher-elevator .network-lesson-guide{
+  grid-template-columns:80px minmax(0,1fr) 26px; overflow:hidden;
+}
+.dmxlan .has-teacher-elevator .network-lesson-guide-scroll,.dmx-teacher-fixed .dmx-teacher-copy{
+  scrollbar-width:none;overflow-y:auto;min-height:0;max-height:none;overscroll-behavior-y:contain;
+}
+.dmxlan .has-teacher-elevator .network-lesson-guide-scroll::-webkit-scrollbar,.dmx-teacher-fixed .dmx-teacher-copy::-webkit-scrollbar{display:none;}
+.dmx-teacher-elevator[hidden]{display:none!important;}
+.dmx-teacher-elevator{display:grid;justify-items:center;align-items:stretch;min-height:0;min-width:0;}
+.dmx-teacher-elevator input{
+  writing-mode:vertical-lr;direction:ltr;min-height:0;width:24px;height:100%;margin:0;
+  accent-color:#8de6f5;cursor:ns-resize;touch-action:none;
+}
+.dmx-teacher-elevator input:disabled{opacity:.45;cursor:default;}
+.dmx-teacher-elevator input:focus-visible{outline:2px solid #8de6f5;outline-offset:-2px;}
+@media(orientation:portrait),(max-width:959px){
+  .dmxlan .network-lesson-reading.has-teacher-elevator{grid-template-rows:auto auto clamp(140px,25dvh,224px);}
+}
+@media(max-width:510px){
+  .dmxlan .has-teacher-elevator .network-lesson-guide{grid-template-columns:55px minmax(0,1fr) 23px;}
+  .dmxlan .has-teacher-elevator .network-lesson-guide>.common-teacher-img{width:55px;}
+}
+</style>
 </head>
 <body class="eightbit-unified-width eightbit-console">
 
@@ -2506,6 +2535,11 @@ html, body { box-sizing: border-box; }
             }
         }
 
+        if (moduleKey === "netartnet" && commonExplain) {
+            const reading = commonExplain.closest(".network-lesson-reading");
+            reading.classList.toggle("has-teacher-elevator", index === 2);
+            reading.querySelector("[data-dmx-teacher-elevator]").hidden = index !== 2;
+        }
         if (label) label.textContent = p.label;
         if (commonExplain) {
             commonExplain.innerHTML = `
@@ -2524,7 +2558,11 @@ html, body { box-sizing: border-box; }
   <p class="dmx-capacity-sources"><a href="https://art-net.org.uk/downloads/art-net.pdf#page=19" target="_blank" rel="noopener">Art-Net 4公式仕様</a> ／ <a href="https://tsp.esta.org/tsp/documents/docs/E1-31-2018.pdf#page=24" target="_blank" rel="noopener">ESTA sACN規格</a> ／ <a href="https://support.etcconnect.com/ETC/Getting_Started_with_ETC_and_FAQ/sACN_Bandwidth_Utilization" target="_blank" rel="noopener">ETCの実測</a></p>
 </details>` : ""}
             `;
-            if (moduleKey === "netartnet") commonExplain.closest(".network-lesson-guide-scroll").scrollTop = 0;
+            if (moduleKey === "netartnet") {
+                const scroll = commonExplain.closest(".network-lesson-guide-scroll");
+                scroll.scrollTop = 0;
+                scroll.parentElement.dispatchEvent(new Event("dmx-teacher-layout"));
+            }
         }
 
         if (img) {
@@ -2554,6 +2592,27 @@ html, body { box-sizing: border-box; }
         }
     }
 
+function bindDmxTeacherElevator(card, scroll) {
+    const rail = card.querySelector("[data-dmx-teacher-elevator]");
+    const slider = rail.querySelector("input");
+    const sync = () => {
+        if (rail.hidden) return;
+        const max = Math.max(0, scroll.scrollHeight - scroll.clientHeight);
+        slider.max = max;
+        slider.disabled = max === 0;
+        slider.value = Math.min(max, scroll.scrollTop);
+    };
+    slider.addEventListener("input", () => { scroll.scrollTop = Number(slider.value); });
+    scroll.addEventListener("scroll", sync, {passive:true});
+    scroll.addEventListener("toggle", sync, true);
+    new ResizeObserver(sync).observe(scroll);
+    card.addEventListener("dmx-teacher-layout", () => {
+        sync();
+        requestAnimationFrame(sync);
+    });
+    sync();
+}
+
     function bindNetworkLessonControls() {
         document.querySelectorAll(".network-lesson-btn").forEach(btn => {
             btn.addEventListener("click", () => {
@@ -2571,6 +2630,8 @@ html, body { box-sizing: border-box; }
             explanation.tabIndex = 0;
             explanation.setAttribute("aria-label", "DMX on LANの解説");
         }
+        const teacherScroll = explanation?.closest(".network-lesson-guide-scroll");
+        if (teacherScroll) bindDmxTeacherElevator(teacherScroll.parentElement, teacherScroll);
         let swipe;
         board.addEventListener("pointerdown", event => {
             if (!event.isPrimary || event.button !== 0) return;
@@ -2625,7 +2686,7 @@ html, body { box-sizing: border-box; }
                                     <details id="dmx-legacy-operation-hint" class="common-lesson-supplement"><summary>操作の確認</summary><p>教材図切替 / Packet表示 / 速度切替</p><p>Universe番号と送信先を確認。</p></details>
                                 </div>
                             </div>
-                        </section>
+                            <div class="dmx-teacher-elevator" data-dmx-teacher-elevator hidden><input type="range" min="0" max="0" value="0" step="1" aria-label="先生の解説を縦スクロール" aria-orientation="vertical"></div>                        </section>
                     </div>
                     <div class="network-lesson-interactive network-lesson-sim">
                         ${simulationHTML}${Module_NetDmxFixtureCatalog.getHTML()}${Module_NetDmxPacket.getHTML()}${Module_NetDmxLink.getHTML()}
