@@ -1,47 +1,62 @@
 const Module_NetDmxLink = (() => {
-    const end = 6250, pace = .66;
-    const route = {from:579, switch:338, to:150, inTime:450, outTime:450};
-    const colors = ['#429aff','#ff9943','#43cd7c','#b68aff','#ffda52','#5be5e9','#fa81b8'];
-    // The two examples use exactly the same applications' send events.
-    // The lower path has one illustrative wait at the Switch. Nothing overtakes it.
-    const sends = [[260,1],[510,2],[830,3],[1130,4],[1660,1],[1950,5],[2250,6],[2580,7],[3060,1],[4460,1],[4810,2],[5110,3]];
-    const schedules = [false,true].map(congested => sends.map(([send,u]) => {
-        const atSwitch = send + route.inTime;
-        const release = atSwitch + (congested && send === 3060 ? 1150 : 0);
-        return {send,u,atSwitch,release,arrival:release+route.outTime};
-    }));
+    const end=8500, pace=.83, from=511, to=141, trip=1550;
+    const colors=['#429aff','#ff9943','#43cd7c','#b68aff','#ffda52','#5be5e9','#fa81b8'];
+    const sends=Array.from({length:20},(_,i)=>[200+i*290,(i%7)+1]);
+    const waitFrom=2810, waitUntil=4210, clearance=198;
+    const schedules=[false,true].map(congested=>{
+        let previous=-Infinity;
+        return sends.map(([send,u])=>{
+            let release=congested ? Math.max(send,previous+clearance,send>=waitFrom&&send<waitUntil?waitUntil:0):send;
+            previous=release;
+            return {send,u,release,arrival:release+trip};
+        });
+    });
     let instance;
+
     function lane(mode,title,caption) {
+        const id = (s) => 'dmxl-'+s+'-'+mode;
         return `<section class="dmx-link-lane" data-lane="${mode}" aria-label="${title}">
             <div class="dmx-link-lane-head"><h4>${title}</h4><span data-lane-status></span></div>
-            <svg class="dmx-link-hardware" viewBox="0 0 640 154" role="img" aria-label="${title}。右の照明卓からSwitchを通り、左のNodeへ。">
+            <svg class="dmx-link-hardware" viewBox="0 0 640 145" role="img" aria-label="${title}。右の照明卓から左のNodeへ、1本のLANケーブルに複数のUniverseのパケットが流れます。">
                 <defs>
-                    <linearGradient id="dmxl-case-${mode}" x2="0" y2="1"><stop stop-color="#293b52"/><stop offset="1" stop-color="#131d2a"/></linearGradient>
-                    <clipPath id="dmxl-path-${mode}"><rect x="136" y="55" width="464" height="36" rx="7"/></clipPath>
+                    <linearGradient id="${id('metal')}" x2="0" y2="1"><stop stop-color="#5c666e"/><stop offset=".28" stop-color="#333b40"/><stop offset="1" stop-color="#151c21"/></linearGradient>
+                    <linearGradient id="${id('glass')}" x2="0" y2="1"><stop stop-color="#234e6a"/><stop offset="1" stop-color="#142c44"/></linearGradient>
+                    <linearGradient id="${id('plug')}" x2="0" y2="1"><stop stop-color="#d9eef4"/><stop offset="1" stop-color="#7895a8"/></linearGradient>
+                    <linearGradient id="${id('screen')}" x2="1" y2="1"><stop stop-color="#174153"/><stop offset="1" stop-color="#081924"/></linearGradient>
+                    <clipPath id="${id('flow')}"><rect x="153" y="63" width="347" height="34" rx="13"/></clipPath>
                 </defs>
-                <text class="dmx-link-end" x="20" y="28">Node</text>
-                <text class="dmx-link-end" x="338" y="28" text-anchor="middle">Switch</text>
-                <text class="dmx-link-end" x="618" y="28" text-anchor="end">照明卓</text>
-                <rect x="10" y="41" width="148" height="68" rx="9" fill="url(#dmxl-case-${mode})" stroke="#748fa6" stroke-width="2"/>
-                <circle cx="25" cy="62" r="6" data-led="link"/><text x="35" y="66" class="dmx-link-engraving">LINK</text>
-                <circle cx="25" cy="88" r="6" data-led="activity"/><text x="35" y="92" class="dmx-link-engraving">ACTIVITY</text>
-                <path d="M127 58H155V88H127V81H122V65H127Z" fill="#07121c" stroke="#91aabf" stroke-width="2"/>
-                <rect x="578" y="42" width="53" height="67" rx="7" fill="url(#dmxl-case-${mode})" stroke="#748fa6" stroke-width="2"/>
-                <path d="M586 58h33v11h-33zm1 21h6m5 0h6m5 0h6" fill="none" stroke="#91b5d1" stroke-width="2"/>
-                <g data-link-cable>
-                    <rect x="146" y="55" width="451" height="36" rx="7" fill="#142a42" stroke="#527699" stroke-width="2"/>
-                    <path d="M135 64h31v18h-31z" fill="#709cb5" stroke="#bfdae9"/>
-                    <path d="M147 64v-6l20 2 5 5" fill="none" stroke="#bfdae9"/>
-                    <g data-link-switch>
-                        <rect x="303" y="40" width="70" height="66" rx="7" fill="#2b4761" fill-opacity=".65" stroke="#678ba8" stroke-width="2"/>
-                        <rect x="307" y="56" width="62" height="34" rx="5" fill="#203a51"/>
-                        <path d="M315 48h5m6 0h5m6 0h5m6 0h5" stroke="#c2d8e9" stroke-width="1.2"/>
-                    </g>
-                    <g data-link-packets clip-path="url(#dmxl-path-${mode})"></g>
+                <text class="dmx-link-end" x="68" y="24" text-anchor="middle">Node</text>
+                <text class="dmx-link-end" x="567" y="24" text-anchor="middle">照明卓</text>
+                <g aria-hidden="true">
+                    <image href="./assets/net/network_dmx_node.webp" x="3" y="32" width="120" height="78"/>
+                    <image href="./assets/net/network_console.webp" x="503" y="31" width="131" height="85"/>
+                    <circle cx="48" cy="117" r="4.1" data-led="link"/><text x="55" y="121" class="dmx-link-engraving">LINK</text>
+                    <circle cx="48" cy="133" r="4.1" data-led="activity"/><text x="55" y="137" class="dmx-link-engraving">ACTIVITY</text>
                 </g>
-                <path d="M202 127l14-8v5h74v6h-74v5z" fill="#9ebbd5"/>
-                <path d="M413 127l14-8v5h76v6h-76v5z" fill="#9ebbd5"/>
-                <text x="338" y="132" text-anchor="middle" class="dmx-link-queue" data-wait-note visibility="hidden">順番待ち</text>
+                <g data-link-cable>
+                    <path d="M46 78v14q0 10 11 10h47q12 0 12-12v-3l10-4" fill="none" stroke="#101b29" stroke-width="5"/>
+                    <path d="M46 78v14q0 10 11 10h47q12 0 12-12v-3l10-4" fill="none" stroke="#82a4b9" stroke-width="1.2"/>
+                    <path d="M143 80H505" stroke="#07111c" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M143 78H505" stroke="#58768a" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="152" y="65" width="348" height="30" rx="14" fill="#132940" stroke="#607f9b" stroke-width="1.5"/>
+                    <rect x="220" y="53" width="207" height="52" rx="26" fill="url(#${id('glass')})"/>
+                    <g data-link-packets clip-path="url(#${id('flow')})"></g>
+                    <path d="M415 99l27 24" stroke="#0b1521" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M415 99l27 24" stroke="#a6bac8" stroke-width="7" stroke-linecap="round"/>
+                    <rect x="220" y="53" width="207" height="52" rx="26" fill="none" stroke="#b7d5e6" stroke-width="2.4"/>
+                    <path d="M239 59h32m-27 39h18" stroke="#d6f4ff" stroke-opacity=".38" stroke-width="1.2" stroke-linecap="round"/>
+                    <!-- Plug: translucent housing, blade contacts, spring latch and molded boot -->
+                    <g data-rj45-plug>
+                        <text x="142" y="115" text-anchor="middle" class="dmx-link-engraving">RJ45</text>
+                        <path d="M141 74h14v13h-14z" fill="#293d50" stroke="#7794ab"/>
+                        <path d="M144 75v11m3-11v11m3-11v11" stroke="#91a8b7" stroke-width="1"/>
+                        <path d="M120 72h21l4 5v10l-4 4h-21z" fill="url(#${id('plug')})" fill-opacity=".92" stroke="#d3e7ee"/>
+                        <path d="M122 76h12m-12 2h13m-13 2h13m-13 2h12" stroke="#ce9a47" stroke-width=".9"/>
+                        <path d="M123 73l2-6h8l9 5" fill="none" stroke="#ebf8ff" stroke-width="1.4" stroke-linejoin="round"/>
+                    </g>
+                </g>
+                <text x="322" y="42" text-anchor="middle" class="dmx-link-engraving">LANの中をのぞく</text>
+                <path d="M286 120h77m-77 0l9-5m-9 5l9 5" fill="none" stroke="#a0bed1" stroke-width="1.8"/>
             </svg>
             <p>${caption}</p>
         </section>`;
@@ -49,34 +64,30 @@ const Module_NetDmxLink = (() => {
 
     function getHTML() {
         return `<section id="dmx-link-observation" class="dmx-link-lab" hidden aria-labelledby="dmx-link-title">
-            <header class="dmx-link-head"><h3 id="dmx-link-title">同じ青いU1、届き方は？</h3><span>観察用スロー</span></header>
-            ${lane('normal','通常','青いU1はSwitchをそのまま通る。')}
-            ${lane('congestion','一時混雑','青いU1はSwitchで順番を待つことがある。')}
+            <header class="dmx-link-head"><h3 id="dmx-link-title">1本のLAN、届く間隔は？</h3><span>観察用スロー</span></header>
+            ${lane('normal','通常','色の違うパケットが、1本のLANを通る。')}
+            ${lane('congestion','一時混雑','下だけ、パケットが続けて来る間隔が変わる。')}
             <footer class="dmx-link-footer">
                 <div class="dmx-link-controls dmx-link-playback" role="group" aria-label="上下を同時に操作">
                     <button type="button" data-link-play>上下を再生</button>
                     <button type="button" data-link-step>コマ送り</button>
+                    <button type="button" data-link-congest aria-pressed="false">一時混雑を入れる</button>
                 </div>
                 <div class="dmx-link-controls" role="group" aria-label="接続と通信">
                     <button type="button" data-link-toggle>プラグを抜く</button>
                     <button type="button" data-traffic-toggle>送信を止める</button>
                 </div>
-                <p class="dmx-link-message" data-link-message>上下とも右から同じタイミングで送信。違うのはSwitchでの待ち時間。</p>
+                <p class="dmx-link-message" data-link-message>パケットの速さは同じ。虫眼鏡で、次が来るまでの間隔を比べよう。</p>
             </footer>
         </section>`;
     }
     function init(root) {
         const ns='http://www.w3.org/2000/svg', by=q=>root.querySelector(q);
         const plug=by('[data-link-toggle]'), traffic=by('[data-traffic-toggle]');
-        const play=by('[data-link-play]'), step=by('[data-link-step]'), note=by('[data-link-message]');
+        const congest=by('[data-link-congest]'), play=by('[data-link-play]'), step=by('[data-link-step]'), note=by('[data-link-message]');
         const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-        let attached=true,sending=true,visible=false,playing=false,anchor=0,time=0,frame=0;
-        const lerp=(a,b,f)=>a+(b-a)*f;
-        function xAt(p,t) {
-            if(t<p.atSwitch)return lerp(route.from,route.switch,(t-p.send)/route.inTime);
-            if(t<p.release)return route.switch;
-            return lerp(route.switch,route.to,(t-p.release)/route.outTime);
-        }
+        let attached=true,sending=true,congestion=false,visible=false,playing=false,anchor=0,time=0,frame=0;
+        const xAt=(p,t)=>from+(to-from)*(t-p.release)/trip;
         function svgPacket(p) {
             const g=document.createElementNS(ns,'g'), r=document.createElementNS(ns,'rect'), label=document.createElementNS(ns,'text');
             for(const [k,v] of Object.entries({x:-19,y:60,width:38,height:26,rx:4,fill:colors[p.u-1]}))r.setAttribute(k,v);
@@ -88,37 +99,29 @@ const Module_NetDmxLink = (() => {
         const rows=[...root.querySelectorAll('[data-lane]')].map((el,i)=>{
             const nodes=schedules[i].map(p=>({p,g:svgPacket(p)}));
             el.querySelector('[data-link-packets]').replaceChildren(...nodes.map(x=>x.g));
-            return {el,nodes,link:el.querySelector('[data-led="link"]'),activity:el.querySelector('[data-led="activity"]'),wait:el.querySelector('[data-wait-note]'),status:el.querySelector('[data-lane-status]')};
+            return {el,i,nodes,link:el.querySelector('[data-led="link"]'),activity:el.querySelector('[data-led="activity"]'),status:el.querySelector('[data-lane-status]')};
         });
-        function statusLabel(waiting,blue,active) {
-            if(!attached)return '未接続';
-            if(!sending)return '接続あり・送信停止';
-            if(waiting)return 'U1が順番待ち';
-            if(blue)return 'U1が到着';
-            if(active)return '接続あり・通信中';
-            return time>=end?'再生終了':'接続あり';
-        }
         function render(t) {
             time=t;
             for(const row of rows) {
-                let waiting=false,active=false,blue=false;
-                for(const {p,g} of row.nodes) {
-                    const moving=attached&&sending&&t>=p.send&&t<p.arrival;
+                const modified=row.i===1&&congestion;
+                let active=false;
+                for(const [index,{g}] of row.nodes.entries()) {
+                    const p=schedules[modified?1:0][index];
+                    const moving=attached&&sending&&t>=p.release&&t<p.arrival;
                     g.setAttribute('visibility',moving?'visible':'hidden');
-                    if(moving) {
-                        g.setAttribute('transform','translate('+xAt(p,t)+',0)');
-                        if(t>=p.atSwitch && t<p.release)waiting=true;
-                    }
-                    if(attached&&sending&&t>=p.arrival&&t-p.arrival<300) {
-                        active=true;if(p.u===1)blue=true;
-                    }
+                    if(moving)g.setAttribute('transform','translate('+xAt(p,t)+',0)');
+                    if(attached&&sending&&t>=p.arrival&&t-p.arrival<125)active=true;
                 }
-                row.el.classList.toggle('is-waiting',waiting);
-                row.wait.setAttribute('visibility',waiting?'visible':'hidden');
+                // A downstream observation: the delay is upstream, never in the lens.
+                const look=(x)=>(from-x)*trip/(from-to);
+                const gap=modified&&attached&&sending&&t>2520+look(201)&&t<waitUntil+look(448);
+                const bunch=modified&&attached&&sending&&t>=waitUntil+look(448)&&t<waitUntil+4*clearance+look(201);
+                row.el.classList.toggle('is-waiting',gap);
+                row.el.classList.toggle('is-bunched',bunch);
                 row.link.classList.toggle('is-lit',attached);
-                // Illustrative pulse for port activity, not a packet counter.
                 row.activity.classList.toggle('is-lit',active);
-                const status=statusLabel(waiting,blue,active);
+                const status=!attached?'未接続':!sending?'接続あり・送信停止':gap?'次がまだ来ない':bunch?'続けて通過':t>=end?'比較終了':'同じ速さで通過';
                 if(row.status.textContent!==status)row.status.textContent=status;
             }
         }
@@ -145,13 +148,15 @@ const Module_NetDmxLink = (() => {
             root.dataset.connected=String(attached);
             plug.textContent=attached?'プラグを抜く':'プラグを差す';
             traffic.textContent=sending?'送信を止める':'送信する';
-            play.disabled=step.disabled=!attached||!sending;
-            note.textContent=!attached?'ケーブルを抜くと、上下ともLINKが消えます。':!sending?'送信を止めても、接続中なら上下ともLINKは点いたまま。':'上下で送信は同じ。下で青いU1が待つ間も、LINKは点いたまま。';
+            play.disabled=step.disabled=congest.disabled=!attached||!sending;
+            congest.setAttribute('aria-pressed',String(congestion));
+            congest.textContent=congestion?'混雑を解除':'一時混雑を入れる';
+            note.textContent=!attached?'ケーブルを抜くと、上下ともLINKが消えます。':!sending?'送信を止めても、接続中なら上下ともLINKは点いたまま。':congestion?'途中の機器で順番待ち。出てきたパケットの速さも、LINKも変わりません。':'パケットの速さは同じ。虫眼鏡で、次が来るまでの間隔を比べよう。';
             if(run&&!reduced.matches)resume();
         }
         function next() {
             if(!attached||!sending)return;
-            const events=schedules.flatMap(a=>a.flatMap(p=>[p.send,p.arrival,...(p.release>p.atSwitch?[p.atSwitch,p.release]:[])]));
+            const events=(congestion?[...schedules[0],...schedules[1]]:schedules[0]).flatMap(p=>[p.release,p.release+785,p.arrival]);
             const point=events.sort((a,b)=>a-b).find(v=>v>time+.25);
             render(point??(time<end?end:0));stop();
         }
@@ -159,6 +164,7 @@ const Module_NetDmxLink = (() => {
         traffic.addEventListener('click',()=>{sending=!sending;reset(sending);});
         play.addEventListener('click',()=>playing?stop():resume());
         step.addEventListener('click',next);
+        congest.addEventListener('click',()=>{congestion=!congestion;reset(true);});
         reduced.addEventListener?.('change',()=>{if(reduced.matches)stop();});
         return {setVisible(v){if(visible===v)return;visible=v;if(v)reset(false);else stop();}};
     }
@@ -171,3 +177,4 @@ const Module_NetDmxLink = (() => {
         instance?.setVisible(value);
     }};
 })();
+
