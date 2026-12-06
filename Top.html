@@ -2156,7 +2156,7 @@
     <script src="next-ui-lesson-content.js?v=20261204-dmx-five-pages"></script>
     <script src="Module_NetDmxFixtureCatalog.js?v=step3b-point1-v7"></script>
     <script src="Module_NetDmxPacket.js?v=20261205-rising"></script>
-    <script src="Module_NetDmxLink.js?v=20261206-point3"></script>
+    <script src="Module_NetDmxLink.js?v=20261206-u1-sync"></script>
 
     <script src="Module_Sim8Bit.js?v=20261110-sim8-16bit-nav"></script>
     <script src="Module_Sim16Bit.js?v=20261108-scr-fine-v3"></script>
@@ -2209,7 +2209,7 @@ html, body { box-sizing: border-box; }
 <link rel="stylesheet" href="next-ui-signal-shared.css?v=20261201-monitor11">
 <script src="teacher-presentation.js?v=20261201" defer></script>
     <link rel="stylesheet" href="dmx-packet-room.css?v=20261205-node">
-    <link rel="stylesheet" href="dmx-link-lab.css?v=20261206-point3">
+    <link rel="stylesheet" href="dmx-link-lab.css?v=20261206-u1-sync">
 </head>
 <body class="eightbit-unified-width eightbit-console">
 
@@ -2457,7 +2457,7 @@ html, body { box-sizing: border-box; }
 
         const teacher = document.getElementById(`${moduleKey}-teacher-speech`);
         const prompts = {
-            netartnet: ['列車1本を1 Universeとして見よう。Universe番号とchの番号は別だよ。', '右で列車を選んで、Node駅を押してみよう。DMXの値は変えずに、運ぶ形だけを変えるよ。', 'ランプは光っているね。でも、青いU1はいつもどおり届いているかな？', 'Nodeの出力に割り当てたUniverseと、灯具のDMXアドレスを分けて確認しよう。', 'Node Aは舞台側、Node Bは客席側。本文の経路を追ってみよう。右はArt-Netの例で、この劇場の配線を再現したものではないよ。'],
+            netartnet: ['列車1本を1 Universeとして見よう。Universe番号とchの番号は別だよ。', '右で列車を選んで、Node駅を押してみよう。DMXの値は変えずに、運ぶ形だけを変えるよ。', '青いU1の③に注目。上でNodeに着いた瞬間、下の受信側に同じ③が付くよ。', 'Nodeの出力に割り当てたUniverseと、灯具のDMXアドレスを分けて確認しよう。', 'Node Aは舞台側、Node Bは客席側。本文の経路を追ってみよう。右はArt-Netの例で、この劇場の配線を再現したものではないよ。'],
             netbroadcast: ['送信元から出るUniverseを見よう。', 'どのNodeにも同じデータが届くことを見よう。', '必要なデータと不要なデータの違いを見よう。', '不要な通信も届くと、受信側の負担が増えるね。'],
             netsacn: ['Universeごとのパケットに注目しよう。', '左の図でIGMP参加の意味を確認しよう。', '左の図と右の配信モデルを見比べよう。', '左の図でQuerierの役割を確認しよう。']
         };

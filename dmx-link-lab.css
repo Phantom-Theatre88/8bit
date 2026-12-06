@@ -51,3 +51,20 @@
     .dmx-link-hardware {height:auto;aspect-ratio:640/210;}
 }
 @media (prefers-reduced-motion:reduce) {.dmx-link-lab [data-link-plug]{transition:none;}}
+/* Packet numbers are observation labels, not a protocol field or channel value. */
+.dmx-link-queue {fill:#ffce82;font:700 15px system-ui,sans-serif}
+.dmx-link-trace figcaption strong {font-size:.91em}
+.dmx-link-mark {
+    width:17px;height:17px;display:grid;place-items:center;color:white;
+    font:800 11px/1 system-ui,sans-serif;border-radius:50%;z-index:2;
+}
+.dmx-link-mark[hidden] {display:none!important}
+.dmx-link-trace [data-link-clock] {z-index:1}
+.dmx-link-footer {display:grid;gap:4px;}
+.dmx-link-playback {display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.dmx-link-playback button {
+    min-height:32px;background:#0f2339;color:#f1f8ff;border:1px solid #577594;border-radius:5px;
+    font:700 .72em system-ui,sans-serif;cursor:pointer;padding:3px 5px;
+}
+.dmx-link-playback button:disabled {opacity:.45;cursor:not-allowed}
+.dmx-link-playback button:focus-visible {outline:2px solid white;outline-offset:2px}
